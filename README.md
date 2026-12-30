@@ -111,6 +111,26 @@ ritmo. De momento lo pruebo en Vita3K; más adelante lo probaré en mi propia Vi
 
 ## 🎮 Juegos
 
+<a id="orden"></a>
+
+### 🧭 En qué orden jugarlos
+
+Por número, que es también el orden en que salieron. Si solo quieres la historia principal, son el 1, el 2, el 4 y el 6.
+
+| # | Juego | Tipo | Qué es |
+|---|---|---|---|
+| 1 | Haunted Dark Bridal | Historia principal | El comienzo: Yui y los hermanos Sakamaki |
+| 2 | More, Blood | Historia principal | Sigue al 1 y suma a los hermanos Mukami |
+| 3 | Vandead Carnival | Fandisk del 2 | Una feria, minijuegos e historias más ligeras |
+| 4 | Dark Fate | Historia principal | Sigue al 2 y suma a los hermanos Tsukinami |
+| 5 | Lunatic Parade | Fandisk del 4 | Un desfile e historias más ligeras |
+| 6 | Lost Eden | Historia principal | Sigue al 4 y suma a Kino |
+| 7 | Chaos Lineage | Spin-off | Otra versión de la historia: parte de los CD de audio del mismo nombre y no continúa Lost Eden |
+
+Un fandisk es un juego extra, pensado para quien ya conoce a los personajes. Los dos
+recopilatorios de Switch no son juegos nuevos: GRAND EDITION trae el 1 y el 2, y
+LUNATIC FATE GRAND EDITION, el 4 y el 5.
+
 ### 📱 PS Vita
 
 | # | Juego | Title ID | Idioma | Estado |
@@ -129,7 +149,7 @@ Todavía no hay ningún parche. Primero van los de PS Vita.
 | Juego | Qué trae | Estado |
 |---|---|---|
 | Diabolik Lovers GRAND EDITION | Los juegos 1 y 2 | 💤 Sin empezar |
-| Diabolik Lovers CHAOS LINEAGE | Una historia que solo salió en Switch | 💤 Sin empezar |
+| Diabolik Lovers CHAOS LINEAGE | El juego 7, que solo salió en Switch | 💤 Sin empezar |
 | Diabolik Lovers LUNATIC FATE GRAND EDITION | Los juegos 4 y 5 | 💤 Sin empezar |
 
 ### 🎮 Otras consolas

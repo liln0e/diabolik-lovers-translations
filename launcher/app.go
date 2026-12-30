@@ -25,6 +25,7 @@ type vistaJuego struct {
 	Numero     int           `json:"numero"`
 	Nombre     string        `json:"nombre"`
 	Subtitulo  string        `json:"subtitulo"`
+	Tipo       string        `json:"tipo,omitempty"`
 	Version    string        `json:"version"`
 	Estado     nucleo.Estado `json:"estado"`
 	Elegida    string        `json:"elegida"` // lo que ha pedido la persona; vacío, automática
@@ -133,7 +134,7 @@ func (a *app) vista() vista {
 	a.Unlock()
 	for i := range cat.Juegos {
 		j := &cat.Juegos[i]
-		w := vistaJuego{ID: j.ID, Numero: j.Numero, Nombre: j.Nombre, Subtitulo: j.Subtitulo, Version: j.Version, Estado: nucleo.Falta, Rutas: append([]string{}, rutas[j.ID]...)}
+		w := vistaJuego{ID: j.ID, Numero: j.Numero, Nombre: j.Nombre, Subtitulo: j.Subtitulo, Tipo: j.Tipo, Version: j.Version, Estado: nucleo.Falta, Rutas: append([]string{}, rutas[j.ID]...)}
 		if len(j.Archivos) == 0 {
 			w.Estado = nucleo.SinParche
 		} else {

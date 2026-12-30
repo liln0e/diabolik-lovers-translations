@@ -28,7 +28,7 @@ const motor = (() => {
   const datos = async () => {
     const juegos = [];
     for (const j of cat.juegos) {
-      const v = {id: j.id, numero: j.numero, nombre: j.nombre, subtitulo: j.subtitulo || "", version: "", elegida: quiere[j.id] === "pruebas" || versiones(j).some(x => x.nombre === quiere[j.id]) ? quiere[j.id] : "", puesta: "", versiones: versiones(j).map(x => ({nombre: x.nombre, canal: x.canal, enLinea: enLinea(x), local: x.archivos.every(a => local(j, x, a))})), ruta: dirs[j.id] ? "sí" : "", rutas: [], originales: false, estado: "falta"};
+      const v = {id: j.id, numero: j.numero, nombre: j.nombre, subtitulo: j.subtitulo || "", tipo: j.tipo || "", version: "", elegida: quiere[j.id] === "pruebas" || versiones(j).some(x => x.nombre === quiere[j.id]) ? quiere[j.id] : "", puesta: "", versiones: versiones(j).map(x => ({nombre: x.nombre, canal: x.canal, enLinea: enLinea(x), local: x.archivos.every(a => local(j, x, a))})), ruta: dirs[j.id] ? "sí" : "", rutas: [], originales: false, estado: "falta"};
       if (!j.archivos?.length) v.estado = "sin-parche";
       else if (dirs[j.id]) Object.assign(v, await mira(j, toca(j), dirs[j.id]));
       else {

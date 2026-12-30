@@ -22,6 +22,7 @@ Para compilarlo hace falta Go 1.27: `bash construir.sh`. Los parches se crean co
 
 **Añadir un juego o una versión.** Edita `web/catalogo.json`:
 
+- `tipo` es la etiqueta que sale junto al número: `Historia principal`, `Fandisk` o `Spin-off`.
 - `idioma` es opcional y, si falta, es castellano. Las versiones en otro idioma no salen en este launcher: se pueden añadir al catálogo sin que se mezclen.
 - `versiones` va de la más nueva a la más vieja. Cada una lleva su `canal`: `estable` o `pre`.
 - Una versión que ya no se descarga lleva la `url` vacía: solo la ve quien tenga su parche. `a-mano` es la huella del `.xdelta` normal.

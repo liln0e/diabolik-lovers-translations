@@ -59,7 +59,7 @@ function tarjeta(j) {
   const vuelve = ["castellano", "anterior", "posterior", "a-medias", "desconocido"].includes(j.estado) && j.originales;
   const li = crea("li", {className: "juego" + (j.estado === "sin-parche" ? " nada" : j.estado === "castellano" ? " pone" : "")},
     ...["e1", "e2", "e3", "e4"].map(c => dibujo("esquina", "e " + c)),
-    crea("p", {className: "numero"}, "Juego " + (ROMANO[j.numero] || j.numero)),
+    crea("p", {className: "numero"}, ["Juego " + (ROMANO[j.numero] || j.numero), j.tipo].filter(Boolean).join(" · ")),
     crea("h3", {className: "inicial"}, j.nombre),
     crea("p", {className: "sub"}, [j.subtitulo, j.puesta && "Tienes la " + j.puesta, j.hecha && "Aquí hiciste la " + j.hecha].filter(Boolean).join(" · ")),
     crea("p", {className: "estado"}, crea("b", {}, titulo), texto), versiones(j));

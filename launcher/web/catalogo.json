@@ -6,6 +6,7 @@
       "plataforma": "vita3k",
       "id": "PCSG00272",
       "nombre": "Haunted Dark Bridal",
+      "tipo": "Historia principal",
       "subtitulo": "Limited V Edition",
       "version": "Pre-release 3",
       "archivos": [
@@ -91,6 +92,7 @@
       "plataforma": "vita3k",
       "id": "PCSG00476",
       "nombre": "More, Blood",
+      "tipo": "Historia principal",
       "subtitulo": "Limited V Edition",
       "version": "Pre-release 3",
       "archivos": [
@@ -199,6 +201,7 @@
       "plataforma": "vita3k",
       "id": "PCSG00472",
       "nombre": "Vandead Carnival",
+      "tipo": "Fandisk",
       "version": "Pre-release 3",
       "archivos": [
         {
@@ -305,19 +308,22 @@
       "numero": 4,
       "plataforma": "vita3k",
       "id": "PCSG00530",
-      "nombre": "Dark Fate"
+      "nombre": "Dark Fate",
+      "tipo": "Historia principal"
     },
     {
       "numero": 5,
       "plataforma": "vita3k",
       "id": "PCSG00826",
-      "nombre": "Lunatic Parade"
+      "nombre": "Lunatic Parade",
+      "tipo": "Fandisk"
     },
     {
       "numero": 6,
       "plataforma": "vita3k",
       "id": "PCSG00910",
-      "nombre": "Lost Eden"
+      "nombre": "Lost Eden",
+      "tipo": "Historia principal"
     }
   ]
 }

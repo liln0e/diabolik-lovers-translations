@@ -59,6 +59,23 @@ The first four are from game 1. All with the patch applied, running in Vita3K.
 
 ## 🎮 Games
 
+### 🧭 What order to play them in
+
+By number, which is also their release order. For the main story only, play 1, 2, 4 and 6.
+
+| # | Game | Type | What it is |
+|---|---|---|---|
+| 1 | Haunted Dark Bridal | Main story | The beginning: Yui and the Sakamaki brothers |
+| 2 | More, Blood | Main story | Follows game 1 and adds the Mukami brothers |
+| 3 | Vandead Carnival | Fandisc for game 2 | A carnival, minigames and lighter stories |
+| 4 | Dark Fate | Main story | Follows game 2 and adds the Tsukinami brothers |
+| 5 | Lunatic Parade | Fandisc for game 4 | A parade and lighter stories |
+| 6 | Lost Eden | Main story | Follows game 4 and adds Kino |
+| 7 | Chaos Lineage | Spin-off | A different version of the story, based on the drama CDs of the same name; not a sequel to Lost Eden |
+
+A fandisc is an extra game for people who already know the characters. The two Switch
+collections are not new games: GRAND EDITION has 1 and 2, and LUNATIC FATE GRAND EDITION has 4 and 5.
+
 ### 📱 PS Vita
 
 | # | Game | Title ID | Language | Status |
@@ -77,7 +94,7 @@ There are no patches yet. The PS Vita games come first.
 | Game | What it includes | Status |
 |---|---|---|
 | Diabolik Lovers GRAND EDITION | Games 1 and 2 | 💤 Not started |
-| Diabolik Lovers CHAOS LINEAGE | A story only released on Switch | 💤 Not started |
+| Diabolik Lovers CHAOS LINEAGE | Game 7, only released on Switch | 💤 Not started |
 | Diabolik Lovers LUNATIC FATE GRAND EDITION | Games 4 and 5 | 💤 Not started |
 
 ### 🎮 Other consoles

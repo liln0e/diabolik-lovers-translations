@@ -36,6 +36,7 @@ type Juego struct {
 	ID         string    `json:"id"`
 	Nombre     string    `json:"nombre"`
 	Subtitulo  string    `json:"subtitulo,omitempty"`
+	Tipo       string    `json:"tipo,omitempty"` // historia principal o fandisk
 	Version    string    `json:"version,omitempty"`
 	Archivos   []Archivo `json:"archivos,omitempty"`
 	Versiones  []Version `json:"versiones,omitempty"`
