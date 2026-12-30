@@ -66,6 +66,15 @@ progress::-webkit-progress-value{background:var(--lila)}
 progress::-moz-progress-bar{background:var(--lila)}
 .falta progress::-webkit-progress-value{background:var(--rosa)}
 .falta progress::-moz-progress-bar{background:var(--rosa)}
+.plegable{background:var(--panel);border:1px solid var(--linea);border-radius:12px;margin-top:14px;padding:0 18px}
+.plegable summary{list-style:none;cursor:pointer;padding:16px 0 14px;scroll-margin-top:12px}
+.plegable summary::-webkit-details-marker{display:none}
+.plegable summary:focus-visible{outline:3px solid #ffd1ea;outline-offset:4px;border-radius:6px}
+.plegable summary b::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.7em;border:solid var(--rosa);border-width:0 3px 3px 0;transform:translateY(-.1em) rotate(-45deg)}
+.plegable[open] summary b::before{transform:translateY(-.2em) rotate(45deg)}
+.plegable[open]{padding-bottom:6px}
+.plegable .rutas li{background:var(--fondo)}
+.plegable .fotos{margin:4px 0 16px}
 .fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:20px}
 figure{margin:0}
 figcaption{color:var(--suave);font-size:.88rem;margin-top:6px}
@@ -110,8 +119,14 @@ footer{margin-top:64px;border-top:1px solid var(--linea);padding:26px 0 40px;col
     <p class="nota">En Switch, Grand Edition reúne el 1 y el 2, y Lunatic Fate Grand Edition, el 4 y el 5.</p>
   </section>
   <section id="progreso">
-    <h2>Progreso del juego 1, Haunted Dark Bridal</h2>
-    <p>Van 25.065 de 25.887 mensajes. Un mensaje es cada bloque de texto que sale en pantalla.</p>
+    <h2>Progreso</h2>
+    <p>Cuánto texto está ya en castellano. Un mensaje es cada bloque de texto que sale en pantalla. Pulsa en un juego para verlo por personajes.</p>
+    <details class="plegable" name="progreso" id="progreso-1">
+      <summary class="falta">
+        <span class="linea"><b>1 · Haunted Dark Bridal</b><span>96,8 %</span></span>
+        <progress max="25887" value="25065" aria-label="Haunted Dark Bridal, en total: 96,8 %"></progress>
+      </summary>
+    <p>Van 25.065 de 25.887 mensajes.</p>
     <ul class="rutas">
         <li>
           <div class="linea"><b>Prólogo</b><span>100 %</span></div>
@@ -155,9 +170,12 @@ footer{margin-top:64px;border-top:1px solid var(--linea);padding:26px 0 40px;col
         </li>
     </ul>
     <p class="nota" style="margin-top:16px">Datos de la pre-release 3. La interfaz está al 100 %: las 32 imágenes que tenían texto japonés. También puedes escribir tu nombre con minúsculas, tildes y eñe. Actualizado el 25 de diciembre de 2026.</p>
-  </section>
-  <section id="progreso-2">
-    <h2>Progreso del juego 2, More, Blood</h2>
+    </details>
+    <details class="plegable" name="progreso" id="progreso-2">
+      <summary class="falta">
+        <span class="linea"><b>2 · More, Blood</b><span>79,7 %</span></span>
+        <progress max="49598" value="39527" aria-label="More, Blood, en total: 79,7 %"></progress>
+      </summary>
     <p>Van 39.527 de 49.598 mensajes, el 79,7 %. Los demás son escenas sexuales, o mordiscos y besos con esa carga. De momento salen en japonés: las traduciré al final, junto con las de los otros juegos.</p>
     <ul class="rutas">
         <li class="falta">
@@ -222,9 +240,12 @@ footer{margin-top:64px;border-top:1px solid var(--linea);padding:26px 0 40px;col
         </li>
     </ul>
     <p class="nota" style="margin-top:16px">Datos de la pre-release 3. La interfaz está en castellano: 62 imágenes y 3 animaciones. Actualizado el 26 de diciembre de 2026.</p>
-  </section>
-  <section id="progreso-3">
-    <h2>Progreso del juego 3, Vandead Carnival</h2>
+    </details>
+    <details class="plegable" name="progreso" id="progreso-3">
+      <summary class="falta">
+        <span class="linea"><b>3 · Vandead Carnival</b><span>79,1 %</span></span>
+        <progress max="17305" value="13683" aria-label="Vandead Carnival, en total: 79,1 %"></progress>
+      </summary>
     <p>Van 13.683 de 17.305 mensajes, el 79,1 %. De los demás, 2.356 son del modo Sleeping Vampire, que de momento está entero en japonés, y 1.266, de escenas sexuales, o de mordiscos y besos con esa carga. <a href="#hoja-de-ruta">Más abajo</a> explico qué pasa con ellos.</p>
     <ul class="rutas">
         <li class="falta">
@@ -299,24 +320,40 @@ footer{margin-top:64px;border-top:1px solid var(--linea);padding:26px 0 40px;col
         </li>
     </ul>
     <p class="nota" style="margin-top:16px">Datos de la pre-release 3. La cifra de cada personaje junta su ruta y sus historias secundarias. La interfaz está en castellano: 72 imágenes y 4 animaciones, con los tutoriales de los diez minijuegos. Actualizado el 26 de diciembre de 2026.</p>
+    </details>
   </section>
   <section id="capturas">
     <h2>Capturas</h2>
     <div class="fotos">
-      <figure><img loading="lazy" src="capturas/titulo.jpg" width="960" height="540" alt="Pantalla del título con «Pulsa start»"><figcaption>La pantalla del título</figcaption></figure>
-      <figure><img loading="lazy" src="capturas/elegir-capitulo.jpg?v=3" width="960" height="540" alt="Pantalla «Elige capítulo» de la ruta de Ayato"><figcaption>Elegir capítulo</figcaption></figure>
-      <figure><img loading="lazy" src="capturas/perfil-kanato.jpg" width="960" height="540" alt="Perfil de Kanato con su edad, comida favorita y aficiones en castellano"><figcaption>Los perfiles</figcaption></figure>
-      <figure><img loading="lazy" src="capturas/extras.jpg" width="960" height="540" alt="Menú de extras: Escenario Heaven, Galería, Música, Vídeos y Perfiles"><figcaption>Los extras</figcaption></figure>
-      <figure><img loading="lazy" src="capturas/opciones.jpg" width="960" height="540" alt="Opciones del juego en castellano"><figcaption>Las opciones</figcaption></figure>
-      <figure><img loading="lazy" src="capturas/j2-titulo.jpg" width="960" height="540" alt="Título de More, Blood con «Pulsa Start»"><figcaption>Juego 2: el título</figcaption></figure>
-      <figure><img loading="lazy" src="capturas/j2-elegir-capitulo.jpg" width="960" height="540" alt="Pantalla «Elige capítulo» de Azusa en el juego 2"><figcaption>Juego 2: elegir capítulo</figcaption></figure>
-      <figure><img loading="lazy" src="capturas/j2-dialogo-shuu.jpg" width="960" height="540" alt="Yui piensa que Shuu seguirá dormido"><figcaption>Juego 2: un diálogo</figcaption></figure>
-      <figure><img loading="lazy" src="capturas/j2-eleccion.jpg" width="960" height="540" alt="Elección entre «Descansar» y «Levantarme»"><figcaption>Juego 2: una elección</figcaption></figure>
-      <figure><img loading="lazy" src="capturas/j3-titulo.jpg" width="960" height="540" alt="Título de Vandead Carnival con su menú: Historia, Cargar, Opciones y Extras"><figcaption>Juego 3: el título</figcaption></figure>
-      <figure><img loading="lazy" src="capturas/j3-elegir-historia.jpg" width="960" height="540" alt="Pantalla «Elige historia»"><figcaption>Juego 3: elegir historia</figcaption></figure>
-      <figure><img loading="lazy" src="capturas/j3-dialogo.jpg" width="960" height="540" alt="Ayato habla con Yui en la avenida del castillo: «¡Pues claro! ¿No ves que les he ganado la partida a todos esos?»"><figcaption>Juego 3: un diálogo</figcaption></figure>
-      <figure><img loading="lazy" src="capturas/j3-extras.jpg" width="960" height="540" alt="Menú de extras: Minijuegos, Galería, Música, Vídeos y Perfiles"><figcaption>Juego 3: los extras</figcaption></figure>
+      <figure><img loading="lazy" src="capturas/perfil-kanato.jpg" width="960" height="540" alt="Perfil de Kanato con su edad, comida favorita y aficiones en castellano"><figcaption>1 · Haunted Dark Bridal</figcaption></figure>
+      <figure><img loading="lazy" src="capturas/j2-dialogo-shuu.jpg" width="960" height="540" alt="Yui piensa que Shuu seguirá dormido"><figcaption>2 · More, Blood</figcaption></figure>
+      <figure><img loading="lazy" src="capturas/j3-dialogo.jpg" width="960" height="540" alt="Ayato habla con Yui en la avenida del castillo: «¡Pues claro! ¿No ves que les he ganado la partida a todos esos?»"><figcaption>3 · Vandead Carnival</figcaption></figure>
     </div>
+    <details class="plegable" name="capturas" id="capturas-1">
+      <summary><b>Más de Haunted Dark Bridal</b></summary>
+      <div class="fotos">
+        <figure><img loading="lazy" src="capturas/titulo.jpg" width="960" height="540" alt="Pantalla del título con «Pulsa start»"><figcaption>La pantalla del título</figcaption></figure>
+        <figure><img loading="lazy" src="capturas/elegir-capitulo.jpg?v=3" width="960" height="540" alt="Pantalla «Elige capítulo» de la ruta de Ayato"><figcaption>Elegir capítulo</figcaption></figure>
+        <figure><img loading="lazy" src="capturas/extras.jpg" width="960" height="540" alt="Menú de extras: Escenario Heaven, Galería, Música, Vídeos y Perfiles"><figcaption>Los extras</figcaption></figure>
+        <figure><img loading="lazy" src="capturas/opciones.jpg" width="960" height="540" alt="Opciones del juego en castellano"><figcaption>Las opciones</figcaption></figure>
+      </div>
+    </details>
+    <details class="plegable" name="capturas" id="capturas-2">
+      <summary><b>Más de More, Blood</b></summary>
+      <div class="fotos">
+        <figure><img loading="lazy" src="capturas/j2-titulo.jpg" width="960" height="540" alt="Título de More, Blood con «Pulsa Start»"><figcaption>El título</figcaption></figure>
+        <figure><img loading="lazy" src="capturas/j2-elegir-capitulo.jpg" width="960" height="540" alt="Pantalla «Elige capítulo» de Azusa en el juego 2"><figcaption>Elegir capítulo</figcaption></figure>
+        <figure><img loading="lazy" src="capturas/j2-eleccion.jpg" width="960" height="540" alt="Elección entre «Descansar» y «Levantarme»"><figcaption>Una elección</figcaption></figure>
+      </div>
+    </details>
+    <details class="plegable" name="capturas" id="capturas-3">
+      <summary><b>Más de Vandead Carnival</b></summary>
+      <div class="fotos">
+        <figure><img loading="lazy" src="capturas/j3-titulo.jpg" width="960" height="540" alt="Título de Vandead Carnival con su menú: Historia, Cargar, Opciones y Extras"><figcaption>El título</figcaption></figure>
+        <figure><img loading="lazy" src="capturas/j3-elegir-historia.jpg" width="960" height="540" alt="Pantalla «Elige historia»"><figcaption>Elegir historia</figcaption></figure>
+        <figure><img loading="lazy" src="capturas/j3-extras.jpg" width="960" height="540" alt="Menú de extras: Minijuegos, Galería, Música, Vídeos y Perfiles"><figcaption>Los extras</figcaption></figure>
+      </div>
+    </details>
   </section>
   <section id="instalar">
     <h2>Instalarlo en Vita3K</h2>
@@ -352,5 +389,21 @@ footer{margin-top:64px;border-top:1px solid var(--linea);padding:26px 0 40px;col
     <p>Proyecto de fans de <a href="https://github.com/liln0e">liln0e</a>, sin ánimo de lucro y sin relación con Rejet ni con Idea Factory. No incluye archivos del juego. El juego y las imágenes que se ven de él son de sus titulares.</p>
   </div>
 </footer>
+<script>
+// En cada apartado, un solo desplegable abierto a la vez, y siempre a la vista el que se acaba de abrir.
+{
+  const l = [...document.querySelectorAll("details.plegable")];
+  for (const d of l) d.addEventListener("toggle", () => {
+    if (!d.open) return;
+    for (const x of l) if (x !== d && x.id.split("-")[0] === d.id.split("-")[0]) x.open = false; // para navegadores sin <details name>
+    requestAnimationFrame(() => {
+      const s = d.firstElementChild, r = s.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > innerHeight) s.scrollIntoView({block: "start"});
+    });
+  });
+  const abre = () => { const d = l.find(x => "#" + x.id === location.hash); if (d) d.open = true; };
+  addEventListener("hashchange", abre); abre();
+}
+</script>
 </body>
 </html>
