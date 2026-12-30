@@ -148,13 +148,18 @@ func (a *app) vista() vista {
 	return v
 }
 
+// elegida dice qué vale de lo que eligió la persona: una versión suya cuenta si tiene el archivo o si ya la tiene puesta.
+func elegida(j *nucleo.Juego, quiere string, rutas []string) string {
+	return j.Vale(quiere, func(v *nucleo.Version) bool {
+		return guardada(v) || len(rutas) > 0 && j.Puesta(rutas[0]) == v
+	})
+}
+
 // mirarVersiones completa la vista de un juego con la versión que toca y la que hay puesta.
 func mirarVersiones(w *vistaJuego, j *nucleo.Juego, quiere string) {
-	v := j.Elegir(quiere)
+	w.Elegida = elegida(j, quiere, w.Rutas)
+	v := j.Elegir(w.Elegida)
 	w.Version = v.Nombre
-	if quiere == nucleo.ConPruebas || quiere == v.Nombre {
-		w.Elegida = quiere
-	}
 	for i := range j.Versiones {
 		x := &j.Versiones[i]
 		if y := (vistaVer{x.Nombre, x.Canal, x.EnLinea(), guardada(x)}); y.EnLinea || y.Local || x == v {
@@ -252,7 +257,7 @@ func (a *app) motor(id string) (*nucleo.Motor, error) {
 		return nil, nucleo.Aviso{Texto: "Primero dime dónde está el juego."}
 	}
 	if len(j.Versiones) > 0 {
-		j = j.Con(j.Elegir(a.ajustes.Versiones[id]))
+		j = j.Con(j.Elegir(elegida(j, a.ajustes.Versiones[id], a.rutas[id])))
 	}
 	return &nucleo.Motor{Juego: j, Data: a.rutas[id][0], Elegidos: a.elegidos[id], Parche: func(ctx context.Context, p nucleo.Parche, av func(int64)) (string, error) {
 		for i := range j.Archivos {
@@ -331,7 +336,7 @@ func (a *app) elegirVersion(id, que string) resultado {
 	if a.trabajo != nil || j == nil || len(j.Versiones) == 0 || que != nucleo.Automatica && que != nucleo.ConPruebas && j.Elegir(que).Nombre != que {
 		return resultado{Texto: "Ahora no puedo cambiar de versión."}
 	}
-	if que == nucleo.Automatica {
+	if que = elegida(j, que, nil); que == nucleo.Automatica {
 		delete(a.ajustes.Versiones, id)
 	} else {
 		a.ajustes.Versiones[id] = que

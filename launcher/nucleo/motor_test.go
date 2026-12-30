@@ -316,7 +316,7 @@ func TestCatalogo(t *testing.T) {
 		t.Fatal(err)
 	}
 	c, err := LeerCatalogo(b)
-	if err != nil || len(c.Juegos) != 6 {
+	if err != nil || len(c.Juegos) != 7 || c.Juegos[6].Nombre != "Chaos Lineage" {
 		t.Fatal(err)
 	}
 	s := string(b)
@@ -327,8 +327,8 @@ func TestCatalogo(t *testing.T) {
 			t.Fatal("acepta " + q[1])
 		}
 	}
-	n := strings.Replace(s, `"numero": 2,`, `"numero": 7, "plataforma": "switch", "id": "X", "nombre": "Y"}, {"numero": 2,`, 1)
-	if c, err := LeerCatalogo([]byte(n)); err != nil || len(c.Juegos) != 6 {
+	n := strings.Replace(s, `"numero": 2,`, `"numero": 7, "plataforma": "switch", "id": "x", "nombre": "Y", "archivos": [{"nombre": "algo.nuevo"}]}, {"numero": 2,`, 1)
+	if c, err := LeerCatalogo([]byte(n)); err != nil || len(c.Juegos) != 7 {
 		t.Fatal("una plataforma futura no debe estropear el catálogo", err)
 	}
 }

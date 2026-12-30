@@ -22,6 +22,7 @@ Para compilarlo hace falta Go 1.27: `bash construir.sh`. Los parches se crean co
 
 **Añadir un juego o una versión.** Edita `web/catalogo.json`:
 
+- `subtitulo` lleva la consola y, si la tiene, la edición. Un juego de otra consola, sin `archivos`, sale como «Sin traducir todavía».
 - `tipo` es la etiqueta que sale junto al número: `Historia principal`, `Fandisk` o `Spin-off`.
 - `idioma` es opcional y, si falta, es castellano. Las versiones en otro idioma no salen en este launcher: se pueden añadir al catálogo sin que se mezclen.
 - `versiones` va de la más nueva a la más vieja. Cada una lleva su `canal`: `estable` o `pre`.

@@ -50,7 +50,12 @@ with sync_playwright() as w:
     assert pathlib.Path(x.value.path()).read_bytes() == (D / "esperado" / f"{uno['id']}GAME.cpk.otra").read_bytes()
     g.reload(); expect(g.get_by_text("Hay traducción nueva. ")).to_be_visible(); expect(g.get_by_text("Aquí hiciste la Vieja")).to_be_visible()
     g.locator(".juego").nth(1).locator("select").select_option("pruebas"); g.reload(); expect(g.locator(".juego").nth(1).locator("select")).to_have_value("pruebas")
-    g.locator(".juego").nth(1).locator("select").select_option("")
+    # quien eligió una versión concreta en la web anterior sigue en la que toca
+    for n, guardado, vale in ((0, "Prueba", "pruebas"), (1, "Prueba", ""), (1, "Beta", "pruebas"), (0, "Vieja", "pruebas")):
+        g.evaluate("([i,v])=>localStorage.setItem('dl-version',JSON.stringify({[i]:v}))", [cat[n]["id"], guardado]); g.reload()
+        expect(g.locator(".juego").nth(n).locator("select")).to_have_value(vale)
+    assert g.locator(".juego").nth(2).locator("option").all_inner_texts() == ["Estable (recomendada): Prueba", "Beta: ahora no hay", "Elegir un archivo .xdelta…"]
+    g.evaluate("localStorage.clear()")
     # sin carpeta: con los .cpk sueltos, con un ZIP sin comprimir y con uno comprimido
     g.goto(url)
     for modo in ("cpk", "zip64", zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):

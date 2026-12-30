@@ -2,6 +2,11 @@
 
 ## Launcher
 
+### Versión web (31-12-2026)
+- El selector de versión es más claro: **Estable**, **Beta** o un archivo `.xdelta` tuyo. Mientras no haya una estable, viene elegida la beta, que es la última pre-release.
+- Todos los juegos llevan debajo su consola y, si la tienen, su edición.
+- Aparece Chaos Lineage, de Nintendo Switch, todavía sin traducir.
+
 ### 1.1.0
 - Al abrirlo, avisa si hay una versión nueva de la traducción o del propio launcher, y la pone con un botón.
 - Puedes elegir versión en cada juego: la estable más reciente, la última aunque sea una pre-release, una concreta o un archivo `.xdelta` tuyo.

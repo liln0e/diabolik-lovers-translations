@@ -19,7 +19,7 @@ import (
 )
 
 // Version del launcher. Va aparte de las traducciones: solo cambia cuando cambia el programa.
-var Version = "1.1.0"
+var Version = "1.1.1"
 
 const idWinget = "liln0e.DLCastellano"
 

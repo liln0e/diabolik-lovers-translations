@@ -15,7 +15,7 @@ const dibujo = (id, clase) => {
 };
 const boton = (texto, clase, alPulsar) => crea("button", {type: "button", className: clase, onclick: alPulsar}, texto);
 const rojo = (texto, alPulsar) => { const b = boton("", "rojo", alPulsar); b.append(dibujo("estrella"), texto, dibujo("estrella")); return b; };
-const ROMANO = ["", "I", "II", "III", "IV", "V", "VI"];
+const ROMANO = ["", "I", "II", "III", "IV", "V", "VI", "VII"];
 
 let vista = null, foto = "", enCuadro = "", ajeno = false;
 
@@ -32,22 +32,23 @@ const TEXTOS = {
   "falta": ["No lo encuentro", "Elige la carpeta de Vita3K."],
 };
 
-const deCanal = v => v.nombre + (v.enLinea ? "" : v.local ? " (la tienes guardada)" : " (ya no se descarga)");
-
-// Lista para elegir versión: la estable, la pre-release, una concreta o un archivo.
+// Lista para elegir versión: la estable, la beta o un archivo de la persona.
 function versiones(j) {
-  const l = j.versiones || [], estable = l.find(v => v.canal === "estable" && v.enLinea), nueva = l.find(v => v.enLinea);
+  const l = j.versiones || [];
   if (!l.length) return null;
-  const op = (value, texto) => crea("option", {value, selected: value === j.elegida}, texto);
-  const auto = estable || nueva;
+  const estable = l.find(v => v.canal === "estable" && v.enLinea), nueva = l.find(v => v.enLinea);
+  const beta = nueva?.canal === "pre" && nueva; // solo si es más nueva que la estable
+  // Mientras no hay estable, la beta es lo que sale por defecto, y al llegar la estable se pasa a ella.
+  const suya = j.elegida !== "pruebas" && j.elegida, marcada = suya || (beta && (j.elegida || !estable) ? "pruebas" : "");
+  const op = (value, texto, disabled) => crea("option", {value, disabled, selected: value === marcada}, texto);
   const s = crea("select", {className: "version", disabled: !!vista.trabajo, ariaLabel: "Versión de la traducción de " + j.nombre, onchange: async e => {
-      if (e.target.value === "*") { e.target.value = j.elegida; return elegir(j, true); }
-      const r = await motor.version(j.id, e.target.value);
-      if (!r.bien) { cuadro("", "No he podido seguir", r.texto, boton("Cerrar", "claro", cierra)); e.target.value = j.elegida; }
+      if (e.target.value === "*") { e.target.value = marcada; return elegir(j, true); }
+      const r = await motor.version(j.id, estable ? e.target.value : "");
+      if (!r.bien) { cuadro("", "No he podido seguir", r.texto, boton("Cerrar", "claro", cierra)); e.target.value = marcada; }
     }},
-    auto && op("", estable ? `Estable más reciente: ${auto.nombre}` : `La más reciente: ${auto.nombre}`),
-    nueva?.canal === "pre" && op("pruebas", `Con pre-releases: ${nueva.nombre}`),
-    crea("optgroup", {label: "Una versión concreta"}, ...l.map(v => op(v.nombre, deCanal(v)))),
+    op("", estable ? `Estable (recomendada): ${estable.nombre}` : "Estable: aún no hay", !estable),
+    op("pruebas", beta ? `Beta (en pruebas): ${beta.nombre}` : "Beta: ahora no hay", !beta),
+    suya && op(suya, `Tu archivo: ${suya}`),
     op("*", "Elegir un archivo .xdelta…"));
   s.dataset.id = j.id + "version";
   return crea("label", {className: "elige"}, "Versión", s);

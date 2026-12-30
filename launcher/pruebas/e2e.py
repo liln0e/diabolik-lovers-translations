@@ -72,21 +72,24 @@ try:
             c = g.locator(".juego").nth(n); c.get_by_role("button", name=boton).click()
             expect(g.locator("#titulo")).to_have_text("¡Listo, en castellano!", timeout=60000); igual(f"PCSG9990{n+1}", "GAME.cpk", v)
             g.get_by_role("button", name="Vale").click(); expect(c.get_by_text(estado)).to_be_visible()
-        assert g.get_by_label("Versión de la traducción de " + NOMBRES[0]).locator("option").all_inner_texts() == ["La más reciente: Prueba", "Con pre-releases: Prueba", "Prueba", "Vieja (la tienes guardada)", "Elegir un archivo .xdelta…"]
-        assert g.get_by_label("Versión de la traducción de " + NOMBRES[1]).locator("option").all_inner_texts()[:2] == ["Estable más reciente: Prueba", "Con pre-releases: Beta"]
-        elige(0, "Vieja"); cambia(0, "Cambiar", "otra", "Tienes la Vieja")
+        assert g.get_by_label("Versión de la traducción de " + NOMBRES[0]).locator("option").all_inner_texts() == ["Estable: aún no hay", "Beta (en pruebas): Prueba", "Elegir un archivo .xdelta…"]
+        assert g.get_by_label("Versión de la traducción de " + NOMBRES[1]).locator("option").all_inner_texts() == ["Estable (recomendada): Prueba", "Beta (en pruebas): Beta", "Elegir un archivo .xdelta…"]
+        assert g.get_by_label("Versión de la traducción de " + NOMBRES[2]).locator("option").all_inner_texts()[:2] == ["Estable (recomendada): Prueba", "Beta: ahora no hay"]
+        expect(g.get_by_label("Versión de la traducción de " + NOMBRES[0])).to_have_value("pruebas"); expect(g.get_by_label("Versión de la traducción de " + NOMBRES[1])).to_have_value("")
+        def suyo(f):
+            elige(0, "*"); g.wait_for_selector(".lista li"); g.fill(".sitio input", str(D / "guardados")); g.press(".sitio input", "Enter"); g.get_by_role("button", name=f"Usar {f}").click()
+        suyo("mi parche (1).xdelta"); g.locator("#botones").get_by_role("button", name="Ahora no").click(); expect(g.get_by_role("option", name="Tu archivo: Vieja")).to_have_count(1); cambia(0, "Cambiar", "otra", "Tienes la Vieja")
         elige(1, "pruebas"); expect(g.get_by_text("Hay traducción nueva. ")).to_be_visible(); cambia(1, "Actualizar", "otra", "Tienes la Beta")
         elige(1, ""); expect(g.get_by_text("Tienes una más nueva")).to_be_visible()
-        elige(0, ""); expect(g.locator("#novedades").get_by_role("button", name="Actualizar el juego")).to_be_visible()
+        elige(0, "pruebas"); expect(g.locator("#novedades").get_by_role("button", name="Actualizar el juego")).to_be_visible()
         if fotos: g.screenshot(path=fotos / "versiones.png", full_page=True)
         # un .xdelta elegido a mano: el bueno deja elegida su versión; uno desconocido no se usa
         (D / "guardados/raro.xdelta").write_bytes(b"nada")
-        elige(0, "*"); g.wait_for_selector(".lista li"); g.fill(".sitio input", str(D / "guardados")); g.press(".sitio input", "Enter")
-        g.get_by_role("button", name="Usar raro.xdelta").click(); expect(g.get_by_text("No reconozco ese parche")).to_be_visible()
+        suyo("raro.xdelta"); expect(g.get_by_text("No reconozco ese parche")).to_be_visible()
         g.get_by_role("button", name="Usar mi parche (1).xdelta").click(); expect(g.locator("#titulo")).to_have_text("Parche reconocido")
         g.locator("#botones").get_by_role("button", name="Ahora no").click(); expect(g.get_by_label("Versión de la traducción de " + NOMBRES[0])).to_have_value("Vieja")
         # con dos atrasados, un solo botón los actualiza
-        elige(0, ""); elige(1, "Prueba"); cambia(1, "Cambiar", "es", "Tienes la Prueba"); elige(1, "Beta")
+        elige(0, "pruebas"); elige(1, ""); cambia(1, "Cambiar", "es", "Tienes la Prueba"); elige(1, "pruebas")
         g.get_by_role("button", name="Actualizar los 2 juegos").click(); expect(g.locator("#titulo")).to_have_text("¡Listo, al día!", timeout=60000)
         igual("PCSG99901", "GAME.cpk", "es"); igual("PCSG99902", "GAME.cpk", "otra"); g.get_by_role("button", name="Vale").click()
         # Visual C++, solo en Windows: avisa, no abre una descarga dañada y se puede dejar para otro día
@@ -100,11 +103,11 @@ try:
             expect(g.locator("#cuerpo")).to_contain_text("no se ha descargado bien"); g.get_by_role("button", name="Cerrar").click()
             vc.get_by_role("button", name="Ahora no").click(); expect(vc).to_have_count(0)
         # el launcher se cambia por el nuevo, en la misma ventana, y recuerda lo elegido
-        expect(g.get_by_text("Tienes la 1.1.0 y ha salido la 9.9.9.")).to_be_visible(); antes = copia.read_bytes()
+        expect(g.get_by_text("Tienes la 1.1.1 y ha salido la 9.9.9.")).to_be_visible(); antes = copia.read_bytes()
         g.get_by_role("button", name="Actualizar el launcher").click(); expect(g.locator("#version")).to_have_text("Launcher 9.9.9.", timeout=60000)
         assert copia.read_bytes() != antes and g.url != url; raiz = g.url.rsplit("/", 2)[0]; p.wait(20); expect(g.locator("#novedades > *")).to_have_count(0)
         g.click("#elegir"); g.wait_for_selector(".lista li"); g.fill(".sitio input", str(datos)); g.press(".sitio input", "Enter"); g.get_by_role("button", name="Usar esta carpeta").click()
-        expect(g.get_by_label("Versión de la traducción de " + NOMBRES[1])).to_have_value("Beta"); expect(g.get_by_text("En castellano", exact=True)).to_have_count(6)
+        expect(g.get_by_label("Versión de la traducción de " + NOMBRES[1])).to_have_value("pruebas"); expect(g.get_by_text("En castellano", exact=True)).to_have_count(6)
         t = time.time()
         while list(sitio.glob("*.viejo")): assert time.time() - t < 20, "no se borra el launcher viejo"; time.sleep(.5)
         assert [x.name for x in sitio.iterdir()] == [app], list(sitio.iterdir())

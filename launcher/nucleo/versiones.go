@@ -27,7 +27,7 @@ const (
 	Pre     = "pre"
 )
 
-// Lo que puede elegir cada persona en un juego. Cualquier otra cosa es el nombre de una versión.
+// Lo que puede elegir cada persona en un juego. Cualquier otra cosa es el nombre de una versión de la que tiene el archivo.
 const (
 	Automatica = ""        // la estable más reciente o, si no hay, la pre-release más reciente
 	ConPruebas = "pruebas" // la más reciente, aunque sea una pre-release
@@ -114,6 +114,24 @@ func (j *Juego) Elegir(que string) *Version {
 		primera = &j.Versiones[0]
 	}
 	return primera
+}
+
+// Vale pone al día lo que eligió la persona. Un nombre solo cuenta si no es ya la
+// estable ni la beta de ahora, que se siguen actualizando, y si puede ponerse esa versión.
+func (j *Juego) Vale(que string, puede func(*Version) bool) string {
+	if que == Automatica || que == ConPruebas {
+		return que
+	}
+	v := j.Elegir(que)
+	switch {
+	case v == nil || v.Nombre != que || v == j.Elegir(Automatica):
+		return Automatica
+	case v == j.Elegir(ConPruebas):
+		return ConPruebas
+	case !puede(v):
+		return Automatica
+	}
+	return que
 }
 
 // Con da el juego preparado para poner esa versión: las demás cuentan como «anteriores».

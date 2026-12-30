@@ -16,8 +16,14 @@ const motor = (() => {
   // Solo se ofrecen las versiones que se pueden descargar y las que la persona trae en un .xdelta.
   const enLinea = v => v.archivos.every(a => a.parche.url);
   const local = (j, v, a) => locales[[j.id, v.nombre, a.nombre].join("|")];
-  const versiones = j => (j.versiones || (j.archivos ? [{nombre: j.version, canal: "pre", archivos: j.archivos}] : [])).filter(v => (v.idioma || "es") === "es" && (enLinea(v) || v.archivos.every(a => local(j, v, a))));
-  const toca = j => { const t = versiones(j), l = t.filter(enLinea), q = quiere[j.id]; return t.find(v => v.nombre === q) || q !== "pruebas" && l.find(v => v.canal === "estable") || l[0]; };
+  const versiones = j => (j.versiones || (j.archivos ? [{nombre: j.version, canal: /^pre/i.test(j.version) ? "pre" : "estable", archivos: j.archivos}] : [])).filter(v => (v.idioma || "es") === "es" && (enLinea(v) || v.archivos.every(a => local(j, v, a))));
+  const estable = j => versiones(j).find(v => v.canal === "estable" && enLinea(v)), nueva = j => versiones(j).find(enLinea);
+  // Lo que vale de lo elegido: el nombre de una versión solo cuenta si no es ya la estable ni la beta de ahora.
+  const elegida = j => {
+    const q = quiere[j.id] || "", v = versiones(j).find(x => x.nombre === q), es = x => x?.nombre === q;
+    return q === "pruebas" ? q : !v || es(estable(j) || nueva(j)) ? "" : es(nueva(j)) ? "pruebas" : v.archivos.every(a => local(j, v, a)) ? q : "";
+  };
+  const toca = j => { const q = elegida(j); return versiones(j).find(v => v.nombre === q) || q !== "pruebas" && estable(j) || nueva(j); };
   // El juego preparado para esa versión: las demás cuentan como «anteriores».
   const con = (j, v) => ({...j, versiones: undefined, version: v.nombre, archivos: j.archivos.map(a => {
     const c = v.archivos.find(x => x.nombre === a.nombre);
@@ -28,7 +34,7 @@ const motor = (() => {
   const datos = async () => {
     const juegos = [];
     for (const j of cat.juegos) {
-      const v = {id: j.id, numero: j.numero, nombre: j.nombre, subtitulo: j.subtitulo || "", tipo: j.tipo || "", version: "", elegida: quiere[j.id] === "pruebas" || versiones(j).some(x => x.nombre === quiere[j.id]) ? quiere[j.id] : "", puesta: "", versiones: versiones(j).map(x => ({nombre: x.nombre, canal: x.canal, enLinea: enLinea(x), local: x.archivos.every(a => local(j, x, a))})), ruta: dirs[j.id] ? "sí" : "", rutas: [], originales: false, estado: "falta"};
+      const v = {id: j.id, numero: j.numero, nombre: j.nombre, subtitulo: j.subtitulo || "", tipo: j.tipo || "", version: "", elegida: elegida(j), puesta: "", versiones: versiones(j).map(x => ({nombre: x.nombre, canal: x.canal, enLinea: enLinea(x), local: x.archivos.every(a => local(j, x, a))})), ruta: dirs[j.id] ? "sí" : "", rutas: [], originales: false, estado: "falta"};
       if (!j.archivos?.length) v.estado = "sin-parche";
       else if (dirs[j.id]) Object.assign(v, await mira(j, toca(j), dirs[j.id]));
       else {
@@ -85,6 +91,7 @@ const motor = (() => {
     const entra = async (d, ruta) => { try { for (const n of ruta) d = await d.getDirectoryHandle(n); return d; } catch { return null; } };
     const res = {};
     for (const j of cat.juegos) {
+      if (j.plataforma !== "vita3k") continue;
       const rutas = [["ux0", "app", j.id, "data"], ["app", j.id, "data"], [j.id, "data"], ["fs", "ux0", "app", j.id, "data"], ["portable", "fs", "ux0", "app", j.id, "data"], ["vita", "ux0", "app", j.id, "data"], ["files", "vita", "ux0", "app", j.id, "data"], ["Vita3K", "ux0", "app", j.id, "data"]];
       if (raiz.name === j.id) rutas.push(["data"]);
       for (const r of rutas) { const d = await entra(raiz, r); if (d) { res[j.id] = d; break; } }
@@ -120,7 +127,7 @@ const motor = (() => {
       if (!s || (v.idioma || "es") !== "es" || s !== a.parche.sha256 && s !== a["a-mano"]?.sha256) continue;
       if (x.id !== j.id) return {texto: `Ese parche es de otro juego: ${x.nombre}.`};
       locales[[j.id, v.nombre, a.nombre].join("|")] = f;
-      quiere[j.id] = v.nombre; guarda("version", quiere);
+      quiere[j.id] = v.nombre; quiere[j.id] = elegida(x); guarda("version", quiere);
       await pinta();
       return {bien: true, texto: `Es la ${v.nombre}. La he dejado elegida.`};
     }
@@ -151,7 +158,7 @@ const motor = (() => {
       cambio = v => { ultima = v; f(v); };
       const trae = async () => {
         const c = await (await fetch("catalogo.json", {cache: "no-cache"})).json();
-        c.juegos = c.juegos.filter(j => j.plataforma === "vita3k");
+        c.juegos = c.juegos.filter(j => j.plataforma === "vita3k" || !j.archivos?.length);
         cat = c;
       };
       await trae();

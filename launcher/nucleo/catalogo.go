@@ -36,7 +36,7 @@ type Juego struct {
 	ID         string    `json:"id"`
 	Nombre     string    `json:"nombre"`
 	Subtitulo  string    `json:"subtitulo,omitempty"`
-	Tipo       string    `json:"tipo,omitempty"` // historia principal o fandisk
+	Tipo       string    `json:"tipo,omitempty"` // historia principal, fandisk o spin-off
 	Version    string    `json:"version,omitempty"`
 	Archivos   []Archivo `json:"archivos,omitempty"`
 	Versiones  []Version `json:"versiones,omitempty"`
@@ -57,9 +57,10 @@ var plataformas = map[string]*regexp.Regexp{
 var Origen = "https://github.com/liln0e/diabolik-lovers-translations/releases/download/"
 
 var (
-	reCpk    = regexp.MustCompile(`^[A-Z0-9_]{1,40}\.cpk$`)
-	reParche = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,99}\.xdelta$`)
-	reSHA    = regexp.MustCompile(`^[0-9a-f]{64}$`)
+	reCpk     = regexp.MustCompile(`^[A-Z0-9_]{1,40}\.cpk$`)
+	reParche  = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,99}\.xdelta$`)
+	reAnuncio = regexp.MustCompile(`^[a-z][a-z-]{0,39}$`)
+	reSHA     = regexp.MustCompile(`^[0-9a-f]{64}$`)
 )
 
 func (h Huella) bien() bool { return h.Bytes > 0 && h.Bytes < 1<<33 && reSHA.MatchString(h.SHA256) }
@@ -85,7 +86,12 @@ func LeerCatalogo(b []byte) (*Catalogo, error) {
 	for _, j := range c.Juegos {
 		reID := plataformas[j.Plataforma]
 		if reID == nil {
-			continue // de una versión más nueva del launcher
+			// De otra consola solo se enseña que existe. Si ya tiene traducción, es de una versión más nueva del launcher.
+			if len(j.Archivos) == 0 && len(j.Versiones) == 0 && reAnuncio.MatchString(j.ID) && !ids[j.ID] && j.Nombre != "" {
+				ids[j.ID] = true
+				conocidos = append(conocidos, j)
+			}
+			continue
 		}
 		if !reID.MatchString(j.ID) || ids[j.ID] || j.Nombre == "" {
 			return nil, mal

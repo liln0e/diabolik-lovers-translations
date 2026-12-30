@@ -30,6 +30,21 @@ func TestElegirVersion(t *testing.T) {
 	}
 }
 
+// Lo guardado por un launcher anterior, que dejaba elegir una versión concreta, no deja a nadie atrás.
+func TestValeLoElegido(t *testing.T) {
+	c := func(url string) []Cambio { return []Cambio{{Nombre: "GAME.cpk", Parche: Parche{URL: url}}} }
+	j := Juego{Versiones: []Version{{Nombre: "2-pre", Canal: Pre, Archivos: c("x")}, {Nombre: "1.0", Canal: Estable, Archivos: c("x")}, {Nombre: "p1", Canal: Pre, Archivos: c("")}}}
+	for _, x := range []struct {
+		que   string
+		tiene bool
+		sale  string
+	}{{"", false, ""}, {ConPruebas, false, ConPruebas}, {"1.0", true, ""}, {"2-pre", false, ConPruebas}, {"p1", false, ""}, {"p1", true, "p1"}, {"no existe", true, ""}} {
+		if s := j.Vale(x.que, func(*Version) bool { return x.tiene }); s != x.sale {
+			t.Error(x, s)
+		}
+	}
+}
+
 // Se pasa de una versión a otra, hacia delante y hacia atrás, y se vuelve al japonés.
 func TestCambiarDeVersion(t *testing.T) {
 	w := monta(t, "PCSG00826", tres...)

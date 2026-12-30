@@ -7,7 +7,7 @@
       "id": "PCSG00272",
       "nombre": "Haunted Dark Bridal",
       "tipo": "Historia principal",
-      "subtitulo": "Limited V Edition",
+      "subtitulo": "PS Vita · Limited V Edition",
       "version": "Pre-release 3",
       "archivos": [
         {
@@ -93,7 +93,7 @@
       "id": "PCSG00476",
       "nombre": "More, Blood",
       "tipo": "Historia principal",
-      "subtitulo": "Limited V Edition",
+      "subtitulo": "PS Vita · Limited V Edition",
       "version": "Pre-release 3",
       "archivos": [
         {
@@ -202,6 +202,7 @@
       "id": "PCSG00472",
       "nombre": "Vandead Carnival",
       "tipo": "Fandisk",
+      "subtitulo": "PS Vita",
       "version": "Pre-release 3",
       "archivos": [
         {
@@ -309,21 +310,32 @@
       "plataforma": "vita3k",
       "id": "PCSG00530",
       "nombre": "Dark Fate",
-      "tipo": "Historia principal"
+      "tipo": "Historia principal",
+      "subtitulo": "PS Vita"
     },
     {
       "numero": 5,
       "plataforma": "vita3k",
       "id": "PCSG00826",
       "nombre": "Lunatic Parade",
-      "tipo": "Fandisk"
+      "tipo": "Fandisk",
+      "subtitulo": "PS Vita"
     },
     {
       "numero": 6,
       "plataforma": "vita3k",
       "id": "PCSG00910",
       "nombre": "Lost Eden",
-      "tipo": "Historia principal"
+      "tipo": "Historia principal",
+      "subtitulo": "PS Vita"
+    },
+    {
+      "numero": 7,
+      "plataforma": "switch",
+      "id": "chaos-lineage",
+      "nombre": "Chaos Lineage",
+      "tipo": "Spin-off",
+      "subtitulo": "Nintendo Switch"
     }
   ]
 }

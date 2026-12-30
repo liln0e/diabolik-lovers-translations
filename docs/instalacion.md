@@ -92,20 +92,23 @@ Cada vez que lo abres con conexión, el launcher mira si hay algo nuevo y te lo 
 
 No cambia nada hasta que pulsas el botón. Los launchers anteriores al 1.1.0 no saben actualizarse: descarga este una vez y sustituye el que tenías.
 
+<a id="versiones"></a>
+
 En la tarjeta de cada juego, **Versión** te deja elegir cuál quieres:
 
 | Opción | Qué pone |
 |---|---|
-| **Estable más reciente** | La última versión terminada. Es la que viene elegida. Mientras un juego solo tenga pre-releases, verás **La más reciente**, que pone la última pre-release |
-| **Con pre-releases** | La última que haya, aunque todavía esté en pruebas |
-| **Una versión concreta** | Esa, y se queda ahí: no te avisa de las nuevas. También sirve para volver a una anterior |
-| **Elegir un archivo .xdelta…** | La del parche que ya tienes descargado |
+| **Estable (recomendada)** | La última versión terminada. Mientras un juego no tenga ninguna, pone «aún no hay» y no se puede elegir |
+| **Beta (en pruebas)** | La última pre-release: se puede jugar, pero todavía puede tener fallos. Es la que viene elegida mientras no haya estable. Si la estable es más nueva, pone «ahora no hay» |
+| **Elegir un archivo .xdelta…** | La del parche que ya tienes descargado, aunque sea de una versión anterior |
+
+Cuando salga la primera estable, el launcher te la ofrecerá. Si prefieres seguir probando las siguientes betas, elige **Beta**.
+
+> En la app 1.1.0 los nombres son otros: **La más reciente** y **Con pre-releases** ponen ahora mismo la beta, y **Una versión concreta** deja fija la que elijas.
 
 **Si ya tienes el parche en el ordenador**, no lo descarga otra vez. Busca los `.xdelta` junto al launcher, en una carpeta
 `parches` a su lado y en Descargas, Escritorio y Documentos. Los reconoce por el contenido, así que da igual el nombre,
 y valen los dos que hay en cada Release. Si uno no es de ninguna versión publicada, no lo usa.
-
-En la versión web puedes elegir entre las que se pueden descargar, y siempre es la última: no hay que actualizarla.
 
 **A mano también se puede.** Para la traducción, aplica el `.xdelta` nuevo sobre tu `GAME.cpk` japonés, no sobre el que ya está en castellano
 ([los pasos](#a-mano)). Para el launcher, descarga el nuevo y ponlo en lugar del viejo.
@@ -122,7 +125,7 @@ En la versión web puedes elegir entre las que se pueden descargar, y siempre es
 Tu juego no se sube a internet: todo se hace en el móvil. Deja libres unos 6 GB, además de lo que ocupe tu ZIP.
 La web también funciona en el ordenador, pero la app es más cómoda.
 
-La web es siempre la última versión, así que no hay que actualizarla. También puedes elegir la estable, la pre-release, una versión concreta o un `.xdelta` tuyo, y se acuerda de lo que elegiste. Android no deja que una web haga todo lo que hace la app:
+La web es siempre la última versión, así que no hay que actualizarla. También puedes [elegir la estable, la beta o un `.xdelta` tuyo](#versiones). Se acuerda de si elegiste la estable o la beta; el `.xdelta` lo tienes que volver a elegir si cierras la página. Android no deja que una web haga todo lo que hace la app:
 
 | | App de ordenador | Web en Android |
 |---|---|---|
