@@ -7,7 +7,7 @@ include("$ENV{VITASDK}/share/vita.cmake" REQUIRED)
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -std=gnu11 -O2 -Wall -ffile-prefix-map=${CMAKE_SOURCE_DIR}=.")
 add_executable(${PROJECT_NAME} src/main.c src/consola.c src/red.c
   motor/vcdiff.c motor/sha256.c motor/catalogo.c motor/instalar.c motor/archivos_vita.c terceros/cJSON.c)
-target_link_libraries(${PROJECT_NAME} vita2d freetype png jpeg bz2 curl ssl crypto z zstd pthread m c
+target_link_libraries(${PROJECT_NAME} -Wl,--wrap=inet_pton vita2d freetype png jpeg bz2 curl ssl crypto z zstd pthread m c
   SceAppMgr_stub SceAppUtil_stub SceCommonDialog_stub SceCtrl_stub SceDisplay_stub SceGxm_stub SceIofilemgr_stub
   SceNet_stub SceNetCtl_stub ScePgf_stub ScePvf_stub ScePower_stub SceRtc_stub SceShellSvc_stub SceSysmem_stub SceSysmodule_stub
   SceKernelModulemgr_stub)

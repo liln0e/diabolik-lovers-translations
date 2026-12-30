@@ -8,6 +8,11 @@
 #include <stdio.h>
 #include <string.h>
 
+// En Vita3K, inet_pton da un valor negativo con un nombre de dominio y curl lo
+// toma por una IP, asi que falla el certificado. Se enlaza con --wrap=inet_pton.
+int __real_inet_pton(int af, const char *s, void *d);
+int __wrap_inet_pton(int af, const char *s, void *d) { return __real_inet_pton(af, s, d) == 1; }
+
 static char fallo[CURL_ERROR_SIZE + 32];
 const char *red_error(void) { return fallo; }
 

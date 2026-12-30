@@ -33,7 +33,6 @@ static const char *URLS[] = {
 };
 
 static Catalogo cat;
-static vita2d_font *fina, *gorda;
 static unsigned aceptar = SCE_CTRL_CROSS, volver = SCE_CTRL_CIRCLE;
 static const char *b_ok = "X", *b_no = "O";
 static int rp, sin_red;
@@ -42,11 +41,19 @@ typedef struct { int tiene; Estado e; char version[48]; } Ficha;
 static Ficha fichas[MAX_JUEGOS];
 
 // ---------- dibujo ----------
+// Una fuente por tamano y grosor: vita2d reescala las letras ya dibujadas a otro
+// tamano y salen borrosas o con trazos de menos.
+static vita2d_font *fuente(int t, int negrita) {
+  static vita2d_font *f[2][32];
+  static const char *l[] = {"app0:Lato-Regular.ttf", "app0:Lato-Bold.ttf"};
+  if (!f[negrita][t]) f[negrita][t] = vita2d_load_font_file(l[negrita]);
+  return f[negrita][t];
+}
 static void letra(int x, int y, unsigned c, int t, int negrita, const char *f, ...) {
   char s[600];
   va_list a;
   va_start(a, f), vsnprintf(s, sizeof s, f, a), va_end(a);
-  vita2d_font_draw_text(negrita ? gorda : fina, x, y, c, t, s);
+  vita2d_font_draw_text(fuente(t, negrita), x, y, c, t, s);
 }
 // Parte el texto por palabras. Devuelve la y siguiente.
 static int parrafo(int x, int y, int ancho, unsigned c, int t, const char *s) {
@@ -58,7 +65,7 @@ static int parrafo(int x, int y, int ancho, unsigned c, int t, const char *s) {
     strcpy(antes, l);
     if (n) strcat(l, " ");
     strncat(l, s, k);
-    if (n && vita2d_font_text_width(fina, t, l) > ancho) {
+    if (n && vita2d_font_text_width(fuente(t, 0), t, l) > ancho) {
       letra(x, y, c, t, 0, "%s", antes), y += t * 3 / 2;
       snprintf(l, sizeof l, "%.*s", (int)k, s);
     }
@@ -205,7 +212,7 @@ static void mirar(void) {
 static void poner(const Juego *j, const Version *v) {
   Ficha *f = &fichas[j - cat.j];
   char t[500], a[24];
-  if (rp != 1 && !mensaje("Falta rePatch", rp ? "No puedo saber si tienes rePatch, porque la consola no me deja leer su configuración. Sin él, el juego seguirá en japonés." :
+  if (rp != 1 && !mensaje(rp ? "¿Tienes rePatch?" : "Falta rePatch", rp ? "No puedo saber si tienes rePatch, porque la consola no me deja leer su configuración. Sin él, el juego seguirá en japonés." :
                           "No veo rePatch en la configuración de la consola. Sin él, el juego seguirá en japonés. Puedes instalar rePatch reLoaded con AutoPlugin 2.", "Seguir igualmente")) return;
   if (f->e == E_OTRO && !mensaje("Ya hay otro parche", "Este juego ya tiene un parche en rePatch que no reconozco. Si sigues, se sustituye por el nuestro.", "Sustituirlo")) return;
   snprintf(t, sizeof t, "%s, %s.\nOcupa %s en la tarjeta. El juego original no se toca y puedes volver al japonés cuando quieras.", j->nombre, v->nombre, gb(hace_falta(&E, v), a));
@@ -319,7 +326,6 @@ int main(void) {
   scePowerSetArmClockFrequency(444);
   vita2d_init();
   vita2d_set_clear_color(FONDO);
-  fina = vita2d_load_font_file("app0:Lato-Regular.ttf"), gorda = vita2d_load_font_file("app0:Lato-Bold.ttf");
   int puede = !ar_carpeta(DATOS "/parches");
   if (leer_catalogo(DATOS "/catalogo.json")) leer_catalogo("app0:catalogo.json");
   rp = consola_repatch();
