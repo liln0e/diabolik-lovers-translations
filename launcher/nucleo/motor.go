@@ -32,6 +32,7 @@ const (
 	Japones     Estado = "japones"     // original
 	Castellano  Estado = "castellano"  // parche puesto
 	Anterior    Estado = "anterior"    // versión anterior del parche
+	Posterior   Estado = "posterior"   // hay puesta una más nueva que la elegida
 	AMedias     Estado = "a-medias"    // unos archivos sí y otros no
 	Desconocido Estado = "desconocido" // otro parche o archivo dañado
 	SinParche   Estado = "sin-parche"  // aún no hay traducción de este juego

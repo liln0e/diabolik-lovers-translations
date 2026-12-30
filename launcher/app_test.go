@@ -25,8 +25,11 @@ var xdelta = []byte{0xD6, 0xC3, 0xC4, 0, 0, 0, 10, 4, 0, 4, 1, 0, 'h', 'o', 'l',
 
 func prueba(t *testing.T) (*app, string, *[]byte) {
 	t.Setenv("LOCALAPPDATA", t.TempDir())
+	t.Setenv("APPDATA", t.TempDir())
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
 	t.Setenv("HOME", t.TempDir())
+	t.Setenv("USERPROFILE", t.TempDir())
 	cuerpo := xdelta
 	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.Write(cuerpo) }))
 	t.Cleanup(s.Close)

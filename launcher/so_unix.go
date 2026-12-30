@@ -18,4 +18,6 @@ func abrir(url string) error {
 	return exec.Command(p, url).Run()
 }
 
+func esconder(*exec.Cmd) {}
+
 var elevar = func(string) error { return errors.New("no") }

@@ -1,6 +1,6 @@
 """Prueba el launcher de principio a fin en un navegador sin ventana.
 Uso: python e2e.py <carpeta de preparar.sh> <launcher> [puerto] [canal] [carpeta de fotos]"""
-import http.server, threading, sys, subprocess, pathlib, hashlib, time, functools, urllib.request, urllib.error
+import os, shutil, http.server, threading, sys, subprocess, pathlib, hashlib, time, functools, urllib.request, urllib.error
 from playwright.sync_api import sync_playwright, expect
 D = pathlib.Path(sys.argv[1]).resolve(); exe = pathlib.Path(sys.argv[2]).resolve()
 puerto = int(sys.argv[3]) if len(sys.argv) > 3 else 9123
@@ -16,7 +16,14 @@ def igual(j, a, v):
     assert hashlib.sha256(x.read_bytes()).digest() == hashlib.sha256((D / "esperado" / f"{j}{a}.{v}").read_bytes()).digest(), (j, a, v)
 JUEGOS = {f"PCSG9990{i}": ["GAME.cpk"] for i in range(1, 5)} | {"PCSG99905": ["GAME.cpk", "STORY.cpk", "SYSTEM.cpk"], "PCSG99906": ["STORY.cpk", "SYSTEM.cpk"]}
 NOMBRES = ["Haunted Dark Bridal", "More, Blood", "Vandead Carnival", "Dark Fate", "Lunatic Parade", "Lost Eden"]
-p = subprocess.Popen([str(exe), "-sin-navegador"], stdout=subprocess.PIPE, text=True)
+# Casa de mentira: ni lee ni toca los ajustes y descargas de verdad.
+casa = D / "casa"; shutil.rmtree(casa, ignore_errors=True); (casa / "Downloads").mkdir(parents=True)
+ENV = os.environ | {"USERPROFILE": str(casa), "HOME": str(casa), "APPDATA": str(casa / "conf"), "LOCALAPPDATA": str(casa / "cache"), "XDG_CONFIG_HOME": str(casa / "conf"), "XDG_CACHE_HOME": str(casa / "cache")}
+shutil.copy(D / "guardados/mi parche (1).xdelta", casa / "Downloads/lo que sea.xdelta")
+sitio = D / "instalado"; shutil.rmtree(sitio, ignore_errors=True); app = "Launcher.app" if sys.platform == "darwin" else exe.name
+copia = sitio / app / "Contents/MacOS" / exe.name if sys.platform == "darwin" else sitio / app; copia.parent.mkdir(parents=True); shutil.copy(exe, copia)
+def abre(e, **mas): return subprocess.Popen([str(e), "-sin-navegador"], stdout=subprocess.PIPE, text=True, env=ENV | mas)
+p = abre(copia)
 try:
     url = p.stdout.readline().strip(); assert url.startswith("http://127.0.0.1:"), url
     raiz = url.rsplit("/", 2)[0]
@@ -56,6 +63,38 @@ try:
         g.get_by_role("button", name="Usar guardado.cpk").click()
         expect(g.locator("#titulo")).to_have_text("¡Listo, en castellano!", timeout=60000); igual("PCSG99902", "GAME.cpk", "es")
         g.get_by_role("button", name="Vale").click()
+        # versiones: una vieja que solo está en el ordenador, con otro nombre, y una pre-release más nueva que la estable
+        def elige(n, v): g.get_by_label("Versión de la traducción de " + NOMBRES[n]).select_option(v)
+        def cambia(n, boton, v, estado):
+            c = g.locator(".juego").nth(n); c.get_by_role("button", name=boton).click()
+            expect(g.locator("#titulo")).to_have_text("¡Listo, en castellano!", timeout=60000); igual(f"PCSG9990{n+1}", "GAME.cpk", v)
+            g.get_by_role("button", name="Vale").click(); expect(c.get_by_text(estado)).to_be_visible()
+        assert g.get_by_label("Versión de la traducción de " + NOMBRES[0]).locator("option").all_inner_texts() == ["La más reciente: Prueba", "Con pre-releases: Prueba", "Prueba", "Vieja (la tienes guardada)", "Elegir un archivo .xdelta…"]
+        assert g.get_by_label("Versión de la traducción de " + NOMBRES[1]).locator("option").all_inner_texts()[:2] == ["Estable más reciente: Prueba", "Con pre-releases: Beta"]
+        elige(0, "Vieja"); cambia(0, "Cambiar", "otra", "Tienes la Vieja")
+        elige(1, "pruebas"); expect(g.get_by_text("Hay traducción nueva. ")).to_be_visible(); cambia(1, "Actualizar", "otra", "Tienes la Beta")
+        elige(1, ""); expect(g.get_by_text("Tienes una más nueva")).to_be_visible()
+        elige(0, ""); expect(g.locator("#novedades").get_by_role("button", name="Actualizar el juego")).to_be_visible()
+        if fotos: g.screenshot(path=fotos / "versiones.png", full_page=True)
+        # un .xdelta elegido a mano: el bueno deja elegida su versión; uno desconocido no se usa
+        (D / "guardados/raro.xdelta").write_bytes(b"nada")
+        elige(0, "*"); g.wait_for_selector(".lista li"); g.fill(".sitio input", str(D / "guardados")); g.press(".sitio input", "Enter")
+        g.get_by_role("button", name="Usar raro.xdelta").click(); expect(g.get_by_text("No reconozco ese parche")).to_be_visible()
+        g.get_by_role("button", name="Usar mi parche (1).xdelta").click(); expect(g.locator("#titulo")).to_have_text("Parche reconocido")
+        g.get_by_role("button", name="Ahora no").click(); expect(g.get_by_label("Versión de la traducción de " + NOMBRES[0])).to_have_value("Vieja")
+        # con dos atrasados, un solo botón los actualiza
+        elige(0, ""); elige(1, "Prueba"); cambia(1, "Cambiar", "es", "Tienes la Prueba"); elige(1, "Beta")
+        g.get_by_role("button", name="Actualizar los 2 juegos").click(); expect(g.locator("#titulo")).to_have_text("¡Listo, al día!", timeout=60000)
+        igual("PCSG99901", "GAME.cpk", "es"); igual("PCSG99902", "GAME.cpk", "otra"); g.get_by_role("button", name="Vale").click()
+        # el launcher se cambia por el nuevo, en la misma ventana, y recuerda lo elegido
+        expect(g.get_by_text("Tienes la 1.1.0 y ha salido la 9.9.9.")).to_be_visible(); antes = copia.read_bytes()
+        g.get_by_role("button", name="Actualizar el launcher").click(); expect(g.locator("#version")).to_have_text("Launcher 9.9.9.", timeout=60000)
+        assert copia.read_bytes() != antes and g.url != url; raiz = g.url.rsplit("/", 2)[0]; p.wait(20); expect(g.locator("#novedades > *")).to_have_count(0)
+        g.click("#elegir"); g.wait_for_selector(".lista li"); g.fill(".sitio input", str(datos)); g.press(".sitio input", "Enter"); g.get_by_role("button", name="Usar esta carpeta").click()
+        expect(g.get_by_label("Versión de la traducción de " + NOMBRES[1])).to_have_value("Beta"); expect(g.get_by_text("En castellano", exact=True)).to_have_count(6)
+        t = time.time()
+        while list(sitio.glob("*.viejo")): assert time.time() - t < 20, "no se borra el launcher viejo"; time.sleep(.5)
+        assert [x.name for x in sitio.iterdir()] == [app], list(sitio.iterdir())
         for i, (j, l) in enumerate(JUEGOS.items()):
             g.get_by_role("button", name="Volver al japonés en " + NOMBRES[i]).click()
             expect(g.locator("#titulo")).to_have_text("Vuelve a estar en japonés", timeout=60000)
@@ -64,6 +103,23 @@ try:
         expect(g.get_by_text("En japonés", exact=True)).to_have_count(6)
         assert not fallos, fallos
         b.close()
-    t = time.time(); p.wait(30); print("OK. Al cerrar la página, el launcher termina solo en %.0f s." % (time.time() - t))
+    t = time.time()
+    while True:                                                # el nuevo también termina solo: su dirección deja de responder
+        try: urllib.request.urlopen(raiz + "/", timeout=2)
+        except urllib.error.HTTPError: pass
+        except OSError: break
+        assert time.time() - t < 30, "el launcher no termina"; time.sleep(.5)
+    print("OK. Al cerrar la página, el launcher termina solo en %.0f s." % (time.time() - t))
+    if os.name == "nt":                                        # instalado con winget: lo cambia winget, aquí de mentira
+        d = casa / "Microsoft/WinGet/Packages/liln0e.DLCastellano_x"; d.mkdir(parents=True); w1 = d / "DL-castellano-Windows.exe"; shutil.copy(exe, w1)
+        falso = casa / "falso"; falso.mkdir(); (falso / "winget.cmd").write_text(f'@echo %*> "{casa}\\orden.txt"\n@copy /y "{D}\\testigo.exe" "{w1}" >nul\n', "mbcs")
+        p = abre(w1, PATH=str(falso) + os.pathsep + os.environ["PATH"]); url = p.stdout.readline().strip()
+        with sync_playwright() as w:
+            b = w.chromium.launch(channel=canal); g = b.new_page(); g.goto(url)
+            g.get_by_role("button", name="Actualizar el launcher").click(); expect(g.locator("#titulo")).to_have_text("Actualizando con winget"); p.wait(20)
+            t = time.time()
+            while not (d / (w1.name + ".abierto")).exists(): assert time.time() - t < 30, "no se vuelve a abrir"; time.sleep(.5)
+            assert (casa / "orden.txt").read_text().split() == "upgrade --id liln0e.DLCastellano --exact --silent --disable-interactivity".split()
+            b.close(); print("OK con winget de mentira.")
 finally:
     if p.poll() is None: p.kill()

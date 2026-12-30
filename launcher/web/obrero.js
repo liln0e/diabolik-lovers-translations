@@ -248,6 +248,7 @@ self.onmessage = async ({data}) => {
   const avance = (paso, pct) => { const p = Math.max(0, Math.min(99, Math.floor(pct))); if (paso + p !== ult) { ult = paso + p; postMessage({paso, pct: p}); } };
   try {
     await arranca();
+    if (data.accion === "huella") return postMessage({fin: {bien: true}, huella: await sha(data.archivo, () => {})});
     const salen = await {instalar, restaurar, descargar}[data.accion](data, avance);
     postMessage({fin: {bien: true}, salen});
   } catch (e) {

@@ -37,8 +37,9 @@ type parte struct {
 func (a *app) conPermiso(ctx context.Context, m *nucleo.Motor, accion string) resultado {
 	e := &encargo{Juego: *m.Juego, Data: m.Data, Elegidos: m.Elegidos, Accion: accion, ctx: ctx, avance: m.Avance, fin: make(chan resultado, 1), visto: make(chan struct{}, 1)}
 	if accion == "instalar" { // se descarga sin permisos especiales
-		for _, x := range m.Juego.Archivos {
-			f, err := parche(ctx, x.Parche, func(n int64) { m.Avance("Descargando el parche", int(5*n/x.Parche.Bytes)) })
+		for i := range m.Juego.Archivos {
+			x := &m.Juego.Archivos[i]
+			f, err := conseguir(ctx, x, func(n int64) { m.Avance("Descargando el parche", int(5*n/x.Parche.Bytes)) })
 			if err != nil {
 				return contar(err)
 			}
@@ -167,7 +168,7 @@ func ayudante(dir string) int {
 		Avance: func(p string, n int) { pasos <- parte{Paso: p, Pct: n} },
 		Parche: func(_ context.Context, p nucleo.Parche, _ func(int64)) (string, error) {
 			for i, x := range e.Juego.Archivos {
-				if x.Parche == p && i < len(e.Parches) && correcto(e.Parches[i], p.Huella) {
+				if x.Parche == p && i < len(e.Parches) && (correcto(e.Parches[i], p.Huella) || x.AMano.Bytes > 0 && correcto(e.Parches[i], x.AMano)) {
 					return e.Parches[i], nil
 				}
 			}

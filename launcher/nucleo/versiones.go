@@ -1,0 +1,158 @@
+package nucleo
+
+import (
+	"cmp"
+	"slices"
+	"strings"
+)
+
+// Version es una de las traducciones publicadas de un juego.
+type Version struct {
+	Nombre   string   `json:"nombre"`
+	Canal    string   `json:"canal"`
+	Archivos []Cambio `json:"archivos"`
+}
+
+// Cambio es lo que una versión hace con un archivo del juego. El original está en Archivo.
+type Cambio struct {
+	Nombre    string `json:"nombre"`
+	Resultado Huella `json:"resultado"`
+	Parche    Parche `json:"parche"`
+	AMano     Huella `json:"a-mano,omitzero"` // el .xdelta normal, para quien ya lo tenga descargado
+}
+
+const (
+	Estable = "estable"
+	Pre     = "pre"
+)
+
+// Lo que puede elegir cada persona en un juego. Cualquier otra cosa es el nombre de una versión.
+const (
+	Automatica = ""        // la estable más reciente o, si no hay, la pre-release más reciente
+	ConPruebas = "pruebas" // la más reciente, aunque sea una pre-release
+)
+
+// ordenar completa las versiones de un catálogo sin ellas y quita las que no
+// tocan los mismos archivos: al cambiar de una a otra quedaría algo mezclado.
+func (j *Juego) ordenar() bool {
+	if len(j.Archivos) == 0 {
+		return len(j.Versiones) == 0
+	}
+	if len(j.Versiones) == 0 {
+		v := Version{Nombre: cmp.Or(j.Version, "Única"), Canal: Estable}
+		if strings.HasPrefix(strings.ToLower(v.Nombre), "pre") {
+			v.Canal = Pre
+		}
+		for _, a := range j.Archivos {
+			v.Archivos = append(v.Archivos, Cambio{Nombre: a.Nombre, Resultado: a.Resultado, Parche: a.Parche})
+		}
+		j.Versiones = []Version{v}
+		return true
+	}
+	vistos := map[string]bool{Automatica: true, ConPruebas: true}
+	for _, v := range j.Versiones {
+		if vistos[v.Nombre] || len(v.Nombre) > 60 || v.Canal != Estable && v.Canal != Pre || len(v.Archivos) == 0 {
+			return false
+		}
+		vistos[v.Nombre] = true
+		for _, c := range v.Archivos {
+			if !reCpk.MatchString(c.Nombre) || !c.Resultado.bien() || !c.Parche.bien(true) || c.AMano != (Huella{}) && !c.AMano.bien() {
+				return false
+			}
+		}
+	}
+	j.Versiones = slices.DeleteFunc(slices.Clone(j.Versiones), func(v Version) bool { return !j.mismos(&v) })
+	return len(j.Versiones) > 0
+}
+
+func (j *Juego) mismos(v *Version) bool {
+	for i := range j.Archivos {
+		if v.cambio(j.Archivos[i].Nombre) == nil {
+			return false
+		}
+	}
+	return len(v.Archivos) == len(j.Archivos)
+}
+
+func (v *Version) cambio(archivo string) *Cambio {
+	for i := range v.Archivos {
+		if v.Archivos[i].Nombre == archivo {
+			return &v.Archivos[i]
+		}
+	}
+	return nil
+}
+
+func (v *Version) EnLinea() bool {
+	return !slices.ContainsFunc(v.Archivos, func(c Cambio) bool { return c.Parche.URL == "" })
+}
+
+// Elegir da la versión que toca. Las versiones van de la más nueva a la más vieja.
+// Solo se elige sola una que se pueda descargar.
+func (j *Juego) Elegir(que string) *Version {
+	var primera *Version
+	for i := range j.Versiones {
+		v := &j.Versiones[i]
+		if que != Automatica && v.Nombre == que {
+			return v
+		}
+		if primera == nil && v.EnLinea() {
+			primera = v
+		}
+	}
+	if que != ConPruebas {
+		for i := range j.Versiones {
+			if v := &j.Versiones[i]; v.Canal == Estable && v.EnLinea() {
+				return v
+			}
+		}
+	}
+	if primera == nil && len(j.Versiones) > 0 {
+		primera = &j.Versiones[0]
+	}
+	return primera
+}
+
+// Con da el juego preparado para poner esa versión: las demás cuentan como «anteriores».
+func (j *Juego) Con(v *Version) *Juego {
+	k := *j
+	k.Version, k.Versiones, k.Archivos = v.Nombre, nil, nil
+	for _, a := range j.Archivos {
+		c := v.cambio(a.Nombre)
+		otras := []Huella{}
+		mete := func(h Huella) {
+			if h != c.Resultado && h != a.Original && !slices.Contains(otras, h) {
+				otras = append(otras, h)
+			}
+		}
+		mete(a.Resultado)
+		for i := range j.Versiones {
+			mete(j.Versiones[i].cambio(a.Nombre).Resultado)
+		}
+		for _, h := range a.Anteriores {
+			mete(h)
+		}
+		k.Archivos = append(k.Archivos, Archivo{Nombre: a.Nombre, Original: a.Original, Resultado: c.Resultado, Parche: c.Parche, AMano: c.AMano, Anteriores: otras})
+	}
+	return &k
+}
+
+// Puesta dice qué versión hay instalada en una carpeta, o nil si no es ninguna de la lista.
+func (j *Juego) Puesta(data string) *Version {
+	for i := range j.Versiones {
+		v := &j.Versiones[i]
+		m := Motor{Juego: j.Con(v), Data: data}
+		if e, _ := m.Mirar(); e == Castellano {
+			return v
+		}
+	}
+	return nil
+}
+
+// MasNueva dice si a es posterior a b.
+func (j *Juego) MasNueva(a, b *Version) bool {
+	pos := func(v *Version) int {
+		return slices.IndexFunc(j.Versiones, func(x Version) bool { return x.Nombre == v.Nombre })
+	}
+	return pos(a) < pos(b)
+}

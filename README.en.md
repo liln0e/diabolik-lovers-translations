@@ -165,6 +165,8 @@ You can use the launcher or do it by hand; the result is the same.
 
 The launcher finds your game, checks that the copy is the right one (SHA-256) and
 keeps the original next to the new file. For now it installs the first three games.
+When you open it, it tells you if there is a new version of the translation or of the launcher
+itself: click **Actualizar** (update). Under **Versión** you can pick another version.
 It is not digitally signed, so Windows and macOS will show a warning. On Windows, click **More
 info** and then **Run anyway**. On macOS, go to **System Settings** → **Privacy &
 Security** and click **Open Anyway**. You can [read its code](https://github.com/liln0e/diabolik-lovers-vita-es/tree/main/launcher) (MIT licence).

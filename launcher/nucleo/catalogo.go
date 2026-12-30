@@ -24,9 +24,12 @@ type Archivo struct {
 	Original   Huella   `json:"original"`
 	Resultado  Huella   `json:"resultado"`
 	Parche     Parche   `json:"parche"`
+	AMano      Huella   `json:"a-mano,omitzero"`
 	Anteriores []Huella `json:"anteriores,omitempty"`
 }
 
+// Juego lleva en Version y Archivos la versión recomendada, que es lo único que
+// entienden los launchers anteriores al 1.1. Versiones tiene la lista completa.
 type Juego struct {
 	Numero     int       `json:"numero"`
 	Plataforma string    `json:"plataforma"`
@@ -35,6 +38,7 @@ type Juego struct {
 	Subtitulo  string    `json:"subtitulo,omitempty"`
 	Version    string    `json:"version,omitempty"`
 	Archivos   []Archivo `json:"archivos,omitempty"`
+	Versiones  []Version `json:"versiones,omitempty"`
 }
 
 type Catalogo struct {
@@ -59,6 +63,12 @@ var (
 
 func (h Huella) bien() bool { return h.Bytes > 0 && h.Bytes < 1<<33 && reSHA.MatchString(h.SHA256) }
 
+// Un parche sin dirección ya no se descarga: vale solo si la persona lo tiene guardado.
+func (p Parche) bien(sinDireccion bool) bool {
+	return p.Huella.bien() && reParche.MatchString(p.Nombre) &&
+		(p.URL == "" && sinDireccion || strings.HasPrefix(p.URL, Origen) && !strings.Contains(p.URL, ".."))
+}
+
 // LeerCatalogo rechaza cualquier dato raro: el catálogo puede venir de internet.
 func LeerCatalogo(b []byte) (*Catalogo, error) {
 	var c Catalogo
@@ -76,15 +86,13 @@ func LeerCatalogo(b []byte) (*Catalogo, error) {
 		if reID == nil {
 			continue // de una versión más nueva del launcher
 		}
-		conocidos = append(conocidos, j)
 		if !reID.MatchString(j.ID) || ids[j.ID] || j.Nombre == "" {
 			return nil, mal
 		}
 		ids[j.ID] = true
 		nombres := map[string]bool{}
 		for _, a := range j.Archivos {
-			if !reCpk.MatchString(a.Nombre) || nombres[a.Nombre] || !a.Original.bien() || !a.Resultado.bien() || !a.Parche.bien() ||
-				!reParche.MatchString(a.Parche.Nombre) || !strings.HasPrefix(a.Parche.URL, Origen) || strings.Contains(a.Parche.URL, "..") {
+			if !reCpk.MatchString(a.Nombre) || nombres[a.Nombre] || !a.Original.bien() || !a.Resultado.bien() || !a.Parche.bien(true) || a.AMano != (Huella{}) && !a.AMano.bien() {
 				return nil, mal
 			}
 			nombres[a.Nombre] = true
@@ -94,6 +102,10 @@ func LeerCatalogo(b []byte) (*Catalogo, error) {
 				}
 			}
 		}
+		if !j.ordenar() {
+			return nil, mal
+		}
+		conocidos = append(conocidos, j)
 	}
 	if c.Juegos = conocidos; len(conocidos) == 0 {
 		return nil, mal

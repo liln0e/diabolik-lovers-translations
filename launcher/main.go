@@ -20,7 +20,17 @@ var web embed.FS
 func main() {
 	ayuda := flag.String("ayudante", "", "uso interno")
 	solo := flag.Bool("sin-navegador", false, "no abre el navegador; escribe la dirección")
+	espera := flag.String("tras-winget", "", "uso interno")
+	sinWinget := flag.Bool("winget-no", false, "uso interno")
+	cual := flag.Bool("version", false, "escribe la versión")
 	flag.Parse()
+	if *cual {
+		fmt.Println(Version)
+		return
+	}
+	if *espera != "" {
+		os.Exit(trasWinget(*espera))
+	}
 	if *ayuda != "" {
 		os.Exit(ayudante(*ayuda))
 	}
@@ -31,6 +41,9 @@ func main() {
 	}
 	pagina, _ := fs.Sub(web, "web")
 	a := nuevaApp(c, pagina)
+	if *sinWinget {
+		a.nota = "winget no ha podido actualizar el launcher. Si la versión acaba de salir, puede tardar unos días en llegar a winget. Mientras tanto, este sigue funcionando."
+	}
 	url, err := a.servir()
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "No puedo abrir el launcher:", err)
@@ -42,6 +55,7 @@ func main() {
 		fmt.Println("Abre esta dirección en tu navegador:", url)
 	}
 	go a.preparar()
+	go limpiarViejo()
 	a.esperar(3 * time.Minute)
 }
 

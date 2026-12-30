@@ -1,5 +1,5 @@
-// Paquete vcdiff aplica parches VCDIFF (RFC 3284) sin compresión secundaria,
-// como los que crea xdelta3 con «-S none -A».
+// Paquete vcdiff aplica parches VCDIFF (RFC 3284) como los que crea xdelta3:
+// sin compresión secundaria («-S none») o con LZMA, que es lo que usa si no se le dice nada.
 package vcdiff
 
 import (
@@ -87,8 +87,15 @@ func (t *trozo) ReadByte() (byte, error) {
 func Aplicar(original io.ReaderAt, tam int64, parche io.Reader, sale func([]byte) error) error {
 	r := bufio.NewReaderSize(parche, 1<<20)
 	var cab [5]byte
-	if _, err := io.ReadFull(r, cab[:]); err != nil || cab[0] != 0xD6 || cab[1] != 0xC3 || cab[2] != 0xC4 || cab[3] != 0 || cab[4]&3 != 0 {
+	if _, err := io.ReadFull(r, cab[:]); err != nil || cab[0] != 0xD6 || cab[1] != 0xC3 || cab[2] != 0xC4 || cab[3] != 0 || cab[4]&2 != 0 {
 		return Roto
+	}
+	var lz *[3]compacta
+	if cab[4]&1 != 0 {
+		if b, err := r.ReadByte(); err != nil || b != 2 { // 2 es LZMA; los otros no se usan
+			return Roto
+		}
+		lz = &[3]compacta{}
 	}
 	if cab[4]&4 != 0 {
 		n, err := numero(r)
@@ -113,13 +120,14 @@ func Aplicar(original io.ReaderAt, tam int64, parche io.Reader, sale func([]byte
 		if w&2 != 0 {
 			return Roto
 		}
+		var apretado byte
 		var n [7]int64 // srcTam srcPos delta destino datos instrucciones direcciones
 		for i := range n {
 			if i < 2 && w&1 == 0 {
 				continue
 			}
 			if i == 4 {
-				if b, err := r.ReadByte(); err != nil || b != 0 {
+				if apretado, err = r.ReadByte(); err != nil || apretado > 7 || apretado != 0 && lz == nil {
 					return Roto
 				}
 			}
@@ -154,9 +162,15 @@ func Aplicar(original io.ReaderAt, tam int64, parche io.Reader, sale func([]byte
 		if _, err := io.ReadFull(r, sec); err != nil {
 			return Roto
 		}
-		datos := sec[:n[4]]
-		ins := &trozo{b: sec[n[4] : n[4]+n[5]]}
-		dirs := &trozo{b: sec[n[4]+n[5]:]}
+		partes := [3][]byte{sec[:n[4]], sec[n[4] : n[4]+n[5]], sec[n[4]+n[5]:]}
+		for i := range partes {
+			if apretado&(1<<i) != 0 {
+				if partes[i], err = lz[i].abrir(partes[i]); err != nil {
+					return Roto
+				}
+			}
+		}
+		datos, ins, dirs := partes[0], &trozo{b: partes[1]}, &trozo{b: partes[2]}
 		cerca, igual = [4]int64{}, [768]int64{}
 		sig, t := 0, 0
 		for ins.p < len(ins.b) {

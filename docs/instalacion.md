@@ -81,6 +81,35 @@ quieres poder volver al japonés.
 
 **¿Hay que abrirlo como administrador?** No. Si alguna vez hace falta ese permiso, lo pide él.
 
+<a id="versiones"></a>
+
+### Actualizar y elegir versión
+
+Cada vez que lo abres con conexión, el launcher mira si hay algo nuevo y te lo dice arriba:
+
+- **Traducción nueva:** pulsa **Actualizar**. Si tienes varios juegos atrasados, un solo botón los actualiza todos. Tus partidas no se tocan.
+- **Launcher nuevo:** pulsa **Actualizar el launcher**. Descarga el nuevo, comprueba su SHA-256, lo pone en el sitio del que tenías y sigue en la misma ventana. Si el nuevo no se abre, vuelve el de antes.
+
+No cambia nada hasta que pulsas el botón. Los launchers anteriores al 1.1.0 no saben actualizarse: descarga este una vez y sustituye el que tenías.
+
+En la tarjeta de cada juego, **Versión** te deja elegir cuál quieres:
+
+| Opción | Qué pone |
+|---|---|
+| **Estable más reciente** | La última versión terminada. Es la que viene elegida. Mientras un juego solo tenga pre-releases, verás **La más reciente**, que pone la última pre-release |
+| **Con pre-releases** | La última que haya, aunque todavía esté en pruebas |
+| **Una versión concreta** | Esa, y se queda ahí: no te avisa de las nuevas. También sirve para volver a una anterior |
+| **Elegir un archivo .xdelta…** | La del parche que ya tienes descargado |
+
+**Si ya tienes el parche en el ordenador**, no lo descarga otra vez. Busca los `.xdelta` junto al launcher, en una carpeta
+`parches` a su lado y en Descargas, Escritorio y Documentos. Los reconoce por el contenido, así que da igual el nombre,
+y valen los dos que hay en cada Release. Si uno no es de ninguna versión publicada, no lo usa.
+
+En la versión web puedes elegir entre las que se pueden descargar, y siempre es la última: no hay que actualizarla.
+
+**A mano también se puede.** Para la traducción, aplica el `.xdelta` nuevo sobre tu `GAME.cpk` japonés, no sobre el que ya está en castellano
+([los pasos](#a-mano)). Para el launcher, descarga el nuevo y ponlo en lugar del viejo.
+
 <a id="launcher-android"></a>
 
 ### En Android
@@ -99,7 +128,7 @@ La web también funciona en el ordenador, pero la app es más cómoda.
 
 El launcher no lleva firma digital, porque es de pago, y sin ella Windows y macOS
 avisan al abrirlo. El código está [en este repositorio](https://github.com/liln0e/diabolik-lovers-vita-es/tree/main/launcher) y
-las huellas SHA-256 de cada archivo, en la [página de la descarga](https://github.com/liln0e/diabolik-lovers-vita-es/releases/tag/dl3-prerelease3).
+las huellas SHA-256 de cada archivo, en la [página de la descarga](https://github.com/liln0e/diabolik-lovers-vita-es/releases/tag/launcher-1.1.0).
 
 <a id="aviso-windows"></a>
 

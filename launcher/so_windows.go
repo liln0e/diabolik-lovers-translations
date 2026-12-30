@@ -33,6 +33,10 @@ func ejecutar(verbo, que, args string) error {
 	return nil
 }
 
+func esconder(c *exec.Cmd) {
+	c.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: 0x08000000}
+}
+
 // elevar abre el ayudante con la petición normal de Windows (UAC).
 var elevar = func(url string) error {
 	yo, err := os.Executable()

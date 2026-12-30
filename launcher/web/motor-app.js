@@ -15,7 +15,10 @@ const motor = (() => {
     },
     hacer: (id, accion, admin) => pide("hacer", {id, accion, admin: admin ? "1" : ""}),
     cancelar: () => pide("cancelar", {}),
-    listar: (dir, id) => pide("listar", {dir, id: id || ""}),
+    listar: (dir, id, parches) => pide("listar", {dir, id: id || "", parches: parches ? "1" : ""}),
+    version: (id, que) => pide("version", {id, que}),
+    parche: (id, dir) => pide("parche", {id, dir}),
+    actualizar: () => pide("actualizar", {}),
     carpeta: dir => pide("carpeta", {dir}),
     original: (id, dir) => pide("original", {id, dir}),
   };

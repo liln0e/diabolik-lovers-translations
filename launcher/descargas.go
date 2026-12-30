@@ -65,37 +65,51 @@ func correcto(f string, h nucleo.Huella) bool {
 	return hex.EncodeToString(s.Sum(nil)) == h.SHA256
 }
 
-// parche da la ruta de un parche ya comprobado: al lado del launcher, en
-// «parches», guardado de otra vez o recién descargado.
+// parche da la ruta de un parche ya comprobado: guardado de otra vez o recién descargado.
 func parche(ctx context.Context, p nucleo.Parche, avance func(int64)) (string, error) {
-	var sitios []string
-	if yo, err := os.Executable(); err == nil {
-		sitios = append(sitios, filepath.Dir(yo), filepath.Join(filepath.Dir(yo), "parches"))
+	fin := filepath.Join(carpetaCache(), p.Nombre)
+	if correcto(fin, p.Huella) {
+		avance(p.Bytes)
+		return fin, nil
 	}
-	for _, d := range append(sitios, carpetaCache()) {
-		if f := filepath.Join(d, p.Nombre); correcto(f, p.Huella) {
-			avance(p.Bytes)
-			return f, nil
-		}
+	if p.URL == "" {
+		return "", nucleo.Aviso{Texto: "Esa versión ya no se descarga y no encuentro su parche en tu ordenador. Pon su .xdelta junto al launcher o elige otra versión. El juego sigue como estaba."}
 	}
-	sinRed := nucleo.Aviso{Texto: "No he podido descargar el parche. Comprueba la conexión y prueba otra vez. El juego sigue como estaba."}
 	if err := os.MkdirAll(carpetaCache(), 0o755); err != nil {
 		return "", err
 	}
-	r, err := pedir(ctx, p.URL)
-	if err != nil {
-		if ctx.Err() != nil {
-			return "", ctx.Err()
-		}
-		return "", sinRed
-	}
-	defer r.Close()
-	f, err := os.CreateTemp(carpetaCache(), "descarga-*")
+	f, err := bajar(ctx, p.URL, p.Huella, carpetaCache(), avance, "No he podido descargar el parche. Comprueba la conexión y prueba otra vez. El juego sigue como estaba.")
 	if err != nil {
 		return "", err
 	}
-	defer os.Remove(f.Name())
-	defer f.Close()
+	os.Remove(fin)
+	return fin, os.Rename(f, fin)
+}
+
+// bajar descarga un archivo en dir, con un nombre provisional, y comprueba su huella.
+func bajar(ctx context.Context, url string, quiero nucleo.Huella, dir string, avance func(int64), sinRed string) (string, error) {
+	f, err := os.CreateTemp(dir, ".dl-descarga-*")
+	if err != nil {
+		return "", err
+	}
+	bien := false
+	defer func() {
+		f.Close()
+		if !bien {
+			os.Remove(f.Name())
+		}
+	}()
+	falla := func() error {
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		return nucleo.Aviso{Texto: sinRed}
+	}
+	r, err := pedir(ctx, url)
+	if err != nil {
+		return "", falla()
+	}
+	defer r.Close()
 	// Si la conexión se queda parada un minuto, se abandona.
 	reloj := time.AfterFunc(time.Minute, func() { r.Close() })
 	defer reloj.Stop()
@@ -109,7 +123,7 @@ func parche(ctx context.Context, p nucleo.Parche, avance func(int64)) (string, e
 			if _, err := f.Write(b[:k]); err != nil {
 				return "", err
 			}
-			if n += int64(k); n > p.Bytes {
+			if n += int64(k); n > quiero.Bytes {
 				break
 			}
 			avance(n)
@@ -118,19 +132,15 @@ func parche(ctx context.Context, p nucleo.Parche, avance func(int64)) (string, e
 			break
 		}
 		if err != nil {
-			if ctx.Err() != nil {
-				return "", ctx.Err()
-			}
-			return "", sinRed
+			return "", falla()
 		}
 	}
-	if n != p.Bytes || hex.EncodeToString(h.Sum(nil)) != p.SHA256 {
-		return "", nucleo.Aviso{Texto: "El parche no se ha descargado bien. Prueba otra vez dentro de un rato. El juego sigue como estaba."}
+	if n != quiero.Bytes || hex.EncodeToString(h.Sum(nil)) != quiero.SHA256 {
+		return "", nucleo.Aviso{Texto: "El archivo no se ha descargado bien. Prueba otra vez dentro de un rato. Todo sigue como estaba."}
 	}
 	if err := f.Close(); err != nil {
 		return "", err
 	}
-	fin := filepath.Join(carpetaCache(), p.Nombre)
-	os.Remove(fin)
-	return fin, os.Rename(f.Name(), fin)
+	bien = true
+	return f.Name(), nil
 }

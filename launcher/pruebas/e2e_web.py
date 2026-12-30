@@ -31,6 +31,12 @@ with sync_playwright() as w:
                 expect(g.locator("#titulo")).to_have_text(fin, timeout=60000)
                 for a in j["archivos"]: assert g.evaluate(LEE, [j["id"], a["nombre"]]) == a[v]["sha256"], (j["id"], a["nombre"], v)
                 g.get_by_role("button", name="Vale").click()
+            if v == "resultado":                               # otra versión del juego 2, y vuelta a la estable
+                for que, boton, k in (("pruebas", "Actualizar", 0), ("", "Cambiar", 1)):
+                    c = g.locator(".juego").nth(1); c.locator("select").select_option(que); c.get_by_role("button", name=boton).click()
+                    expect(g.locator("#titulo")).to_have_text(fin, timeout=60000)
+                    x = cat[1]["versiones"][k]["archivos"][0]; assert g.evaluate(LEE, [cat[1]["id"], x["nombre"]]) == x["resultado"]["sha256"], que
+                    g.get_by_role("button", name="Vale").click()
     # sin carpeta: con los .cpk sueltos, con un ZIP sin comprimir y con uno comprimido
     g.goto(url)
     for modo in ("cpk", "zip64", zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):

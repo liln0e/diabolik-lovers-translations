@@ -1,5 +1,14 @@
 # 📝 Cambios
 
+## Launcher
+
+### 1.1.0
+- Al abrirlo, avisa si hay una versión nueva de la traducción o del propio launcher, y la pone con un botón.
+- Puedes elegir versión en cada juego: la estable más reciente, la última aunque sea una pre-release, una concreta o un archivo `.xdelta` tuyo.
+- Reconoce los parches que ya tengas en el ordenador, también el normal, el de aplicar a mano.
+- En la versión web, detecta la traducción nueva aunque el archivo mida lo mismo que el anterior.
+- El launcher anterior no sabe actualizarse solo: descarga este una vez y sustituye el que tenías.
+
 ## Juego 3 · Vandead Carnival
 
 ### Pre-release 3 (26-12-2026)

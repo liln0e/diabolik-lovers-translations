@@ -27,9 +27,26 @@ type vistaJuego struct {
 	Subtitulo  string        `json:"subtitulo"`
 	Version    string        `json:"version"`
 	Estado     nucleo.Estado `json:"estado"`
+	Elegida    string        `json:"elegida"` // lo que ha pedido la persona; vacío, automática
+	Puesta     string        `json:"puesta"`  // la que hay instalada
+	Versiones  []vistaVer    `json:"versiones"`
 	Originales bool          `json:"originales"`
 	Ruta       string        `json:"ruta"`
 	Rutas      []string      `json:"rutas"`
+}
+
+type vistaVer struct {
+	Nombre  string `json:"nombre"`
+	Canal   string `json:"canal"`
+	EnLinea bool   `json:"enLinea"`
+	Local   bool   `json:"local"`
+}
+
+type vistaLauncher struct {
+	Version string `json:"version"`
+	Nueva   string `json:"nueva,omitempty"`
+	Pagina  string `json:"pagina,omitempty"`
+	Modo    string `json:"modo,omitempty"`
 }
 
 type trabajo struct {
@@ -42,15 +59,18 @@ type trabajo struct {
 type resultado struct {
 	Bien  bool   `json:"bien"`
 	Texto string `json:"texto,omitempty"`
+	Ir    string `json:"ir,omitempty"`    // página del launcher recién actualizado
 	Admin bool   `json:"admin,omitempty"` // se puede repetir con permiso de administrador
 }
 
 type vista struct {
-	Modo     string       `json:"modo"`
-	Sistema  string       `json:"sistema"`
-	Buscando bool         `json:"buscando"`
-	Juegos   []vistaJuego `json:"juegos"`
-	Trabajo  *trabajo     `json:"trabajo"`
+	Modo     string        `json:"modo"`
+	Sistema  string        `json:"sistema"`
+	Buscando bool          `json:"buscando"`
+	Juegos   []vistaJuego  `json:"juegos"`
+	Trabajo  *trabajo      `json:"trabajo"`
+	Nota     string        `json:"nota,omitempty"`
+	Launcher vistaLauncher `json:"launcher"`
 }
 
 type app struct {
@@ -59,6 +79,10 @@ type app struct {
 	pagina   fs.FS
 	rutas    map[string][]string // la primera es la elegida
 	elegidos map[string][]string
+	ajustes  ajustes
+	nueva    *novedad // launcher más nuevo que este
+	nota     string
+	fin      bool
 	buscando bool
 	trabajo  *trabajo
 	para     context.CancelFunc
@@ -70,7 +94,7 @@ type app struct {
 }
 
 func nuevaApp(c *nucleo.Catalogo, pagina fs.FS) *app {
-	return &app{cat: c, pagina: pagina, rutas: map[string][]string{}, elegidos: map[string][]string{}, buscando: true,
+	return &app{cat: c, pagina: pagina, rutas: map[string][]string{}, elegidos: map[string][]string{}, buscando: true, ajustes: leerAjustes(),
 		encargos: map[string]*encargo{}, oyentes: map[chan struct{}]bool{}, alguien: time.Now(), clave: rand.Text()}
 }
 
@@ -87,12 +111,19 @@ func (a *app) avisar() {
 
 func (a *app) vista() vista {
 	a.Lock()
-	v := vista{Modo: "app", Sistema: runtime.GOOS, Buscando: a.buscando}
+	v := vista{Modo: "app", Sistema: runtime.GOOS, Buscando: a.buscando, Nota: a.nota, Launcher: vistaLauncher{Version: Version}}
+	if a.nueva != nil {
+		v.Launcher.Nueva, v.Launcher.Pagina, v.Launcher.Modo = a.nueva.Version, a.nueva.Pagina, a.nueva.modo(yo)
+	}
 	if a.trabajo != nil {
 		t := *a.trabajo
 		v.Trabajo = &t
 	}
 	cat := a.cat
+	quiere := map[string]string{}
+	for k, x := range a.ajustes.Versiones {
+		quiere[k] = x
+	}
 	rutas := map[string][]string{}
 	for k, l := range a.rutas {
 		rutas[k] = append([]string{}, l...)
@@ -103,8 +134,8 @@ func (a *app) vista() vista {
 		w := vistaJuego{ID: j.ID, Numero: j.Numero, Nombre: j.Nombre, Subtitulo: j.Subtitulo, Version: j.Version, Estado: nucleo.Falta, Rutas: append([]string{}, rutas[j.ID]...)}
 		if len(j.Archivos) == 0 {
 			w.Estado = nucleo.SinParche
-		} else if len(w.Rutas) > 0 {
-			w.Estado, w.Originales = (&nucleo.Motor{Juego: j, Data: w.Rutas[0]}).Mirar()
+		} else {
+			mirarVersiones(&w, j, quiere[j.ID])
 		}
 		if len(w.Rutas) > 0 {
 			w.Ruta = w.Rutas[0]
@@ -112,6 +143,36 @@ func (a *app) vista() vista {
 		v.Juegos = append(v.Juegos, w)
 	}
 	return v
+}
+
+// mirarVersiones completa la vista de un juego con la versión que toca y la que hay puesta.
+func mirarVersiones(w *vistaJuego, j *nucleo.Juego, quiere string) {
+	v := j.Elegir(quiere)
+	w.Version = v.Nombre
+	if quiere == nucleo.ConPruebas || quiere == v.Nombre {
+		w.Elegida = quiere
+	}
+	for i := range j.Versiones {
+		x := &j.Versiones[i]
+		if y := (vistaVer{x.Nombre, x.Canal, x.EnLinea(), guardada(x)}); y.EnLinea || y.Local || x == v {
+			w.Versiones = append(w.Versiones, y)
+		}
+	}
+	if len(w.Rutas) == 0 {
+		return
+	}
+	w.Estado, w.Originales = (&nucleo.Motor{Juego: j.Con(v), Data: w.Rutas[0]}).Mirar()
+	switch w.Estado {
+	case nucleo.Castellano:
+		w.Puesta = v.Nombre
+	case nucleo.Anterior:
+		if p := j.Puesta(w.Rutas[0]); p != nil {
+			w.Puesta = p.Nombre
+			if j.MasNueva(p, v) {
+				w.Estado = nucleo.Posterior
+			}
+		}
+	}
 }
 
 func (a *app) anadir(id, data string, primera bool) {
@@ -144,6 +205,16 @@ func (a *app) preparar() {
 			if a.trabajo == nil {
 				a.cat = c
 			}
+			c = a.cat
+			a.Unlock()
+			buscarParches(c)
+			a.avisar()
+		}
+	})
+	g.Go(func() {
+		if n := buscarNovedad(); n != nil {
+			a.Lock()
+			a.nueva = n
 			a.Unlock()
 			a.avisar()
 		}
@@ -151,6 +222,7 @@ func (a *app) preparar() {
 	a.Lock()
 	c := a.cat
 	a.Unlock()
+	buscarParches(c)
 	c.Buscar(20*time.Second, func(id, data string) { a.anadir(id, data, false) })
 	g.Wait()
 	a.Lock()
@@ -166,7 +238,17 @@ func (a *app) motor(id string) (*nucleo.Motor, error) {
 	if j == nil || len(a.rutas[id]) == 0 {
 		return nil, nucleo.Aviso{Texto: "Primero dime dónde está el juego."}
 	}
-	return &nucleo.Motor{Juego: j, Data: a.rutas[id][0], Elegidos: a.elegidos[id], Parche: parche}, nil
+	if len(j.Versiones) > 0 {
+		j = j.Con(j.Elegir(a.ajustes.Versiones[id]))
+	}
+	return &nucleo.Motor{Juego: j, Data: a.rutas[id][0], Elegidos: a.elegidos[id], Parche: func(ctx context.Context, p nucleo.Parche, av func(int64)) (string, error) {
+		for i := range j.Archivos {
+			if j.Archivos[i].Parche == p {
+				return conseguir(ctx, &j.Archivos[i], av)
+			}
+		}
+		return parche(ctx, p, av)
+	}}, nil
 }
 
 func (a *app) progreso(paso string, pct int) {
@@ -217,6 +299,98 @@ func (a *app) trabajar(id, accion string, admin bool) resultado {
 	return contar(err)
 }
 
+// elegirVersion guarda qué versión quiere la persona en un juego.
+func (a *app) elegirVersion(id, que string) resultado {
+	a.Lock()
+	defer func() { a.Unlock(); a.avisar() }()
+	j := a.cat.Juego(id)
+	if a.trabajo != nil || j == nil || len(j.Versiones) == 0 || que != nucleo.Automatica && que != nucleo.ConPruebas && j.Elegir(que).Nombre != que {
+		return resultado{Texto: "Ahora no puedo cambiar de versión."}
+	}
+	if que == nucleo.Automatica {
+		delete(a.ajustes.Versiones, id)
+	} else {
+		a.ajustes.Versiones[id] = que
+	}
+	a.ajustes.guardar() // si falla, vale hasta cerrar el launcher
+	return resultado{Bien: true}
+}
+
+// parcheElegido mira de qué versión es un .xdelta elegido a mano y la deja elegida.
+func (a *app) parcheElegido(id, f string) resultado {
+	a.Lock()
+	c := a.cat
+	a.Unlock()
+	h := reconocer(f, huellasDe(c))
+	for i := range c.Juegos {
+		j := &c.Juegos[i]
+		for _, v := range j.Versiones {
+			for _, x := range v.Archivos {
+				if h == "" || h != x.Parche.SHA256 && h != x.AMano.SHA256 {
+					continue
+				}
+				if j.ID != id {
+					return resultado{Texto: "Ese parche es de otro juego: " + j.Nombre + "."}
+				}
+				r := a.elegirVersion(id, v.Nombre)
+				if r.Bien {
+					r.Texto = "Es la " + v.Nombre + "."
+				}
+				return r
+			}
+		}
+	}
+	return resultado{Texto: "No reconozco ese parche: no es de ninguna versión publicada o está dañado. No lo uso, porque podría estropear el juego."}
+}
+
+// actualizar cambia el propio launcher por el nuevo.
+func (a *app) actualizar() resultado {
+	ctx, para := context.WithCancel(context.Background())
+	defer para()
+	a.Lock()
+	n := a.nueva
+	if n == nil || a.trabajo != nil || a.fin {
+		a.Unlock()
+		return resultado{Texto: "Ahora no puedo actualizar el launcher."}
+	}
+	a.trabajo, a.para = &trabajo{Accion: "launcher", Paso: "Preparando"}, para
+	a.Unlock()
+	a.avisar()
+	defer func() {
+		a.Lock()
+		a.trabajo, a.para = nil, nil
+		a.Unlock()
+		a.avisar()
+	}()
+	switch n.modo(yo) {
+	case solo:
+		u, err := ponerNuevo(ctx, n, yo, a.progreso)
+		if err == nil {
+			a.Lock()
+			a.fin = true
+			a.Unlock()
+			return resultado{Bien: true, Ir: u}
+		}
+		var av nucleo.Aviso
+		switch {
+		case errors.As(err, &av):
+			return resultado{Texto: av.Texto}
+		case errors.Is(err, context.Canceled):
+			return resultado{Texto: "Cancelado. Sigues con el launcher que tenías."}
+		}
+		return resultado{Texto: "No puedo cambiar el launcher en la carpeta donde está. Descárgalo desde su página y ponlo en lugar de este."}
+	case winget:
+		if err := dejarAWinget(yo); err != nil {
+			return resultado{Texto: "No he podido llamar a winget. Cierra el launcher y escribe en una terminal: " + strings.Join(ordenWinget[:5], " ")}
+		}
+		a.Lock()
+		a.fin = true
+		a.Unlock()
+		return resultado{Bien: true}
+	}
+	return resultado{Texto: "Descárgalo desde su página y ponlo en lugar de este."}
+}
+
 func contar(err error) resultado {
 	if err == nil {
 		return resultado{Bien: true}
@@ -254,6 +428,13 @@ func (a *app) servir() (string, error) {
 			responder(w, a.trabajar(q.Get("id"), ac, q.Get("admin") == "1"))
 		}
 	})
+	m.HandleFunc("POST /version", func(w http.ResponseWriter, r *http.Request) {
+		responder(w, a.elegirVersion(r.URL.Query().Get("id"), r.URL.Query().Get("que")))
+	})
+	m.HandleFunc("POST /parche", func(w http.ResponseWriter, r *http.Request) {
+		responder(w, a.parcheElegido(r.URL.Query().Get("id"), r.URL.Query().Get("dir")))
+	})
+	m.HandleFunc("POST /actualizar", func(w http.ResponseWriter, _ *http.Request) { responder(w, a.actualizar()) })
 	m.HandleFunc("POST /cancelar", func(w http.ResponseWriter, _ *http.Request) {
 		a.Lock()
 		if a.para != nil {
@@ -263,7 +444,7 @@ func (a *app) servir() (string, error) {
 		responder(w, resultado{Bien: true})
 	})
 	m.HandleFunc("POST /listar", func(w http.ResponseWriter, r *http.Request) {
-		responder(w, a.listar(r.URL.Query().Get("dir"), r.URL.Query().Get("id")))
+		responder(w, a.listar(r.URL.Query().Get("dir"), r.URL.Query().Get("id"), r.URL.Query().Get("parches") == "1"))
 	})
 	m.HandleFunc("POST /carpeta", func(w http.ResponseWriter, r *http.Request) { responder(w, a.carpeta(r.URL.Query().Get("dir"))) })
 	m.HandleFunc("POST /original", func(w http.ResponseWriter, r *http.Request) {
@@ -339,7 +520,7 @@ func (a *app) eventos(w http.ResponseWriter, r *http.Request) {
 
 // esperar termina el programa cuando ya no queda ninguna página abierta.
 func (a *app) esperar(primera time.Duration) {
-	limite := primera
+	limite, relevo := primera, 0
 	for {
 		time.Sleep(time.Second)
 		a.Lock()
@@ -348,6 +529,11 @@ func (a *app) esperar(primera time.Duration) {
 			a.alguien = time.Now()
 		}
 		fin := a.trabajo == nil && time.Since(a.alguien) > limite
+		if a.fin { // otro launcher ocupa su lugar: da tiempo a que la página lo sepa y termina
+			if relevo++; relevo > 3 {
+				fin = true
+			}
+		}
 		a.Unlock()
 		if fin {
 			return
@@ -366,7 +552,7 @@ type lista struct {
 	Texto    string   `json:"texto,omitempty"`
 }
 
-func (a *app) listar(dir, id string) lista {
+func (a *app) listar(dir, id string, parches bool) lista {
 	casa, _ := os.UserHomeDir()
 	if dir == "" {
 		dir = casa
@@ -391,6 +577,10 @@ func (a *app) listar(dir, id string) lista {
 		if i.IsDir() {
 			if !strings.HasPrefix(x.Name(), "$") {
 				l.Carpetas = append(l.Carpetas, x.Name())
+			}
+		} else if parches {
+			if strings.EqualFold(filepath.Ext(x.Name()), extParche) {
+				l.Archivos = append(l.Archivos, x.Name())
 			}
 		} else if j != nil {
 			for _, y := range j.Archivos {

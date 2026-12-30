@@ -7,14 +7,24 @@ const motor = (() => {
     ? "En Android, elige el ZIP de tu copia descifrada del juego. Te doy otro ZIP en castellano, y ese lo instalas en Vita3K con + → Archive (ZIP/VPK). Todo se hace en tu móvil, no se sube nada."
     : "Todo se hace en tu equipo, no se sube nada. En el ordenador va mejor la app: encuentra el juego sola." + (puede ? " Aquí, cierra Vita3K y elige su carpeta. Si el navegador no te deja, usa la app." : "");
   let cat, cambio = () => {}, trabajo = null, obrero = null, elegidos = {};
-  const dirs = {};
+  const dirs = {}, quiere = {}, huellas = {};
+
+  // La web solo ofrece las versiones que se pueden descargar.
+  const versiones = j => (j.versiones || (j.archivos ? [{nombre: j.version, canal: "pre", archivos: j.archivos}] : [])).filter(v => v.archivos.every(a => a.parche.url));
+  const toca = j => { const l = versiones(j), q = quiere[j.id]; return l.find(v => v.nombre === q) || q !== "pruebas" && l.find(v => v.canal === "estable") || l[0]; };
+  // El juego preparado para esa versión: las demás cuentan como «anteriores».
+  const con = (j, v) => ({...j, versiones: undefined, version: v.nombre, archivos: j.archivos.map(a => {
+    const c = v.archivos.find(x => x.nombre === a.nombre);
+    const otras = [a.resultado, ...(j.versiones || []).map(x => x.archivos.find(y => y.nombre === a.nombre)?.resultado), ...(a.anteriores || [])];
+    return {...a, resultado: c.resultado, parche: c.parche, anteriores: otras.filter((h, i) => h && h.sha256 !== c.resultado.sha256 && otras.findIndex(x => x?.sha256 === h.sha256) === i)};
+  })});
 
   const datos = async () => {
     const juegos = [];
     for (const j of cat.juegos) {
-      const v = {id: j.id, numero: j.numero, nombre: j.nombre, subtitulo: j.subtitulo || "", version: j.version || "", ruta: dirs[j.id] ? "sí" : "", rutas: [], originales: false, estado: "falta"};
+      const v = {id: j.id, numero: j.numero, nombre: j.nombre, subtitulo: j.subtitulo || "", version: "", elegida: quiere[j.id] || "", puesta: "", versiones: versiones(j).map(x => ({nombre: x.nombre, canal: x.canal, enLinea: true, local: false})), ruta: dirs[j.id] ? "sí" : "", rutas: [], originales: false, estado: "falta"};
       if (!j.archivos?.length) v.estado = "sin-parche";
-      else if (dirs[j.id]) Object.assign(v, await mira(j, dirs[j.id]));
+      else if (dirs[j.id]) Object.assign(v, await mira(j, toca(j), dirs[j.id]));
       else v.estado = "archivo";
       juegos.push(v);
     }
@@ -22,18 +32,40 @@ const motor = (() => {
   };
   const pinta = async () => cambio(await datos());
 
-  async function mira(j, dir) {
-    const tam = async n => { try { return (await (await dir.getFileHandle(n)).getFile()).size; } catch { return -1; } };
+  // Varias versiones pueden medir lo mismo: entonces hace falta la huella, que tarda unos segundos.
+  function huella(f) {
+    const k = [f.name, f.size, f.lastModified].join("|");
+    return huellas[k] ||= new Promise(r => {
+      const w = new Worker("obrero.js"), fin = x => { w.terminate(); r(x); };
+      w.onerror = () => fin("");
+      w.onmessage = ({data}) => { if (data.fin) fin(data.huella || ""); };
+      w.postMessage({accion: "huella", archivo: f});
+    });
+  }
+
+  async function mira(original, v, dir) {
+    const j = con(original, v);
+    const lee = async n => { try { return await (await dir.getFileHandle(n)).getFile(); } catch { return null; } };
+    const tam = async n => (await lee(n))?.size ?? -1;
     const l = [];
     let originales = true;
     for (const a of j.archivos) {
-      const t = await tam(a.nombre);
-      const e = t < 0 ? "falta" : t === a.original.bytes ? "japones" : t === a.resultado.bytes ? "castellano" : (a.anteriores || []).some(x => x.bytes === t) ? "anterior" : "desconocido";
+      const f = await lee(a.nombre), t = f?.size ?? -1;
+      const todas = [[a.original, "japones"], [a.resultado, "castellano"], ...a.anteriores.map(h => [h, "anterior"])].filter(([h]) => h.bytes === t);
+      const e = t < 0 ? "falta" : !todas.length ? "desconocido" : new Set(todas.map(x => x[1])).size === 1 ? todas[0][1]
+        : await huella(f).then(s => todas.find(([h]) => h.sha256 === s)?.[1] || "desconocido");
       l.push(e);
       if (e !== "japones" && await tam(a.nombre + ".japones") !== a.original.bytes) originales = false;
     }
     const n = e => l.filter(x => x === e).length;
     const estado = n("desconocido") ? "desconocido" : n("falta") ? "falta" : n("japones") === l.length ? "japones" : n("castellano") === l.length ? "castellano" : n("anterior") && !n("japones") ? "anterior" : "a-medias";
+    if (estado !== "castellano" && estado !== "anterior") return {estado, originales};
+    const todas = original.versiones || [], es = async x => {
+      for (const a of x.archivos) { const f = await lee(a.nombre); if (f?.size !== a.resultado.bytes || await huella(f) !== a.resultado.sha256) return false; }
+      return true;
+    };
+    if (estado === "castellano") return {estado, originales, puesta: v.nombre};
+    for (const [i, x] of todas.entries()) if (await es(x)) return {estado: i < todas.findIndex(y => y.nombre === v.nombre) ? "posterior" : estado, originales, puesta: x.nombre};
     return {estado, originales};
   }
 
@@ -77,7 +109,7 @@ const motor = (() => {
   });
 
   const hazlo = async (id, accion) => {
-    const juego = cat.juegos.find(j => j.id === id);
+    const j = cat.juegos.find(x => x.id === id), juego = con(j, toca(j));
     if (!dirs[id]) {
       const l = await pideArchivos();
       if (!l.length) return {texto: "Cancelado. No he cambiado nada."};
@@ -98,6 +130,7 @@ const motor = (() => {
       addEventListener("beforeunload", e => { if (trabajo) e.preventDefault(); });
     },
     hacer: hazlo,
+    async version(id, que) { quiere[id] = que; await pinta(); return {bien: true}; },
     cancelar: () => obrero?.postMessage({accion: "cancelar"}),
     async elegir(j, hacer, cuadro, cierra) {
       if (j) {

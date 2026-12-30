@@ -269,6 +269,9 @@ El launcher busca tu juego, comprueba que la copia es la correcta y guarda el
 original al lado. Si quieres volver al japonés, tienes un botón. De momento
 instala los tres primeros juegos; si salen los demás, se añadirán ahí mismo.
 
+Al abrirlo te avisa si hay una versión nueva de la traducción o del propio launcher, y
+con **Actualizar** lo hace todo. También puedes [elegir otra versión](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/docs/instalacion.md#versiones).
+
 **A mano (Vita3K y PS Vita)**
 
 Aplicas el parche xdelta a tu `GAME.cpk` y cambias el archivo tú. Aquí tienes
