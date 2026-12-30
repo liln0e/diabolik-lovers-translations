@@ -10,6 +10,7 @@ import (
 type Version struct {
 	Nombre   string   `json:"nombre"`
 	Canal    string   `json:"canal"`
+	Idioma   string   `json:"idioma,omitempty"` // vacío, castellano
 	Archivos []Cambio `json:"archivos"`
 }
 
@@ -49,6 +50,8 @@ func (j *Juego) ordenar() bool {
 		j.Versiones = []Version{v}
 		return true
 	}
+	// Este launcher solo sabe de castellano: las traducciones a otros idiomas no se mezclan en la lista.
+	j.Versiones = slices.DeleteFunc(slices.Clone(j.Versiones), func(v Version) bool { return v.Idioma != "" && v.Idioma != "es" })
 	vistos := map[string]bool{Automatica: true, ConPruebas: true}
 	for _, v := range j.Versiones {
 		if vistos[v.Nombre] || len(v.Nombre) > 60 || v.Canal != Estable && v.Canal != Pre || len(v.Archivos) == 0 {

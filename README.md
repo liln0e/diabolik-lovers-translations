@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Diabolik Lovers: parche fan en castellano para PS Vita" width="100%">
+  <img src="assets/banner.svg" alt="Diabolik Lovers: traducciones de fans para PS Vita, Switch y otras consolas" width="100%">
 </p>
 
 <p align="center">
@@ -10,11 +10,11 @@
   <img src="https://img.shields.io/badge/juego_1-texto_96,8%25_%C2%B7_UI_100%25-ff7ab6" alt="Juego 1: texto 96,8 %, UI 100 %">
   <img src="https://img.shields.io/badge/juego_2-texto_79,7%25-c77dff" alt="Juego 2: texto 79,7 %">
   <img src="https://img.shields.io/badge/juego_3-texto_79,1%25-ff7ab6" alt="Juego 3: texto 79,1 %">
-  <a href="https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/LICENSE"><img src="https://img.shields.io/badge/licencia-CC_BY--NC--SA_4.0-7a2a6e" alt="Licencia CC BY-NC-SA 4.0"></a>
+  <a href="https://github.com/liln0e/diabolik-lovers-translations/blob/main/LICENSE"><img src="https://img.shields.io/badge/licencia-CC_BY--NC--SA_4.0-7a2a6e" alt="Licencia CC BY-NC-SA 4.0"></a>
 </p>
 
 <p align="center">
-  <b>Castellano</b> · <a href="https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/README.en.md">English</a> · <a href="https://liln0e.github.io/diabolik-lovers-vita-es/">Web</a>
+  <b>Castellano</b> · <a href="https://github.com/liln0e/diabolik-lovers-translations/blob/main/README.en.md">English</a> · <a href="https://liln0e.github.io/diabolik-lovers-translations/">Web</a>
 </p>
 
 <p align="center">
@@ -23,30 +23,31 @@
   <a href="#hoja-de-ruta">Hoja de ruta</a> ·
   <a href="#instalacion">Instalación</a> ·
   <a href="#descargas">Descargas</a> ·
-  <a href="https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/PROBLEMAS_CONOCIDOS.md">Problemas conocidos</a> ·
-  <a href="https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/CREDITS.md">Créditos</a>
+  <a href="https://github.com/liln0e/diabolik-lovers-translations/blob/main/PROBLEMAS_CONOCIDOS.md">Problemas conocidos</a> ·
+  <a href="https://github.com/liln0e/diabolik-lovers-translations/blob/main/CREDITS.md">Créditos</a>
 </p>
 
-Traducción fan de **Diabolik Lovers** al **español castellano** para **PS Vita**
-y **Vita3K**. Los tres primeros juegos, *Haunted Dark Bridal*,
-*More, Blood* y *Vandead Carnival*, ya se pueden jugar; los
-otros tres están pendientes.
+Traducciones de fans de los juegos de **Diabolik Lovers**. De momento, solo al
+**español castellano** y para **PS Vita** (en la consola o en **Vita3K**): los tres
+primeros, *Haunted Dark Bridal*, *More, Blood* y *Vandead Carnival*, ya se pueden
+jugar. Después van los otros tres de PS Vita y los de **Nintendo Switch**. Aquí
+estarán todos, [ordenados por consola](#juegos).
 
 Se traduce **desde el japonés** con ayuda de IA (Claude) y lo reviso yo
-([créditos](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/CREDITS.md)). El parche en español es un archivo **xdelta** que se
+([créditos](https://github.com/liln0e/diabolik-lovers-translations/blob/main/CREDITS.md)). El parche en español es un archivo **xdelta** que se
 aplica sobre tu propia copia: no lleva nada del juego. Quiero traducirlo todo,
 desde los diálogos y las elecciones hasta los menús, el texto del sistema y las
 imágenes con texto, con tildes y eñes y sin frases cortadas.
 
-*Looking for a Diabolik Lovers Spanish patch? [Read this page in English](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/README.en.md).*
+*Looking for a Diabolik Lovers Spanish patch? [Read this page in English](https://github.com/liln0e/diabolik-lovers-translations/blob/main/README.en.md).*
 
 <p align="center">
-  <a href="https://github.com/liln0e/diabolik-lovers-vita-es/releases/download/dl3-prerelease3/DL-castellano-Windows.exe"><b>⬇️ Descargar el launcher para Windows</b></a><br>
-  <a href="https://github.com/liln0e/diabolik-lovers-vita-es/releases/download/dl3-prerelease3/DL-castellano-macOS.zip">macOS</a> · <a href="https://github.com/liln0e/diabolik-lovers-vita-es/releases/download/dl3-prerelease3/DL-castellano-Linux">Linux</a> · <a href="https://liln0e.github.io/diabolik-lovers-vita-es/launcher/">Android (web)</a><br>
-  <a href="#instalacion">Cómo se usa</a> · <a href="https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/docs/instalacion.md">PS Vita, Android, iPhone, Linux y macOS</a>
+  <a href="https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-Windows.exe"><b>⬇️ Descargar el launcher para Windows</b></a><br>
+  <a href="https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-macOS.zip">macOS</a> · <a href="https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-Linux">Linux</a> · <a href="https://liln0e.github.io/diabolik-lovers-translations/launcher/">Android (web)</a><br>
+  <a href="#instalacion">Cómo se usa</a> · <a href="https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md">PS Vita, Android, iPhone, Linux y macOS</a>
 </p>
 
-> 🧪 **Probado hasta ahora:** el parche, en Vita3K para PC (Windows) y en un Android virtual (no en un móvil real); en Linux, en 15 distribuciones, en máquinas virtuales con gráfica simulada, hasta los primeros diálogos; en macOS, el launcher y el parche, pero no el juego. Los juegos 2 y 3, de momento, solo en Vita3K para Windows y por muestras. **Sin probar todavía:** PS Vita con rePatch (la guía sigue el método habitual) y [iPhone](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/docs/instalacion.md#iphone), que solo tiene emuladores no oficiales.
+> 🧪 **Probado hasta ahora:** el parche, en Vita3K para PC (Windows) y en un Android virtual (no en un móvil real); en Linux, en 15 distribuciones, en máquinas virtuales con gráfica simulada, hasta los primeros diálogos; en macOS, el launcher y el parche, pero no el juego. Los juegos 2 y 3, de momento, solo en Vita3K para Windows y por muestras. **Sin probar todavía:** PS Vita con rePatch (la guía sigue el método habitual) y [iPhone](https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md#iphone), que solo tiene emuladores no oficiales.
 
 <a id="capturas"></a>
 
@@ -95,7 +96,7 @@ Las cuatro primeras son del juego 1; las demás llevan su título encima. Todas 
 
 ## 💜 Por qué hago esto
 
-Los Diabolik Lovers de PS Vita solo salieron en japonés. Algunos tienen parche
+Los Diabolik Lovers solo salieron en japonés. Algunos tienen parche
 de fans en inglés, pero en castellano no había nada. Yo quería jugarlos en mi
 idioma, sin perderme nada, y que cualquiera pudiera hacer lo mismo.
 
@@ -110,18 +111,41 @@ ritmo. De momento lo pruebo en Vita3K; más adelante lo probaré en mi propia Vi
 
 ## 🎮 Juegos
 
-| # | Juego | Title ID | Estado |
-|---|---|---|---|
-| 1 | Diabolik Lovers Haunted Dark Bridal (Limited V Edition) | `PCSG00272` | 🧪 Pre-release 3: texto 96,8 % · UI 100 % ([detalles](#progreso-juego-1)) |
-| 2 | Diabolik Lovers MORE,BLOOD Limited V Edition | `PCSG00476` | 🧪 Pre-release 3: texto 79,7 % · interfaz hecha ([detalles](#progreso-juego-2)) |
-| 3 | Diabolik Lovers VANDEAD CARNIVAL | `PCSG00472` | 🧪 Pre-release 3: texto 79,1 % · interfaz hecha ([detalles](#progreso-juego-3)) |
-| 4 | Diabolik Lovers DARK FATE | `PCSG00530` | 💤 Pendiente |
-| 5 | Diabolik Lovers LUNATIC PARADE | `PCSG00826` | 💤 Pendiente |
-| 6 | Diabolik Lovers LOST EDEN | `PCSG00910` | 💤 Pendiente |
+### 📱 PS Vita
+
+| # | Juego | Title ID | Idioma | Estado |
+|---|---|---|---|---|
+| 1 | Diabolik Lovers Haunted Dark Bridal (Limited V Edition) | `PCSG00272` | Español | 🧪 [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl1-prerelease3): texto 96,8 % · UI 100 % ([detalles](#progreso-juego-1)) |
+| 2 | Diabolik Lovers MORE,BLOOD Limited V Edition | `PCSG00476` | Español | 🧪 [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl2-prerelease3): texto 79,7 % · interfaz hecha ([detalles](#progreso-juego-2)) |
+| 3 | Diabolik Lovers VANDEAD CARNIVAL | `PCSG00472` | Español | 🧪 [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl3-prerelease3): texto 79,1 % · interfaz hecha ([detalles](#progreso-juego-3)) |
+| 4 | Diabolik Lovers DARK FATE | `PCSG00530` | Español | 💤 Pendiente |
+| 5 | Diabolik Lovers LUNATIC PARADE | `PCSG00826` | Español | 💤 Pendiente |
+| 6 | Diabolik Lovers LOST EDEN | `PCSG00910` | Español | 💤 Pendiente |
+
+### 🎴 Nintendo Switch
+
+Todavía no hay ningún parche. Primero van los de PS Vita.
+
+| Juego | Qué trae | Estado |
+|---|---|---|
+| Diabolik Lovers GRAND EDITION | Los juegos 1 y 2 | 💤 Sin empezar |
+| Diabolik Lovers CHAOS LINEAGE | Una historia que solo salió en Switch | 💤 Sin empezar |
+| Diabolik Lovers LUNATIC FATE GRAND EDITION | Los juegos 4 y 5 | 💤 Sin empezar |
+
+### 🎮 Otras consolas
+
+| Consola | Juego | Estado |
+|---|---|---|
+| PSP | Diabolik Lovers Haunted Dark Bridal | 🔎 En estudio |
+| PSP | Diabolik Lovers MORE,BLOOD | 🔎 En estudio |
+| PS4 | Diabolik Lovers GRAND EDITION (los juegos 1 y 2) | 🔎 En estudio |
+
+«En estudio» quiere decir que estoy mirando si se puede; no es una promesa. Un parche
+solo vale para la consola que pone: el de PS Vita no sirve en las demás.
 
 <a id="progreso-juego-1"></a>
 
-### 📊 Progreso del juego 1
+### 📊 Progreso del juego 1 (PS Vita)
 
 Estos datos son de la **pre-release 3**, la versión publicada.
 
@@ -156,7 +180,7 @@ Estos datos son de la **pre-release 3**, la versión publicada.
 
 <a id="progreso-juego-2"></a>
 
-### 📊 Progreso del juego 2
+### 📊 Progreso del juego 2 (PS Vita)
 
 Estos datos son de la **pre-release 3**.
 
@@ -184,7 +208,7 @@ Estos datos son de la **pre-release 3**.
 
 <a id="progreso-juego-3"></a>
 
-### 📊 Progreso del juego 3
+### 📊 Progreso del juego 3 (PS Vita)
 
 Estos datos son de la **pre-release 3**.
 
@@ -220,10 +244,12 @@ La cifra de cada personaje junta su ruta y sus historias secundarias.
 
 | Fase | Qué falta | Estado |
 |---|---|---|
-| 1 · Juegos 1, 2 y 3 | Jugar enteros el 2 y el 3 y probar los tres en una PS Vita real: rePatch, tildes, rendimiento y partidas | 🧪 Pre-releases publicadas |
-| 2 · Juegos 4, 5 y 6 | DARK FATE, LUNATIC PARADE y LOST EDEN | 💤 Pendiente |
+| 1 · PS Vita, juegos 1, 2 y 3 | Jugar enteros el 2 y el 3 y probar los tres en una PS Vita real: rePatch, tildes, rendimiento y partidas | 🧪 Pre-releases publicadas |
+| 2 · PS Vita, juegos 4, 5 y 6 | DARK FATE, LUNATIC PARADE y LOST EDEN | 💤 Pendiente |
 | 3 · Escenas para adultos | Las de los seis juegos, todas juntas | ⏳ Al final |
-| 4 · Versiones oficiales | Cada juego al 100 %: texto, interfaz y escenas | 🎯 Objetivo |
+| 4 · Versiones oficiales | Cada juego de PS Vita al 100 %: texto, interfaz y escenas | 🎯 Objetivo |
+| 5 · Nintendo Switch | GRAND EDITION, CHAOS LINEAGE y LUNATIC FATE GRAND EDITION | 💤 Después de PS Vita |
+| 6 · Otras consolas | PSP y PS4 | 🔎 En estudio |
 
 <a id="escenas-adultos"></a>
 
@@ -237,7 +263,11 @@ No hay fechas: lo hago en mi tiempo libre y el resto de los juegos llegará si s
 
 ## 📦 Descargas
 
-Cada versión está en [Releases](https://github.com/liln0e/diabolik-lovers-vita-es/releases), con el `.xdelta` y los
+El launcher tiene [su propia release](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/launcher-1.1.0). Las traducciones
+van aparte, una release por juego y versión. Solo se puede descargar la última; las
+anteriores se quedan para ver los cambios.
+
+Cada versión está en [Releases](https://github.com/liln0e/diabolik-lovers-translations/releases), con el `.xdelta` y los
 SHA-256 del `GAME.cpk` original y del resultado, para que compruebes que tu
 copia es la correcta antes de parchear.
 
@@ -251,14 +281,14 @@ copia es la correcta antes de parchear.
 
 ## 🚀 Instalación
 
-Hace falta tu propia copia del juego japonés.
+Estos pasos son para los juegos de PS Vita. Hace falta tu propia copia del juego japonés.
 
 Puedes usar el launcher o hacerlo a mano; el resultado es el mismo.
 
 **Con el launcher (Vita3K)**
 
-1. Descárgalo para [Windows](https://github.com/liln0e/diabolik-lovers-vita-es/releases/download/dl3-prerelease3/DL-castellano-Windows.exe), [macOS](https://github.com/liln0e/diabolik-lovers-vita-es/releases/download/dl3-prerelease3/DL-castellano-macOS.zip) o [Linux](https://github.com/liln0e/diabolik-lovers-vita-es/releases/download/dl3-prerelease3/DL-castellano-Linux). En Android se usa la [versión web](https://liln0e.github.io/diabolik-lovers-vita-es/launcher/).
-2. Cierra Vita3K y abre el launcher. Si Windows o macOS te avisan, [aquí explico cómo seguir](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/docs/instalacion.md#avisos).
+1. Descárgalo para [Windows](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-Windows.exe), [macOS](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-macOS.zip) o [Linux](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-Linux). En Android se usa la [versión web](https://liln0e.github.io/diabolik-lovers-translations/launcher/).
+2. Cierra Vita3K y abre el launcher. Si Windows o macOS te avisan, [aquí explico cómo seguir](https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md#avisos).
 3. Pulsa **Instalar**.
 
 <p align="center">
@@ -270,37 +300,47 @@ original al lado. Si quieres volver al japonés, tienes un botón. De momento
 instala los tres primeros juegos; si salen los demás, se añadirán ahí mismo.
 
 Al abrirlo te avisa si hay una versión nueva de la traducción o del propio launcher, y
-con **Actualizar** lo hace todo. También puedes [elegir otra versión](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/docs/instalacion.md#versiones).
+con **Actualizar** lo hace todo. También puedes [elegir otra versión](https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md#versiones).
+
+**En Windows, Vita3K necesita Visual C++ v14 (x64).** El launcher mira si lo tienes y, si
+falta o se ha quedado antiguo, lo instala con un botón. Si prefieres hacerlo tú,
+[descárgalo de Microsoft](https://aka.ms/vc14/vc_redist.x64.exe) o escribe en PowerShell:
+
+```powershell
+winget install --id Microsoft.VCRedist.2015+.x64 --exact
+```
+
+Con ese paquete basta: [aquí explico por qué](https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md#visual-c).
 
 **A mano (Vita3K y PS Vita)**
 
 Aplicas el parche xdelta a tu `GAME.cpk` y cambias el archivo tú. Aquí tienes
-[los pasos](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/docs/instalacion.md#a-mano).
+[los pasos](https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md#a-mano).
 
 **¿Pantalla negra, no guarda o vienes del parche inglés?** Mira la
-[ayuda](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/docs/instalacion.md#pantalla-negra) y las [preguntas frecuentes](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/docs/instalacion.md#preguntas).
+[ayuda](https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md#pantalla-negra) y las [preguntas frecuentes](https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md#preguntas).
 
-* 💻📱 [Vita3K (PC y Android)](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/docs/instalacion.md#4a-instalar-en-vita3k-pc-y-android)
-* 🕹️ [PS Vita con rePatch](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/docs/instalacion.md#4b-instalar-en-ps-vita-con-repatch)
+* 💻📱 [Vita3K (PC y Android)](https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md#4a-instalar-en-vita3k-pc-y-android)
+* 🕹️ [PS Vita con rePatch](https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md#4b-instalar-en-ps-vita-con-repatch)
 
 ## 🧩 Problemas conocidos
 
 Lo que falla, en el juego original, en Vita3K o en el parche, está en
-[PROBLEMAS_CONOCIDOS.md](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/PROBLEMAS_CONOCIDOS.md). Si encuentras algo, abre un
-[issue](https://github.com/liln0e/diabolik-lovers-vita-es/issues) con el juego, la ruta, el capítulo y una captura.
+[PROBLEMAS_CONOCIDOS.md](https://github.com/liln0e/diabolik-lovers-translations/blob/main/PROBLEMAS_CONOCIDOS.md). Si encuentras algo, abre un
+[issue](https://github.com/liln0e/diabolik-lovers-translations/issues) con el juego, la ruta, el capítulo y una captura.
 
 ## 📜 Créditos
 
-Todos los créditos y las fuentes consultadas están en [CREDITS.md](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/CREDITS.md).
+Todos los créditos y las fuentes consultadas están en [CREDITS.md](https://github.com/liln0e/diabolik-lovers-translations/blob/main/CREDITS.md).
 
 ## 📄 Licencia
 
 La traducción, los parches, las guías y las imágenes propias del parche están bajo
-[CC BY-NC-SA 4.0](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/LICENSE) (texto legal en inglés): puedes compartirlas y adaptarlas citando la fuente,
+[CC BY-NC-SA 4.0](https://github.com/liln0e/diabolik-lovers-translations/blob/main/LICENSE) (texto legal en inglés): puedes compartirlas y adaptarlas citando la fuente,
 sin uso comercial y con la misma licencia. El juego y sus recursos son de sus
 titulares y no entran en esta licencia (texto japonés, gráficos, música y voces); tampoco lo que se ve de él en las capturas.
 
-El código del [launcher](https://github.com/liln0e/diabolik-lovers-vita-es/tree/main/launcher) tiene su propia licencia, [MIT](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/launcher/LICENSE).
+El código del [launcher](https://github.com/liln0e/diabolik-lovers-translations/tree/main/launcher) tiene su propia licencia, [MIT](https://github.com/liln0e/diabolik-lovers-translations/blob/main/launcher/LICENSE).
 
 © 2026 Noelia Castro Rodríguez
 
@@ -319,11 +359,11 @@ saber quién habla y qué ocurre en cada escena se han consultado, solo como
 contexto, la guía de traducciones de dialovers-translations y, en el juego 1, el
 parche inglés de fans.
 
-Las personas y proyectos de [CREDITS.md](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/CREDITS.md) no han participado en este
+Las personas y proyectos de [CREDITS.md](https://github.com/liln0e/diabolik-lovers-translations/blob/main/CREDITS.md) no han participado en este
 parche ni lo respaldan.
 
 Si eres titular de derechos o autor de alguna de las obras citadas y quieres que
-se corrija o se retire algo, abre un [issue](https://github.com/liln0e/diabolik-lovers-vita-es/issues) y lo reviso.
+se corrija o se retire algo, abre un [issue](https://github.com/liln0e/diabolik-lovers-translations/issues) y lo reviso.
 
 <p align="center">
   <img src="assets/footer.svg" alt="" width="100%">

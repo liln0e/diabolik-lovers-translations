@@ -4,7 +4,7 @@ Deja docs/launcher/version.json, que es donde los launchers miran si hay uno nue
 los manifiestos de winget en sal/winget y los enlaces de descarga del repo al día."""
 import datetime, hashlib, json, pathlib, re, sys
 L = pathlib.Path(__file__).resolve().parent; R = L.parent; SAL = L / "sal"
-REPO = "https://github.com/liln0e/diabolik-lovers-vita-es"; ID = "liln0e.DLCastellano"
+REPO = "https://github.com/liln0e/diabolik-lovers-translations"; ID = "liln0e.DLCastellano"
 fuente = (L / "actualizar.go").read_text("utf-8")
 V = re.search(r'var Version = "(\d+\.\d+\.\d+)"', fuente)[1]; assert f'"{ID}"' in fuente
 T = f"launcher-{V}"; BAJA = f"{REPO}/releases/download/{T}/"
@@ -40,7 +40,7 @@ Publisher: liln0e
 PublisherUrl: https://github.com/liln0e
 PublisherSupportUrl: {REPO}/issues
 PackageName: Diabolik Lovers en castellano
-PackageUrl: https://liln0e.github.io/diabolik-lovers-vita-es/
+PackageUrl: https://liln0e.github.io/diabolik-lovers-translations/
 License: MIT
 LicenseUrl: {REPO}/blob/main/launcher/LICENSE
 ShortDescription: Launcher de una traducción de fans al castellano. Pone, actualiza y quita los parches en tu propia copia del juego.

@@ -27,8 +27,8 @@
     <circle class="s s2" cx="610" cy="40" r="1.8"/><circle class="s s3" cx="840" cy="250" r="1.8"/>
   </g>
   <text class="t" x="70" y="122" font-size="60" font-weight="700" fill="url(#txt)">Diabolik Lovers</text>
-  <text class="t" x="72" y="172" font-size="26" fill="#efe6ff">Parche fan en castellano · PS Vita</text>
-  <text class="t" x="72" y="216" font-size="20" fill="#cdb8ef">traducido del japonés · rePatch · Vita3K · xdelta</text>
+  <text class="t" x="72" y="172" font-size="26" fill="#efe6ff">Traducciones de fans · PS Vita, Switch y más</text>
+  <text class="t" x="72" y="216" font-size="20" fill="#cdb8ef">del japonés al castellano · launcher · xdelta</text>
   <!-- murcielago pixel-art -->
   <g transform="translate(860 110)"><g class="bob">
     <g transform="scale(10)">

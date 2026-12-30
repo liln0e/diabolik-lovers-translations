@@ -55,7 +55,8 @@ select{font:inherit;font-size:.9rem;width:100%;padding:7px;margin-bottom:12px;ba
 .elige select{margin-top:3px}
 .novedad{display:flex;gap:18px;align-items:center;justify-content:space-between;background:var(--hoja);border:1px solid var(--tinta);border-left:5px solid var(--sangre);padding:12px 16px;margin-bottom:14px}
 .novedad>:last-child{flex:none}
-.novedad a:not(.claro){color:var(--sangre)}
+.novedad .dos{display:flex;gap:10px;align-items:center}
+.novedad a:not(.claro),#cuerpo a{color:var(--sangre)}
 #novedades:not(:empty){margin-bottom:22px}
 footer{background:var(--noche);color:var(--crema)}
 footer .ancho{display:flex;gap:22px;align-items:center;padding-top:16px;padding-bottom:16px}

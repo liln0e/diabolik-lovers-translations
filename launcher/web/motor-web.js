@@ -10,7 +10,7 @@ const motor = (() => {
   const dirs = {}, quiere = {}, huellas = {};
 
   // La web solo ofrece las versiones que se pueden descargar.
-  const versiones = j => (j.versiones || (j.archivos ? [{nombre: j.version, canal: "pre", archivos: j.archivos}] : [])).filter(v => v.archivos.every(a => a.parche.url));
+  const versiones = j => (j.versiones || (j.archivos ? [{nombre: j.version, canal: "pre", archivos: j.archivos}] : [])).filter(v => (v.idioma || "es") === "es" && v.archivos.every(a => a.parche.url));
   const toca = j => { const l = versiones(j), q = quiere[j.id]; return l.find(v => v.nombre === q) || q !== "pruebas" && l.find(v => v.canal === "estable") || l[0]; };
   // El juego preparado para esa versión: las demás cuentan como «anteriores».
   const con = (j, v) => ({...j, versiones: undefined, version: v.nombre, archivos: j.archivos.map(a => {

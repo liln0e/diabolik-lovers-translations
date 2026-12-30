@@ -110,7 +110,8 @@ func conseguir(ctx context.Context, a *nucleo.Archivo, avance func(int64)) (stri
 // ---- lo que ha elegido cada persona -----------------------------------------
 
 type ajustes struct {
-	Versiones map[string]string `json:"versiones"` // juego -> versión elegida
+	Versiones map[string]string `json:"versiones"`       // juego -> versión elegida
+	SinVC     string            `json:"sinVC,omitempty"` // versión de Visual C++ de la que no se quiere otro aviso
 }
 
 func rutaAjustes() string {

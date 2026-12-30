@@ -18,6 +18,7 @@ const motor = (() => {
     listar: (dir, id, parches) => pide("listar", {dir, id: id || "", parches: parches ? "1" : ""}),
     version: (id, que) => pide("version", {id, que}),
     parche: (id, dir) => pide("parche", {id, dir}),
+    vc: callar => pide("vc", {callar: callar ? "1" : ""}),
     actualizar: () => pide("actualizar", {}),
     carpeta: dir => pide("carpeta", {dir}),
     original: (id, dir) => pide("original", {id, dir}),

@@ -4,7 +4,7 @@
 - Diabolik Lovers: Rejet / Idea Factory, titulares de los derechos. Este proyecto no tiene relación con ellos.
 
 ## Este parche
-- Traducción al castellano, desde el japonés original:
+- Traducción al castellano de los juegos de PS Vita, desde el japonés original:
   - Claude (Anthropic, modelo de IA): texto principal.
   - **[liln0e](https://github.com/liln0e)**: escenas para adultos, y revisión de los diálogos de los juegos 1 a 3. Resolvió una a una 57 dudas de traducción, explicando el porqué de cada decisión, y dio el visto bueno al tono de los diez personajes.
 - Interfaz y texturas en castellano:

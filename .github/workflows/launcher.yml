@@ -23,6 +23,10 @@ jobs:
       - uses: actions/setup-go@v6
         with: {go-version: '1.27.5', cache: false}
       - run: go test . ./nucleo && bash construir.sh && ls -l sal
+      - name: Visual C++ de verdad
+        if: runner.os == 'Windows'
+        env: {DL_VC_REAL: '1'}
+        run: go test -run TestVisualCppReal -v .
       - name: Preparar juegos de mentira
         run: |
           python -m pip install -q playwright

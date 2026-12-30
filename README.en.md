@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Diabolik Lovers: Spanish fan patch for PS Vita" width="100%">
+  <img src="assets/banner.svg" alt="Diabolik Lovers: fan translations for PS Vita, Switch and other consoles" width="100%">
 </p>
 
 <p align="center">
@@ -9,25 +9,25 @@
   <img src="https://img.shields.io/badge/game_1-text_96.8%25_%C2%B7_UI_100%25-ff7ab6" alt="Game 1: text 96.8%, UI 100%">
   <img src="https://img.shields.io/badge/game_2-text_79.7%25-c77dff" alt="Game 2: text 79.7%">
   <img src="https://img.shields.io/badge/game_3-text_79.1%25-ff7ab6" alt="Game 3: text 79.1%">
-  <a href="https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-CC_BY--NC--SA_4.0-7a2a6e" alt="CC BY-NC-SA 4.0 license"></a>
+  <a href="https://github.com/liln0e/diabolik-lovers-translations/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-CC_BY--NC--SA_4.0-7a2a6e" alt="CC BY-NC-SA 4.0 license"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/liln0e/diabolik-lovers-vita-es#readme">Castellano</a> · <b>English</b> · <a href="https://liln0e.github.io/diabolik-lovers-vita-es/">Website (in Spanish)</a>
+  <a href="https://github.com/liln0e/diabolik-lovers-translations#readme">Castellano</a> · <b>English</b> · <a href="https://liln0e.github.io/diabolik-lovers-translations/">Website (in Spanish)</a>
 </p>
 
-**Diabolik Lovers Spanish patch**: a fan translation into **Spanish from Spain**
-for **PS Vita** and **Vita3K**. The first three games, *Haunted Dark Bridal*,
-*More, Blood* and *Vandead Carnival*, are playable now; the other
-three have not been started.
+Fan translations of the **Diabolik Lovers** games. For now, only into **Spanish from
+Spain** and for **PS Vita** (on the console or in **Vita3K**): the first three,
+*Haunted Dark Bridal*, *More, Blood* and *Vandead Carnival*, are playable. The other three
+PS Vita games and the **Nintendo Switch** ones come next.
 
 The text is translated **from the Japanese** with the help of AI (Claude) and
-reviewed by me ([credits](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/CREDITS.md), in Spanish). The patch contains no
+reviewed by me ([credits](https://github.com/liln0e/diabolik-lovers-translations/blob/main/CREDITS.md), in Spanish). The patch contains no
 game files: you apply it to your own copy.
 
 > 🌍 **The patch is in Spanish, not in English.** This page is for anyone who wants to follow the project.
 
-> 🧪 **Tested so far:** the patch, in Vita3K for PC (Windows) and on a virtual Android device (not a real phone); on Linux, on 15 distributions in virtual machines with simulated graphics, up to the first dialogues; on macOS, only the tool that applies it. Games 2 and 3, so far, only in Vita3K for Windows and only parts of them. **Not tested yet:** PS Vita with rePatch, and iPhone, which only has unofficial emulators ([options, in Spanish](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/docs/instalacion.md#iphone)).
+> 🧪 **Tested so far:** the patch, in Vita3K for PC (Windows) and on a virtual Android device (not a real phone); on Linux, on 15 distributions in virtual machines with simulated graphics, up to the first dialogues; on macOS, only the tool that applies it. Games 2 and 3, so far, only in Vita3K for Windows and only parts of them. **Not tested yet:** PS Vita with rePatch, and iPhone, which only has unofficial emulators ([options, in Spanish](https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md#iphone)).
 
 ## 📸 Screenshots
 
@@ -59,16 +59,39 @@ The first four are from game 1. All with the patch applied, running in Vita3K.
 
 ## 🎮 Games
 
-| # | Game | Title ID | Status |
-|---|---|---|---|
-| 1 | Diabolik Lovers Haunted Dark Bridal (Limited V Edition) | `PCSG00272` | 🧪 Pre-release 3: text 96.8%, UI 100% |
-| 2 | Diabolik Lovers MORE,BLOOD Limited V Edition | `PCSG00476` | 🧪 Pre-release 3: text 79.7%, UI done |
-| 3 | Diabolik Lovers VANDEAD CARNIVAL | `PCSG00472` | 🧪 Pre-release 3: text 79.1%, UI done |
-| 4 | Diabolik Lovers DARK FATE | `PCSG00530` | 💤 Not started |
-| 5 | Diabolik Lovers LUNATIC PARADE | `PCSG00826` | 💤 Not started |
-| 6 | Diabolik Lovers LOST EDEN | `PCSG00910` | 💤 Not started |
+### 📱 PS Vita
 
-### 📊 Game 1 progress
+| # | Game | Title ID | Language | Status |
+|---|---|---|---|---|
+| 1 | Diabolik Lovers Haunted Dark Bridal (Limited V Edition) | `PCSG00272` | Spanish | 🧪 [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl1-prerelease3): text 96.8%, UI 100% |
+| 2 | Diabolik Lovers MORE,BLOOD Limited V Edition | `PCSG00476` | Spanish | 🧪 [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl2-prerelease3): text 79.7%, UI done |
+| 3 | Diabolik Lovers VANDEAD CARNIVAL | `PCSG00472` | Spanish | 🧪 [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl3-prerelease3): text 79.1%, UI done |
+| 4 | Diabolik Lovers DARK FATE | `PCSG00530` | Spanish | 💤 Not started |
+| 5 | Diabolik Lovers LUNATIC PARADE | `PCSG00826` | Spanish | 💤 Not started |
+| 6 | Diabolik Lovers LOST EDEN | `PCSG00910` | Spanish | 💤 Not started |
+
+### 🎴 Nintendo Switch
+
+There are no patches yet. The PS Vita games come first.
+
+| Game | What it includes | Status |
+|---|---|---|
+| Diabolik Lovers GRAND EDITION | Games 1 and 2 | 💤 Not started |
+| Diabolik Lovers CHAOS LINEAGE | A story only released on Switch | 💤 Not started |
+| Diabolik Lovers LUNATIC FATE GRAND EDITION | Games 4 and 5 | 💤 Not started |
+
+### 🎮 Other consoles
+
+| Console | Game | Status |
+|---|---|---|
+| PSP | Diabolik Lovers Haunted Dark Bridal | 🔎 Looking into it |
+| PSP | Diabolik Lovers MORE,BLOOD | 🔎 Looking into it |
+| PS4 | Diabolik Lovers GRAND EDITION (games 1 and 2) | 🔎 Looking into it |
+
+"Looking into it" means I am checking whether it can be done; it is not a promise. Each patch
+only works on the console it names: the PS Vita ones are no use on the others.
+
+### 📊 Game 1 progress (PS Vita)
 
 These figures are for **pre-release 3**, the published version.
 
@@ -86,7 +109,7 @@ These figures are for **pre-release 3**, the published version.
 - **Text:** 25,065 of 25,887 messages. The 822 missing ones are adult scenes in the Laito and Subaru routes. They are in Japanese for now: [I'll translate them at the end](#adult-scenes).
 - **UI:** 100%. All 32 images with Japanese text are redone in Spanish, plus 10 images and 3 animations that were in English. The logo, the song titles and names such as Dark, Maniac, Ecstasy and Heaven stay as they are. You can type your own name with lower case, accents and ñ, and the surname fits 10 letters.
 
-### 📊 Game 2 progress
+### 📊 Game 2 progress (PS Vita)
 
 These figures are for **pre-release 3**.
 
@@ -109,7 +132,7 @@ These figures are for **pre-release 3**.
 - **In Japanese for now:** 10,071 messages and 136 choices from sexual scenes, or bites and kisses with that tone. This is not a bug: [I'll translate them at the end](#adult-scenes).
 - **UI:** 62 images and 3 animations redone in Spanish. The logo, the song and video titles and names such as Dark, Maniac, Ecstasy and Heaven stay as they are.
 
-### 📊 Game 3 progress
+### 📊 Game 3 progress (PS Vita)
 
 These figures are for **pre-release 3**. Each character's figure covers both the main route and the side stories.
 
@@ -138,10 +161,12 @@ These figures are for **pre-release 3**. Each character's figure covers both the
 
 | Phase | What is left | Status |
 |---|---|---|
-| 1 · Games 1, 2 and 3 | A full playthrough of games 2 and 3, and all three on a real PS Vita: rePatch, accents, performance and saves | 🧪 Pre-releases out |
-| 2 · Games 4, 5 and 6 | DARK FATE, LUNATIC PARADE and LOST EDEN | 💤 Not started |
+| 1 · PS Vita, games 1, 2 and 3 | A full playthrough of games 2 and 3, and all three on a real PS Vita: rePatch, accents, performance and saves | 🧪 Pre-releases out |
+| 2 · PS Vita, games 4, 5 and 6 | DARK FATE, LUNATIC PARADE and LOST EDEN | 💤 Not started |
 | 3 · Adult scenes | Those of all six games, together | ⏳ At the end |
-| 4 · Official releases | Each game at 100%: text, UI and scenes | 🎯 Goal |
+| 4 · Official releases | Each PS Vita game at 100%: text, UI and scenes | 🎯 Goal |
+| 5 · Nintendo Switch | GRAND EDITION, CHAOS LINEAGE and LUNATIC FATE GRAND EDITION | 💤 After PS Vita |
+| 6 · Other consoles | PSP and PS4 | 🔎 Looking into it |
 
 <a id="adult-scenes"></a>
 
@@ -153,13 +178,13 @@ There are no dates: I work on this in my free time, and the other games will com
 
 ## 🚀 Installation
 
-You need your own copy of the Japanese game, version 01.00.
+These steps are for the PS Vita games. You need your own copy of the Japanese game, version 01.00.
 
 You can use the launcher or do it by hand; the result is the same.
 
 **With the launcher (Vita3K)**
 
-1. Download it for [Windows](https://github.com/liln0e/diabolik-lovers-vita-es/releases/download/dl3-prerelease3/DL-castellano-Windows.exe), [macOS](https://github.com/liln0e/diabolik-lovers-vita-es/releases/download/dl3-prerelease3/DL-castellano-macOS.zip) or [Linux](https://github.com/liln0e/diabolik-lovers-vita-es/releases/download/dl3-prerelease3/DL-castellano-Linux). On Android, use the [web version](https://liln0e.github.io/diabolik-lovers-vita-es/launcher/) with the ZIP of your decrypted game.
+1. Download it for [Windows](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-Windows.exe), [macOS](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-macOS.zip) or [Linux](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-Linux). On Android, use the [web version](https://liln0e.github.io/diabolik-lovers-translations/launcher/) with the ZIP of your decrypted game.
 2. Close Vita3K and open the launcher.
 3. Click **Instalar** (install). To undo it, click **Volver al japonés** (back to Japanese).
 
@@ -169,14 +194,24 @@ When you open it, it tells you if there is a new version of the translation or o
 itself: click **Actualizar** (update). Under **Versión** you can pick another version.
 It is not digitally signed, so Windows and macOS will show a warning. On Windows, click **More
 info** and then **Run anyway**. On macOS, go to **System Settings** → **Privacy &
-Security** and click **Open Anyway**. You can [read its code](https://github.com/liln0e/diabolik-lovers-vita-es/tree/main/launcher) (MIT licence).
+Security** and click **Open Anyway**. You can [read its code](https://github.com/liln0e/diabolik-lovers-translations/tree/main/launcher) (MIT licence).
 
 If you already use another patch, the launcher looks for your original Japanese
 `GAME.cpk` in the game folder, or lets you choose it.
 
+**On Windows, Vita3K needs Visual C++ v14 (x64).** The launcher checks it and, if it is missing
+or outdated, installs it with one click. To do it yourself, [download it from Microsoft](https://aka.ms/vc14/vc_redist.x64.exe)
+or type this in PowerShell:
+
+```powershell
+winget install --id Microsoft.VCRedist.2015+.x64 --exact
+```
+
+That package is enough: no older versions, no x86 one and no .NET.
+
 **By hand, on any system**
 
-1. Apply the `.xdelta` from [Releases](https://github.com/liln0e/diabolik-lovers-vita-es/releases) to your decrypted `GAME.cpk` with Delta Patcher, UniPatcher or xdelta3.
+1. Apply the `.xdelta` from [Releases](https://github.com/liln0e/diabolik-lovers-translations/releases) to your decrypted `GAME.cpk` with Delta Patcher, UniPatcher or xdelta3.
 2. Close Vita3K and keep a copy of the original `ux0/app/PCSG00272/data/GAME.cpk` (game 2: `PCSG00476`, game 3: `PCSG00472`).
 3. Put the result in its place, with the name `GAME.cpk`. On Android 11 or later, the system does not let normal file managers copy into that folder. What worked for me: put the patched `GAME.cpk` inside the ZIP of your decrypted game and install that ZIP from Vita3K (**+** → *Archive (ZIP/VPK)*).
 
@@ -200,18 +235,18 @@ Apply the `.xdelta` in the same way, then copy the result to
 - **Black screen:** first check that the game runs in Japanese without the patch. Vita3K needs two Sony packages, firmware and fonts, and works best here with Vulkan at 1×.
 - **Vita3K version:** I tested the patch with build [4437](https://github.com/Vita3K/Vita3K-builds/releases/tag/4437).
 
-Check the [known issues](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/PROBLEMAS_CONOCIDOS.md) (in Spanish), or open an
-[issue](https://github.com/liln0e/diabolik-lovers-vita-es/issues) with the route, the chapter and a screenshot. English is fine.
+Check the [known issues](https://github.com/liln0e/diabolik-lovers-translations/blob/main/PROBLEMAS_CONOCIDOS.md) (in Spanish), or open an
+[issue](https://github.com/liln0e/diabolik-lovers-translations/issues) with the route, the chapter and a screenshot. English is fine.
 
 ## 📄 License and notice
 
 The translation, the patches, the guides and my own images are under
-[CC BY-NC-SA 4.0](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/LICENSE). The game and its assets belong to their owners and
+[CC BY-NC-SA 4.0](https://github.com/liln0e/diabolik-lovers-translations/blob/main/LICENSE). The game and its assets belong to their owners and
 are not covered by it, including what the screenshots show of them.
 
 This is a non-profit fan project, not related to Rejet or Idea Factory. If you
 hold rights to something here and want it corrected or removed, open an
-[issue](https://github.com/liln0e/diabolik-lovers-vita-es/issues) and I will look into it.
+[issue](https://github.com/liln0e/diabolik-lovers-translations/issues) and I will look into it.
 
 © 2026 Noelia Castro Rodríguez
 

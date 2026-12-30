@@ -15,7 +15,7 @@ import (
 )
 
 var (
-	urlCatalogo = "https://liln0e.github.io/diabolik-lovers-vita-es/launcher/catalogo.json"
+	urlCatalogo = "https://liln0e.github.io/diabolik-lovers-translations/launcher/catalogo.json"
 	cliente     = &http.Client{Transport: &http.Transport{Proxy: http.ProxyFromEnvironment, TLSHandshakeTimeout: 20 * time.Second, ResponseHeaderTimeout: 30 * time.Second}}
 )
 
@@ -114,6 +114,10 @@ func bajar(ctx context.Context, url string, quiero nucleo.Huella, dir string, av
 	reloj := time.AfterFunc(time.Minute, func() { r.Close() })
 	defer reloj.Stop()
 	h, b := sha256.New(), make([]byte, 256<<10)
+	tope := quiero.Bytes
+	if tope < 0 { // no se sabe cuánto ocupa: basta la huella
+		tope = 1 << 26
+	}
 	var n int64
 	for {
 		k, err := r.Read(b)
@@ -123,7 +127,7 @@ func bajar(ctx context.Context, url string, quiero nucleo.Huella, dir string, av
 			if _, err := f.Write(b[:k]); err != nil {
 				return "", err
 			}
-			if n += int64(k); n > quiero.Bytes {
+			if n += int64(k); n > tope {
 				break
 			}
 			avance(n)
@@ -135,7 +139,7 @@ func bajar(ctx context.Context, url string, quiero nucleo.Huella, dir string, av
 			return "", falla()
 		}
 	}
-	if n != quiero.Bytes || hex.EncodeToString(h.Sum(nil)) != quiero.SHA256 {
+	if quiero.Bytes >= 0 && n != quiero.Bytes || hex.EncodeToString(h.Sum(nil)) != quiero.SHA256 {
 		return "", nucleo.Aviso{Texto: "El archivo no se ha descargado bien. Prueba otra vez dentro de un rato. Todo sigue como estaba."}
 	}
 	if err := f.Close(); err != nil {

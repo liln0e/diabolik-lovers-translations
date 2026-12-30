@@ -71,6 +71,7 @@ type vista struct {
 	Trabajo  *trabajo      `json:"trabajo"`
 	Nota     string        `json:"nota,omitempty"`
 	Launcher vistaLauncher `json:"launcher"`
+	VC       *visualC      `json:"vc,omitempty"`
 }
 
 type app struct {
@@ -81,6 +82,7 @@ type app struct {
 	elegidos map[string][]string
 	ajustes  ajustes
 	nueva    *novedad // launcher más nuevo que este
+	vc       *visualC // Visual C++ que falta o se ha quedado atrás
 	nota     string
 	fin      bool
 	buscando bool
@@ -111,7 +113,7 @@ func (a *app) avisar() {
 
 func (a *app) vista() vista {
 	a.Lock()
-	v := vista{Modo: "app", Sistema: runtime.GOOS, Buscando: a.buscando, Nota: a.nota, Launcher: vistaLauncher{Version: Version}}
+	v := vista{Modo: "app", Sistema: runtime.GOOS, Buscando: a.buscando, Nota: a.nota, Launcher: vistaLauncher{Version: Version}, VC: a.vc}
 	if a.nueva != nil {
 		v.Launcher.Nueva, v.Launcher.Pagina, v.Launcher.Modo = a.nueva.Version, a.nueva.Pagina, a.nueva.modo(yo)
 	}
@@ -219,6 +221,16 @@ func (a *app) preparar() {
 			a.avisar()
 		}
 	})
+	g.Go(func() {
+		if v := buscarVC(); v != nil {
+			a.Lock()
+			if v.Tienes == "" || v.Nueva != a.ajustes.SinVC {
+				a.vc = v
+			}
+			a.Unlock()
+			a.avisar()
+		}
+	})
 	a.Lock()
 	c := a.cat
 	a.Unlock()
@@ -270,27 +282,38 @@ func hacer(ctx context.Context, m *nucleo.Motor, accion string) error {
 	return m.Instalar(ctx)
 }
 
+// empezar apunta el trabajo en marcha. Solo hay uno a la vez: si ya lo hay, ctx es nil.
+func (a *app) empezar(t trabajo) (context.Context, func()) {
+	ctx, para := context.WithCancel(context.Background())
+	a.Lock()
+	if a.trabajo != nil || a.fin {
+		a.Unlock()
+		para()
+		return nil, nil
+	}
+	t.Paso = "Preparando"
+	a.trabajo, a.para = &t, para
+	a.Unlock()
+	a.avisar()
+	return ctx, func() {
+		para()
+		a.Lock()
+		a.trabajo, a.para = nil, nil
+		a.Unlock()
+		a.avisar()
+	}
+}
+
 func (a *app) trabajar(id, accion string, admin bool) resultado {
 	m, err := a.motor(id)
 	if err != nil {
 		return resultado{Texto: nucleo.Explicar(err)}
 	}
-	ctx, para := context.WithCancel(context.Background())
-	defer para()
-	a.Lock()
-	if a.trabajo != nil {
-		a.Unlock()
+	ctx, fin := a.empezar(trabajo{ID: id, Accion: accion})
+	if ctx == nil {
 		return resultado{Texto: "Ya hay un trabajo en marcha."}
 	}
-	a.trabajo, a.para = &trabajo{ID: id, Accion: accion, Paso: "Preparando"}, para
-	a.Unlock()
-	a.avisar()
-	defer func() {
-		a.Lock()
-		a.trabajo, a.para = nil, nil
-		a.Unlock()
-		a.avisar()
-	}()
+	defer fin()
 	m.Avance = a.progreso
 	if admin && puedeElevar {
 		return a.conPermiso(ctx, m, accion)
@@ -345,23 +368,18 @@ func (a *app) parcheElegido(id, f string) resultado {
 
 // actualizar cambia el propio launcher por el nuevo.
 func (a *app) actualizar() resultado {
-	ctx, para := context.WithCancel(context.Background())
-	defer para()
 	a.Lock()
 	n := a.nueva
-	if n == nil || a.trabajo != nil || a.fin {
-		a.Unlock()
-		return resultado{Texto: "Ahora no puedo actualizar el launcher."}
-	}
-	a.trabajo, a.para = &trabajo{Accion: "launcher", Paso: "Preparando"}, para
 	a.Unlock()
-	a.avisar()
-	defer func() {
-		a.Lock()
-		a.trabajo, a.para = nil, nil
-		a.Unlock()
-		a.avisar()
-	}()
+	mal := resultado{Texto: "Ahora no puedo actualizar el launcher."}
+	if n == nil {
+		return mal
+	}
+	ctx, fin := a.empezar(trabajo{Accion: "launcher"})
+	if ctx == nil {
+		return mal
+	}
+	defer fin()
 	switch n.modo(yo) {
 	case solo:
 		u, err := ponerNuevo(ctx, n, yo, a.progreso)
@@ -389,6 +407,46 @@ func (a *app) actualizar() resultado {
 		return resultado{Bien: true}
 	}
 	return resultado{Texto: "Descárgalo desde su página y ponlo en lugar de este."}
+}
+
+// visualCpp instala Visual C++ o, si se le dice, deja de avisar de esa versión.
+func (a *app) visualCpp(callar bool) resultado {
+	a.Lock()
+	v := a.vc
+	if v != nil && callar && v.Tienes != "" {
+		a.ajustes.SinVC, a.vc = v.Nueva, nil
+		a.ajustes.guardar()
+		a.Unlock()
+		a.avisar()
+		return resultado{Bien: true}
+	}
+	a.Unlock()
+	mal := resultado{Texto: "Ahora no puedo instalar Visual C++."}
+	if v == nil || callar {
+		return mal
+	}
+	ctx, fin := a.empezar(trabajo{Accion: "vc"})
+	if ctx == nil {
+		return mal
+	}
+	defer fin()
+	err := ponerVC(ctx, v, a.progreso)
+	var av nucleo.Aviso
+	switch {
+	case errors.As(err, &av):
+		return resultado{Texto: av.Texto}
+	case errors.Is(err, context.Canceled):
+		return resultado{Texto: "Cancelado. No he instalado nada."}
+	case err != nil && !errors.Is(err, errReiniciar):
+		return resultado{Texto: "No he podido abrir el instalador de Microsoft. Prueba con el de su página."}
+	}
+	a.Lock()
+	a.vc = nil
+	a.Unlock()
+	if err != nil {
+		return resultado{Bien: true, Texto: "Ya está. Reinicia Windows antes de abrir Vita3K."}
+	}
+	return resultado{Bien: true, Texto: "Ya está. Vita3K ya tiene lo que necesita."}
 }
 
 func contar(err error) resultado {
@@ -435,6 +493,9 @@ func (a *app) servir() (string, error) {
 		responder(w, a.parcheElegido(r.URL.Query().Get("id"), r.URL.Query().Get("dir")))
 	})
 	m.HandleFunc("POST /actualizar", func(w http.ResponseWriter, _ *http.Request) { responder(w, a.actualizar()) })
+	m.HandleFunc("POST /vc", func(w http.ResponseWriter, r *http.Request) {
+		responder(w, a.visualCpp(r.URL.Query().Get("callar") == "1"))
+	})
 	m.HandleFunc("POST /cancelar", func(w http.ResponseWriter, _ *http.Request) {
 		a.Lock()
 		if a.para != nil {

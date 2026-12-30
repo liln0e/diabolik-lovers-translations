@@ -1,13 +1,13 @@
 # 🧩 Problemas conocidos
 
-Aquí está solo lo que sigue sin arreglar. Lo ya corregido está en los [cambios de cada versión](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/CHANGELOG.md).
+Aquí está solo lo que sigue sin arreglar. Lo ya corregido está en los [cambios de cada versión](https://github.com/liln0e/diabolik-lovers-translations/blob/main/CHANGELOG.md).
 
-Si encuentras un fallo, abre un [issue](https://github.com/liln0e/diabolik-lovers-vita-es/issues) con el juego, la ruta,
+Si encuentras un fallo, abre un [issue](https://github.com/liln0e/diabolik-lovers-translations/issues) con el juego, la ruta,
 el capítulo, si juegas en Vita o en Vita3K (y su versión) y una captura.
 
 Origen: **juego** (pasa también en el japonés original) · **Vita3K** · **parche** · **sin diagnosticar**.
 
-La lista vale para la última versión de cada juego: ahora, la pre-release 3 de los juegos 1, 2 y 3.
+La lista es de los juegos de **PS Vita** y vale para la última versión de cada uno: ahora, la pre-release 3 de los juegos 1, 2 y 3.
 
 ## En varios juegos
 
@@ -47,7 +47,7 @@ La lista vale para la última versión de cada juego: ahora, la pre-release 3 de
 | Problema | Juego | Estado |
 |---|---|---|
 | En el diálogo de guardado, ✕ acepta y ○ cancela | Todos | normal en Vita3K, no es del parche |
-| Fondos negros o naranjas, o rayas | Todos | pon Vulkan y resolución 1× ([guía](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/docs/instalacion.md#pantalla-negra)) |
+| Fondos negros o naranjas, o rayas | Todos | pon Vulkan y resolución 1× ([guía](https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md#pantalla-negra)) |
 | Vita3K 4583 se cerró una vez al autoguardar | 1 | no se ha podido repetir, ni con la 4583 ni con la 4736. Si te pasa, abre un issue con el archivo `vita3k.log` |
 | Fallos gráficos (sprites rotos, personajes que desaparecen) | 5 · Lunatic Parade | ya reportado en Vita3K ([Vita3K #660](https://github.com/Vita3K/compatibility/issues/660)) |
 | Fallos gráficos | 6 · Lost Eden | ya reportado en Vita3K ([Vita3K #659](https://github.com/Vita3K/compatibility/issues/659)) |

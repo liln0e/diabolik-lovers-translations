@@ -7,9 +7,10 @@
 - Puedes elegir versión en cada juego: la estable más reciente, la última aunque sea una pre-release, una concreta o un archivo `.xdelta` tuyo.
 - Reconoce los parches que ya tengas en el ordenador, también el normal, el de aplicar a mano.
 - En la versión web, detecta la traducción nueva aunque el archivo mida lo mismo que el anterior.
+- En Windows, comprueba si tienes Visual C++, que Vita3K necesita para abrirse. Si falta o hay una versión más nueva, lo instala con un botón, directamente de Microsoft.
 - El launcher anterior no sabe actualizarse solo: descarga este una vez y sustituye el que tenías.
 
-## Juego 3 · Vandead Carnival
+## PS Vita · Juego 3 · Vandead Carnival
 
 ### Pre-release 3 (26-12-2026)
 - «¡NUEVO RÉCORD!» sale entero. Antes se cortaba al final.
@@ -33,7 +34,7 @@
 - Se instala con el mismo launcher que los juegos 1 y 2, o a mano.
 - Probado en Vita3K para Windows, por muestras: título, menús, extras, elegir historia y personaje, títulos de capítulo, el principio y algún trozo de las diez rutas, las dos historias de regalo y cinco de los diez minijuegos. Sin probar: el gran final, los otros cinco minijuegos, una PS Vita, un móvil y el juego entero de principio a fin.
 
-## Juego 2 · More, Blood (Limited V Edition)
+## PS Vita · Juego 2 · More, Blood (Limited V Edition)
 
 ### Pre-release 3 (26-12-2026)
 - En la galería, la barra de ayuda de abajo cabe entera y se queda quieta.
@@ -56,7 +57,7 @@
 - Se instala con el mismo launcher que el juego 1, o a mano.
 - Probado en Vita3K para Windows, por muestras: título, menús, prólogo y elecciones, y el principio, algún capítulo y un final de varias rutas, Kanato, Shuu y Azusa entre ellas. Sin probar: una PS Vita, un móvil y el juego entero de principio a fin.
 
-## Juego 1 · Haunted Dark Bridal (Limited V Edition)
+## PS Vita · Juego 1 · Haunted Dark Bridal (Limited V Edition)
 
 ### Pre-release 3 (25-12-2026)
 - En Elige capítulo, la barra de ayuda de abajo cabe entera y se queda quieta. Antes era más ancha que la pantalla, se iba desplazando y parecía cortada. «Menú del sistema» ahora es «Menú».

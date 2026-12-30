@@ -24,8 +24,8 @@ var Version = "1.1.0"
 const idWinget = "liln0e.DLCastellano"
 
 var (
-	urlVersion = "https://liln0e.github.io/diabolik-lovers-vita-es/launcher/version.json"
-	paginas    = "https://github.com/liln0e/diabolik-lovers-vita-es/releases/"
+	urlVersion = "https://liln0e.github.io/diabolik-lovers-translations/launcher/version.json"
+	paginas    = "https://github.com/liln0e/diabolik-lovers-translations/releases/"
 	yo         = donde()
 	reBinario  = regexp.MustCompile(`^DL-castellano-[A-Za-z0-9.-]{1,60}$`)
 	reVersion  = regexp.MustCompile(`^[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}$`)

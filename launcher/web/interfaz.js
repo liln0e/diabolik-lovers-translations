@@ -91,8 +91,32 @@ function novedades(v) {
   const j = v.juegos.filter(x => x.estado === "anterior");
   if (j.length) aviso(crea("span", {}, crea("b", {}, "Hay traducción nueva. "), new Intl.ListFormat("es").format(j.map(x => x.nombre)) + "."),
     quieto(rojo(j.length > 1 ? `Actualizar los ${j.length} juegos` : "Actualizar el juego", () => todos(j))));
+  if (v.vc) {
+    const hay = v.vc.tienes;
+    aviso(crea("span", {}, crea("b", {}, hay ? "Hay un Visual C++ más nuevo. " : "Falta Visual C++. "),
+      hay ? `Tienes el ${hay} y ha salido el ${v.vc.nueva}. Conviene tenerlo al día, pero no corre prisa.` : "Es un componente gratuito de Microsoft y Vita3K no se abre sin él."),
+      crea("div", {className: "dos"}, quieto(hay ? boton("Actualizarlo", "claro", visualCpp) : rojo("Instalarlo", visualCpp)), hay && quieto(boton("Ahora no", "enlace", () => motor.vc(true)))));
+  }
   $("novedades").replaceChildren(...l);
   $("version").textContent = n ? `Launcher ${n.version}.` : "";
+}
+
+const deMicrosoft = (href, t, className = "") => crea("a", {className, href, target: "_blank", rel: "noopener noreferrer"}, t);
+const PAGINA_VC = "https://learn.microsoft.com/es-es/cpp/windows/latest-supported-vc-redist";
+
+function visualCpp() {
+  const {nueva} = vista.vc;
+  if (!nueva) return cuadro("", "Descárgalo de Microsoft", "No he podido preguntar cuál es la última versión. Este enlace descarga siempre la más reciente. Ábrelo, instálalo y vuelve a abrir el launcher.",
+    deMicrosoft("https://aka.ms/vc14/vc_redist.x64.exe", "Descargar", "claro"), boton("Cerrar", "claro", cierra));
+  cuadro("", "Instalar Visual C++", [crea("p", {}, `Descargo de Microsoft el paquete v14 para x64, versión ${nueva}, y abro su instalador. Windows te pedirá permiso. Cierra antes Vita3K.`),
+    crea("p", {}, "Al instalarlo aceptas sus condiciones, que están en la ", deMicrosoft(PAGINA_VC, "página de Microsoft"), ".")],
+    rojo("Instalar", async () => {
+      progreso({accion: "vc", paso: "Preparando", pct: 0});
+      let r;
+      try { r = await motor.vc(); } catch { r = {texto: "El launcher se ha cerrado. Ábrelo otra vez."}; }
+      if (r.bien) cuadro("", "Visual C++ instalado", r.texto, rojo("Vale", cierra));
+      else cuadro("", /^Cancelado/.test(r.texto) ? "Cancelado" : "No he podido instalarlo", r.texto, deMicrosoft(PAGINA_VC, "Página de Microsoft", "claro"), boton("Cerrar", "claro", cierra));
+    }), boton("Ahora no", "claro", cierra));
 }
 
 async function todos(l) {
@@ -118,7 +142,7 @@ function pinta(v) {
   if (t && primera) { ajeno = true; progreso(t); }
   else if (t && enCuadro === "trabajo") progreso(t);
   else if (!t && ajeno) { ajeno = false; if (enCuadro === "trabajo") cierra(); }
-  const n = JSON.stringify([v.juegos, v.buscando, v.nota, v.launcher, !!t]);
+  const n = JSON.stringify([v.juegos, v.buscando, v.nota, v.launcher, v.vc, !!t]);
   if (n === foto) return;
   foto = n;
   const foco = document.activeElement?.dataset?.id;
@@ -149,10 +173,11 @@ function progreso(t) {
     $("paso").textContent = t.paso + "…";
     $("cifra").textContent = t.pct + " %";
     $("avance").value = t.pct;
+    if (t.accion === "vc" && t.pct >= 85) $("botones").replaceChildren(); // ya manda el instalador de Microsoft
     return;
   }
   const j = vista.juegos.find(x => x.id === t.id);
-  cuadro("trabajo", (t.accion === "launcher" ? "Actualizando el launcher" : t.accion === "restaurar" ? "Volviendo al japonés" : t.accion === "descargar" ? "Preparando" : "Instalando") + (j ? ": " + j.nombre : ""),
+  cuadro("trabajo", (t.accion === "vc" ? "Instalando Visual C++" : t.accion === "launcher" ? "Actualizando el launcher" : t.accion === "restaurar" ? "Volviendo al japonés" : t.accion === "descargar" ? "Preparando" : "Instalando") + (j ? ": " + j.nombre : ""),
     [crea("p", {id: "paso", role: "status"}, t.paso + "…"), crea("progress", {id: "avance", max: 100, value: t.pct, ariaLabel: "Progreso"}), crea("p", {id: "cifra"}, t.pct + " %")],
     boton("Cancelar", "claro", e => { e.target.disabled = true; motor.cancelar(); }));
 }

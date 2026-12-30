@@ -3,13 +3,13 @@
 > 🧪 Guía en preparación: los parches de los juegos 1, 2 y 3 todavía están en pruebas.
 > **Probado hasta ahora:** Vita3K en PC (Windows) y en un Android virtual, no en un móvil real ([detalles](#android)). En Linux, en máquinas virtuales, hasta los primeros diálogos ([detalles](#linux)). En macOS, el launcher y el parche, pero no el juego ([detalles](#macos)). **Sin probar todavía:** PS Vita con rePatch (la guía sigue el método habitual) y [iPhone](#iphone), que solo tiene emuladores no oficiales.
 
-La guía vale para los tres juegos traducidos. Solo cambia el código de la carpeta:
+La guía es para los juegos de **PS Vita**, en la consola o en Vita3K, y vale para los tres que ya están en castellano. Solo cambia el código de la carpeta:
 
 | Juego | Código | Parche para hacerlo a mano |
 |---|---|---|
-| 1 · Haunted Dark Bridal | `PCSG00272` | [Pre-release 3](https://github.com/liln0e/diabolik-lovers-vita-es/releases/tag/dl1-prerelease3) |
-| 2 · More, Blood | `PCSG00476` | [Pre-release 3](https://github.com/liln0e/diabolik-lovers-vita-es/releases/tag/dl2-prerelease3) |
-| 3 · Vandead Carnival | `PCSG00472` | [Pre-release 3](https://github.com/liln0e/diabolik-lovers-vita-es/releases/tag/dl3-prerelease3) |
+| 1 · Haunted Dark Bridal | `PCSG00272` | [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl1-prerelease3) |
+| 2 · More, Blood | `PCSG00476` | [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl2-prerelease3) |
+| 3 · Vandead Carnival | `PCSG00472` | [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl3-prerelease3) |
 
 En los ejemplos sale `PCSG00272`. Si es el juego 2, pon `PCSG00476`, y si es el 3, `PCSG00472`.
 
@@ -21,7 +21,7 @@ Hay dos formas de instalarlo. El resultado es el mismo, así que elige la que pr
 | **Sirve para** | Vita3K en Windows, Linux, macOS y Android | Vita3K y PS Vita |
 | **Volver al japonés** | Otro botón (en Android, instalar tu ZIP original) | Poner el archivo que guardaste |
 
-**Ayuda rápida:** [avisos de Windows y macOS](#avisos) · [pantalla negra](#pantalla-negra) · [partidas y versión de Vita3K](#partidas) · [preguntas frecuentes](#preguntas)
+**Ayuda rápida:** [Visual C++](#visual-c) · [avisos de Windows y macOS](#avisos) · [pantalla negra](#pantalla-negra) · [partidas y versión de Vita3K](#partidas) · [preguntas frecuentes](#preguntas)
 
 <a id="vita3k-desde-cero"></a>
 
@@ -29,7 +29,7 @@ Hay dos formas de instalarlo. El resultado es el mismo, así que elige la que pr
 
 Si ya juegas al original en Vita3K, pasa directamente al [launcher](#launcher).
 
-1. **Solo en Windows:** instala [Visual C++ 2015-2022 (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe), de Microsoft. En un Windows 11 recién instalado no viene, y sin él Vita3K no se abre: sale «no se encontró MSVCP140.dll».
+1. **Solo en Windows:** instala [Visual C++ v14 (x64)](https://aka.ms/vc14/vc_redist.x64.exe), de Microsoft. En un Windows 11 recién instalado no viene, y sin él Vita3K no se abre: sale «no se encontró MSVCP140.dll». El launcher también puede [ponerlo por ti](#visual-c).
 2. Descarga Vita3K [4437](https://github.com/Vita3K/Vita3K-builds/releases/tag/4437), la versión con la que he probado el parche:
 
    | Sistema | Archivo | Cómo se abre |
@@ -58,10 +58,10 @@ primeros; si salen los demás, se añadirán ahí mismo.
 
 | Sistema | Descarga | Cómo se abre |
 |---|---|---|
-| Windows 10 y 11 | [DL-castellano-Windows.exe](https://github.com/liln0e/diabolik-lovers-vita-es/releases/download/dl3-prerelease3/DL-castellano-Windows.exe) | Doble clic. Si sale un aviso, [mira aquí](#aviso-windows) |
-| macOS 13 o posterior | [DL-castellano-macOS.zip](https://github.com/liln0e/diabolik-lovers-vita-es/releases/download/dl3-prerelease3/DL-castellano-macOS.zip) | Doble clic en el ZIP y en la app. La primera vez hay que [darle permiso](#aviso-macos) |
-| Linux | [DL-castellano-Linux](https://github.com/liln0e/diabolik-lovers-vita-es/releases/download/dl3-prerelease3/DL-castellano-Linux) ([ARM](https://github.com/liln0e/diabolik-lovers-vita-es/releases/download/dl3-prerelease3/DL-castellano-Linux-arm64)) | `chmod +x DL-castellano-Linux && ./DL-castellano-Linux` |
-| Android | [Versión web](https://liln0e.github.io/diabolik-lovers-vita-es/launcher/) | Se abre en Chrome, [sin instalar nada](#launcher-android) |
+| Windows 10 y 11 | [DL-castellano-Windows.exe](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-Windows.exe) | Doble clic. Si sale un aviso, [mira aquí](#aviso-windows) |
+| macOS 13 o posterior | [DL-castellano-macOS.zip](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-macOS.zip) | Doble clic en el ZIP y en la app. La primera vez hay que [darle permiso](#aviso-macos) |
+| Linux | [DL-castellano-Linux](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-Linux) ([ARM](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-Linux-arm64)) | `chmod +x DL-castellano-Linux && ./DL-castellano-Linux` |
+| Android | [Versión web](https://liln0e.github.io/diabolik-lovers-translations/launcher/) | Se abre en Chrome, [sin instalar nada](#launcher-android) |
 
 1. En Vita3K, instala el firmware, las fuentes y tu juego japonés ([cómo se hace desde cero](#vita3k-desde-cero)). Después, ciérralo.
 2. Abre el launcher. Busca los juegos por su cuenta; si no encuentra el tuyo, pulsa **Elegir carpeta…**.
@@ -115,7 +115,7 @@ En la versión web puedes elegir entre las que se pueden descargar, y siempre es
 ### En Android
 
 1. Copia al móvil el ZIP de tu copia descifrada del juego.
-2. Abre la [versión web](https://liln0e.github.io/diabolik-lovers-vita-es/launcher/) en Chrome, pulsa **Elegir archivo** y elige el ZIP.
+2. Abre la [versión web](https://liln0e.github.io/diabolik-lovers-translations/launcher/) en Chrome, pulsa **Elegir archivo** y elige el ZIP.
 3. Espera sin cambiar de aplicación. Al acabar se descarga otro ZIP, ya en castellano.
 4. En Vita3K, pulsa **+** → *Archive (ZIP/VPK)* → *Select archive file* y elígelo. Si ya tenías el juego instalado, copia antes [tus partidas](#partidas).
 
@@ -127,8 +127,8 @@ La web también funciona en el ordenador, pero la app es más cómoda.
 ### Avisos al abrirlo
 
 El launcher no lleva firma digital, porque es de pago, y sin ella Windows y macOS
-avisan al abrirlo. El código está [en este repositorio](https://github.com/liln0e/diabolik-lovers-vita-es/tree/main/launcher) y
-las huellas SHA-256 de cada archivo, en la [página de la descarga](https://github.com/liln0e/diabolik-lovers-vita-es/releases/tag/launcher-1.1.0).
+avisan al abrirlo. El código está [en este repositorio](https://github.com/liln0e/diabolik-lovers-translations/tree/main/launcher) y
+las huellas SHA-256 de cada archivo, en la [página de la descarga](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/launcher-1.1.0).
 
 <a id="aviso-windows"></a>
 
@@ -140,7 +140,7 @@ En la lista de descargas, pon el ratón encima y pulsa **…** → **Conservar**
 - «Windows protegió su PC»: pulsa **Más información** y después **Ejecutar de todas formas**. Ese botón no aparece hasta que pulsas el primero.
 - «No se pudo comprobar el editor»: pulsa **Ejecutar**.
 
-Si tienes activado el Control inteligente de aplicaciones, Windows no deja abrirlo. No lo desactives solo por esto: usa la [versión web](https://liln0e.github.io/diabolik-lovers-vita-es/launcher/) o hazlo a mano.
+Si tienes activado el Control inteligente de aplicaciones, Windows no deja abrirlo. No lo desactives solo por esto: usa la [versión web](https://liln0e.github.io/diabolik-lovers-translations/launcher/) o hazlo a mano.
 
 <a id="aviso-macos"></a>
 
@@ -233,7 +233,7 @@ Si el hash no coincide, el parche no se puede aplicar a esa copia.
 
 ## 3. Aplica el parche xdelta
 
-Descarga el `.xdelta` de la [Release](https://github.com/liln0e/diabolik-lovers-vita-es/releases) del juego y aplícalo con
+Descarga el `.xdelta` de la [Release](https://github.com/liln0e/diabolik-lovers-translations/releases) del juego y aplícalo con
 una de estas opciones. En todas, el **original** es tu `GAME.cpk` japonés, el
 **parche** es el `.xdelta`, y el resultado llámalo `GAME-es.cpk`.
 
@@ -313,7 +313,7 @@ explorador normal. Hay dos formas de hacerlo:
 UniPatcher da el archivo exacto y el juego funciona en castellano, con menús, primeros diálogos, guardado y carga.
 Un móvil real tiene otro procesador y otra tarjeta gráfica, así que el rendimiento y los gráficos pueden cambiar.
 
-Si lo pruebas, cuéntame en un [issue](https://github.com/liln0e/diabolik-lovers-vita-es/issues) qué móvil tienes y si ha funcionado.
+Si lo pruebas, cuéntame en un [issue](https://github.com/liln0e/diabolik-lovers-translations/issues) qué móvil tienes y si ha funcionado.
 
 <a id="iphone"></a>
 
@@ -341,7 +341,7 @@ consultadas el 24 de diciembre de 2026: los precios y las funciones pueden cambi
 **Con una aplicación de la App Store**, aplica antes el parche en un ordenador y añade el juego ya parcheado. Mira en cada una qué formatos admite.
 Antes de pagar, lee las reseñas recientes.
 
-Si pruebas alguna, cuéntame en un [issue](https://github.com/liln0e/diabolik-lovers-vita-es/issues) cuál, en qué iPhone y si ha funcionado.
+Si pruebas alguna, cuéntame en un [issue](https://github.com/liln0e/diabolik-lovers-translations/issues) cuál, en qué iPhone y si ha funcionado.
 
 ## 4b. Instalar en PS Vita con rePatch
 
@@ -381,11 +381,41 @@ el launcher, pulsa **Volver al japonés**; si lo hiciste a mano, vuelve a poner 
 
 1. Instala los **dos** paquetes de Sony: el firmware y las fuentes ([guía oficial de Vita3K](https://vita3k.org/quickstart)). Si te sale un aviso de que faltan las fuentes, es el segundo.
 2. En los ajustes gráficos de Vita3K, pon **Vulkan** y resolución **1×**, guarda y reinicia Vita3K.
-3. Actualiza el controlador de la tarjeta gráfica y [Visual C++ 2015-2022 (x64)](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist).
+3. Actualiza el controlador de la tarjeta gráfica y [Visual C++](#visual-c).
 4. [Copia tus partidas](#partidas) y reinstala el juego.
 5. Si el ordenador es antiguo, prueba con OpenGL en vez de Vulkan.
 
 **Fondos negros o naranjas, o rayas:** es el paso 2, Vulkan y 1×.
+
+<a id="visual-c"></a>
+
+## Visual C++ en Windows
+
+Vita3K está hecho con Visual C++ y no se abre si le faltan sus componentes, que son gratuitos y de Microsoft. Basta con **un solo paquete: el v14 para x64**, que vale para todo lo hecho con Visual C++ de 2015 en adelante. No hacen falta los de 2005 a 2013, ni la versión x86, ni .NET, ni los paquetes «todo en uno». Tampoco hace falta en Linux, macOS o Android.
+
+Elige una forma:
+
+- **Con el launcher.** Al abrirlo comprueba si lo tienes. Si falta, sale **Instalarlo**; si hay una versión más nueva, **Actualizarlo** o **Ahora no**. Descarga el instalador de Microsoft, comprueba que es el correcto y lo abre. Windows te pedirá permiso.
+- **Descargándolo tú.** Este enlace de Microsoft da siempre la última versión: [vc_redist.x64.exe](https://aka.ms/vc14/vc_redist.x64.exe). Los demás están en [su página](https://learn.microsoft.com/es-es/cpp/windows/latest-supported-vc-redist).
+- **Con PowerShell y winget:**
+
+  ```powershell
+  winget install --id Microsoft.VCRedist.2015+.x64 --exact
+  ```
+
+  Para actualizarlo más adelante:
+
+  ```powershell
+  winget upgrade --id Microsoft.VCRedist.2015+.x64 --exact
+  ```
+
+- **Con PowerShell, sin winget:**
+
+  ```powershell
+  Invoke-WebRequest https://aka.ms/vc14/vc_redist.x64.exe -OutFile "$env:TEMP\vc_redist.x64.exe"; Start-Process "$env:TEMP\vc_redist.x64.exe" -Wait
+  ```
+
+Pon siempre la última: Microsoft solo da soporte a esa, y una más antigua que la usada para hacer Vita3K puede dar fallos.
 
 <a id="partidas"></a>
 
@@ -426,4 +456,4 @@ Otros parcheadores pueden fallar, porque los archivos pesan 1 GB o más.
 | □ | Z | SELECT | Mayús derecha |
 | △ | V | Cruceta | Flechas |
 
-**No está aquí lo mío.** Mira los [problemas conocidos](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/PROBLEMAS_CONOCIDOS.md) o abre un [issue](https://github.com/liln0e/diabolik-lovers-vita-es/issues).
+**No está aquí lo mío.** Mira los [problemas conocidos](https://github.com/liln0e/diabolik-lovers-translations/blob/main/PROBLEMAS_CONOCIDOS.md) o abre un [issue](https://github.com/liln0e/diabolik-lovers-translations/issues).

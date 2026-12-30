@@ -10,7 +10,7 @@ cp "$D/web/catalogo.json" "$D/fuente/web/catalogo.json"
 cd "$D/fuente"
 for o in ${SISTEMAS:-windows/amd64 linux/amd64 darwin/arm64}; do
   e=; [ "${o%/*}" = windows ] && e=.exe
-  X="-s -w -X main.urlCatalogo=${U}catalogo.json -X main.urlVersion=${U}version.json -X main.paginas=$U -X dlcastellano/nucleo.Origen=$U"
+  X="-s -w -X main.urlCatalogo=${U}catalogo.json -X main.urlVersion=${U}version.json -X main.paginas=$U -X main.urlVC=${U}vc.json -X main.manifVC=${U}vc/ -X main.origenVC=$U -X dlcastellano/nucleo.Origen=$U"
   export GOOS=${o%/*} GOARCH=${o#*/}
   go build -buildvcs=false -ldflags="$X" -o "../launcher-$GOOS$e" .
   go build -buildvcs=false -ldflags="$X -X main.Version=9.9.9" -o "../web/DL-castellano-nuevo-$GOOS$e" .

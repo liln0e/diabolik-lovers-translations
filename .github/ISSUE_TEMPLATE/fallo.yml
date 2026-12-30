@@ -7,19 +7,20 @@ body:
     attributes:
       value: |
         ¡Gracias por avisar! Cuantos más detalles, antes lo encuentro.
-        ¿Pantalla negra o no guarda? Mira antes la [ayuda](https://github.com/liln0e/diabolik-lovers-vita-es/blob/main/docs/instalacion.md#pantalla-negra).
+        ¿Pantalla negra o no guarda? Mira antes la [ayuda](https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md#pantalla-negra).
         No pegues enlaces para descargar juegos ni archivos del juego.
   - type: dropdown
     id: juego
     attributes:
       label: Juego
       options:
-        - 1 · Haunted Dark Bridal (Limited V Edition) (PCSG00272)
-        - 2 · MORE,BLOOD Limited V Edition (PCSG00476)
-        - 3 · VANDEAD CARNIVAL (PCSG00472)
-        - 4 · DARK FATE (PCSG00530)
-        - 5 · LUNATIC PARADE (PCSG00826)
-        - 6 · LOST EDEN (PCSG00910)
+        - PS Vita 1 · Haunted Dark Bridal (Limited V Edition) (PCSG00272)
+        - PS Vita 2 · MORE,BLOOD Limited V Edition (PCSG00476)
+        - PS Vita 3 · VANDEAD CARNIVAL (PCSG00472)
+        - PS Vita 4 · DARK FATE (PCSG00530)
+        - PS Vita 5 · LUNATIC PARADE (PCSG00826)
+        - PS Vita 6 · LOST EDEN (PCSG00910)
+        - El launcher o la web
     validations:
       required: true
   - type: input

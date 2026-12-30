@@ -7,7 +7,7 @@ body:
     id: donde
     attributes:
       label: Juego, ruta y capítulo
-      placeholder: "Juego 1 · Kanato · Maniac 02"
+      placeholder: "PS Vita, juego 1 · Kanato · Maniac 02"
     validations:
       required: true
   - type: textarea

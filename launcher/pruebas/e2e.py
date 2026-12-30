@@ -10,6 +10,9 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", puerto), functools.partial(H, directory=str(D / "web")))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
+(D / "web/vc/14.9999.1.0").mkdir(parents=True, exist_ok=True); U = f"http://127.0.0.1:{puerto}/"
+(D / "web/vc.json").write_text('[{"name":"14.9.1.0"},{"name":"14.9999.1.0"},{"name":"otra cosa"}]'); (D / "web/vc/dañado.exe").write_bytes(b"nada")
+(D / "web/vc/14.9999.1.0/Microsoft.VCRedist.2015+.x64.installer.yaml").write_text(f"Installers:\n- Architecture: x64\n  InstallerUrl: {U}vc/da%C3%B1ado.exe\n  InstallerSha256: {'A' * 64}\n")
 datos = D / "Vita3K datos"
 def igual(j, a, v):
     x = datos / "ux0/app" / j / "data" / a
@@ -81,11 +84,21 @@ try:
         elige(0, "*"); g.wait_for_selector(".lista li"); g.fill(".sitio input", str(D / "guardados")); g.press(".sitio input", "Enter")
         g.get_by_role("button", name="Usar raro.xdelta").click(); expect(g.get_by_text("No reconozco ese parche")).to_be_visible()
         g.get_by_role("button", name="Usar mi parche (1).xdelta").click(); expect(g.locator("#titulo")).to_have_text("Parche reconocido")
-        g.get_by_role("button", name="Ahora no").click(); expect(g.get_by_label("Versión de la traducción de " + NOMBRES[0])).to_have_value("Vieja")
+        g.locator("#botones").get_by_role("button", name="Ahora no").click(); expect(g.get_by_label("Versión de la traducción de " + NOMBRES[0])).to_have_value("Vieja")
         # con dos atrasados, un solo botón los actualiza
         elige(0, ""); elige(1, "Prueba"); cambia(1, "Cambiar", "es", "Tienes la Prueba"); elige(1, "Beta")
         g.get_by_role("button", name="Actualizar los 2 juegos").click(); expect(g.locator("#titulo")).to_have_text("¡Listo, al día!", timeout=60000)
         igual("PCSG99901", "GAME.cpk", "es"); igual("PCSG99902", "GAME.cpk", "otra"); g.get_by_role("button", name="Vale").click()
+        # Visual C++, solo en Windows: avisa, no abre una descarga dañada y se puede dejar para otro día
+        vc = g.locator(".novedad", has_text="Visual C++"); expect(vc).to_have_count(int(os.name == "nt"))
+        if os.name == "nt":
+            expect(vc).to_contain_text("ha salido el 14.9999.1.0")
+            if fotos: g.screenshot(path=fotos / "vc.png", full_page=True)
+            vc.get_by_role("button", name="Actualizarlo").click(); expect(g.locator("#titulo")).to_have_text("Instalar Visual C++")
+            if fotos: g.screenshot(path=fotos / "vc2.png")
+            g.get_by_role("button", name="Instalar", exact=True).last.click(); expect(g.locator("#titulo")).to_have_text("No he podido instalarlo", timeout=20000)
+            expect(g.locator("#cuerpo")).to_contain_text("no se ha descargado bien"); g.get_by_role("button", name="Cerrar").click()
+            vc.get_by_role("button", name="Ahora no").click(); expect(vc).to_have_count(0)
         # el launcher se cambia por el nuevo, en la misma ventana, y recuerda lo elegido
         expect(g.get_by_text("Tienes la 1.1.0 y ha salido la 9.9.9.")).to_be_visible(); antes = copia.read_bytes()
         g.get_by_role("button", name="Actualizar el launcher").click(); expect(g.locator("#version")).to_have_text("Launcher 9.9.9.", timeout=60000)

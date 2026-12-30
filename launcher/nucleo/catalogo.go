@@ -53,7 +53,7 @@ var plataformas = map[string]*regexp.Regexp{
 }
 
 // Origen es el único sitio del que se aceptan parches.
-var Origen = "https://github.com/liln0e/diabolik-lovers-vita-es/releases/download/"
+var Origen = "https://github.com/liln0e/diabolik-lovers-translations/releases/download/"
 
 var (
 	reCpk    = regexp.MustCompile(`^[A-Z0-9_]{1,40}\.cpk$`)

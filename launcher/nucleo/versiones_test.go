@@ -73,3 +73,19 @@ func TestCambiarDeVersion(t *testing.T) {
 		t.Fatal("orden")
 	}
 }
+
+// Una traducción a otro idioma, aunque se llame igual, no se mezcla con las de castellano.
+func TestOtroIdioma(t *testing.T) {
+	b, _ := os.ReadFile("../web/catalogo.json")
+	var c Catalogo
+	json.Unmarshal(b, &c)
+	n := len(c.Juegos[0].Versiones)
+	v := c.Juegos[0].Versiones[0]
+	v.Idioma = "en"
+	c.Juegos[0].Versiones = append([]Version{v}, c.Juegos[0].Versiones...)
+	b, _ = json.Marshal(c)
+	d, err := LeerCatalogo(b)
+	if err != nil || len(d.Juegos[0].Versiones) != n || d.Juegos[0].Elegir(ConPruebas).Idioma != "" {
+		t.Fatal(err)
+	}
+}

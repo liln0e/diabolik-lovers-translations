@@ -8,6 +8,8 @@ Windows, Linux y macOS, y hay una versión web para Android.
 - **Internet:** la app mira en la web del proyecto si hay catálogo o launcher nuevos (`catalogo.json` y `version.json`) y baja los parches de las releases. No envía nada. Sin conexión, deja el `.xdelta` junto al launcher.
 - **Actualizarse:** solo cuando la persona pulsa el botón. Comprueba el SHA-256, se cambia por el nuevo y lo abre; si no arranca, vuelve el anterior. Si lo instaló winget, se lo pide a winget.
 
+- **Visual C++ (solo Windows):** el launcher no lo usa, pero Vita3K sí. Lee del registro la versión instalada, la compara con la última del [catálogo público de winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/m/Microsoft/VCRedist/2015%2B/x64) y, si se lo pides, baja el instalador de Microsoft, comprueba su SHA-256 y lo abre.
+
 | Carpeta | Qué hay |
 |---|---|
 | `vcdiff/` | Lector de parches xdelta (VCDIFF, sin compresión secundaria o con LZMA) |
@@ -20,6 +22,7 @@ Para compilarlo hace falta Go 1.27: `bash construir.sh`. Los parches se crean co
 
 **Añadir un juego o una versión.** Edita `web/catalogo.json`:
 
+- `idioma` es opcional y, si falta, es castellano. Las versiones en otro idioma no salen en este launcher: se pueden añadir al catálogo sin que se mezclen.
 - `versiones` va de la más nueva a la más vieja. Cada una lleva su `canal`: `estable` o `pre`.
 - Una versión que ya no se descarga lleva la `url` vacía: solo la ve quien tenga su parche. `a-mano` es la huella del `.xdelta` normal.
 - `version` y `archivos`, arriba, repiten la versión recomendada: la estable más nueva o, si no hay, la pre-release más nueva. Es lo que leen los launchers anteriores al 1.1. `go test .` avisa si no coinciden.
