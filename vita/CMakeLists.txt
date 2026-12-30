@@ -20,5 +20,6 @@ vita_create_vpk(${PROJECT_NAME}.vpk DLCAST001 eboot.bin VERSION 01.00 NAME "DL e
   FILE recursos/Lato-Regular.ttf Lato-Regular.ttf
   FILE recursos/Lato-Bold.ttf Lato-Bold.ttf
   FILE recursos/licencias.txt licencias.txt
+  FILE recursos/Lato-OFL.txt Lato-OFL.txt
   FILE ${CMAKE_BINARY_DIR}/cacert.pem cacert.pem
   FILE ${CMAKE_BINARY_DIR}/catalogo.json catalogo.json)
