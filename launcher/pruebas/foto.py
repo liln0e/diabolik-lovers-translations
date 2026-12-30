@@ -7,7 +7,7 @@ VER = re.search(r'var Version = "([^"]+)', (W.parent / "actualizar.go").read_tex
 juegos = []
 for j in json.loads((W / "catalogo.json").read_text("utf-8"))["juegos"]:
     r = "ux0/app/" + j["id"] if j.get("archivos") else ""
-    juegos.append({"id": j["id"], "numero": j["numero"], "nombre": j["nombre"], "subtitulo": j.get("subtitulo", ""), "version": j.get("version", ""), "elegida": "", "puesta": "",
+    juegos.append({"id": j["id"], "numero": j["numero"], "nombre": j["nombre"], "subtitulo": j.get("subtitulo", ""), "tipo": j.get("tipo", ""), "version": j.get("version", ""), "elegida": "", "puesta": "",
                    "versiones": [{"nombre": v["nombre"], "canal": v["canal"], "enLinea": True, "local": False} for v in j.get("versiones", []) if v["archivos"][0]["parche"]["url"]],
                    "estado": "japones" if r else "sin-parche", "originales": False, "ruta": r, "rutas": [r] if r else []})
 V = json.dumps({"modo": "app", "sistema": "windows", "buscando": False, "juegos": juegos, "trabajo": None, "launcher": {"version": VER}}, ensure_ascii=False)
