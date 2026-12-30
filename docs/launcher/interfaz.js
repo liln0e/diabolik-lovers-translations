@@ -48,8 +48,8 @@ function versiones(j) {
     }},
     op("", estable ? `Estable (recomendada): ${estable.nombre}` : "Estable: aún no hay", !estable),
     op("pruebas", beta ? `Beta (en pruebas): ${beta.nombre}` : "Beta: ahora no hay", !beta),
-    suya && op(suya, `Tu archivo: ${suya}`),
-    op("*", "Elegir un archivo .xdelta…"));
+    suya && op(suya, `Tu archivo (.xdelta): ${suya}`),
+    op("*", `Tu archivo (.xdelta): elegir${suya ? " otro" : ""}…`));
   s.dataset.id = j.id + "version";
   return crea("label", {className: "elige"}, "Versión", s);
 }

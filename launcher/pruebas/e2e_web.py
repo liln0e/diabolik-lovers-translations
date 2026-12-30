@@ -54,7 +54,7 @@ with sync_playwright() as w:
     for n, guardado, vale in ((0, "Prueba", "pruebas"), (1, "Prueba", ""), (1, "Beta", "pruebas"), (0, "Vieja", "pruebas")):
         g.evaluate("([i,v])=>localStorage.setItem('dl-version',JSON.stringify({[i]:v}))", [cat[n]["id"], guardado]); g.reload()
         expect(g.locator(".juego").nth(n).locator("select")).to_have_value(vale)
-    assert g.locator(".juego").nth(2).locator("option").all_inner_texts() == ["Estable (recomendada): Prueba", "Beta: ahora no hay", "Elegir un archivo .xdelta…"]
+    assert g.locator(".juego").nth(2).locator("option").all_inner_texts() == ["Estable (recomendada): Prueba", "Beta: ahora no hay", "Tu archivo (.xdelta): elegir…"]
     g.evaluate("localStorage.clear()")
     # sin carpeta: con los .cpk sueltos, con un ZIP sin comprimir y con uno comprimido
     g.goto(url)

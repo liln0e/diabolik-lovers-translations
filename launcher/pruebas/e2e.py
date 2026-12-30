@@ -72,13 +72,13 @@ try:
             c = g.locator(".juego").nth(n); c.get_by_role("button", name=boton).click()
             expect(g.locator("#titulo")).to_have_text("¡Listo, en castellano!", timeout=60000); igual(f"PCSG9990{n+1}", "GAME.cpk", v)
             g.get_by_role("button", name="Vale").click(); expect(c.get_by_text(estado)).to_be_visible()
-        assert g.get_by_label("Versión de la traducción de " + NOMBRES[0]).locator("option").all_inner_texts() == ["Estable: aún no hay", "Beta (en pruebas): Prueba", "Elegir un archivo .xdelta…"]
-        assert g.get_by_label("Versión de la traducción de " + NOMBRES[1]).locator("option").all_inner_texts() == ["Estable (recomendada): Prueba", "Beta (en pruebas): Beta", "Elegir un archivo .xdelta…"]
+        assert g.get_by_label("Versión de la traducción de " + NOMBRES[0]).locator("option").all_inner_texts() == ["Estable: aún no hay", "Beta (en pruebas): Prueba", "Tu archivo (.xdelta): elegir…"]
+        assert g.get_by_label("Versión de la traducción de " + NOMBRES[1]).locator("option").all_inner_texts() == ["Estable (recomendada): Prueba", "Beta (en pruebas): Beta", "Tu archivo (.xdelta): elegir…"]
         assert g.get_by_label("Versión de la traducción de " + NOMBRES[2]).locator("option").all_inner_texts()[:2] == ["Estable (recomendada): Prueba", "Beta: ahora no hay"]
         expect(g.get_by_label("Versión de la traducción de " + NOMBRES[0])).to_have_value("pruebas"); expect(g.get_by_label("Versión de la traducción de " + NOMBRES[1])).to_have_value("")
         def suyo(f):
             elige(0, "*"); g.wait_for_selector(".lista li"); g.fill(".sitio input", str(D / "guardados")); g.press(".sitio input", "Enter"); g.get_by_role("button", name=f"Usar {f}").click()
-        suyo("mi parche (1).xdelta"); g.locator("#botones").get_by_role("button", name="Ahora no").click(); expect(g.get_by_role("option", name="Tu archivo: Vieja")).to_have_count(1); cambia(0, "Cambiar", "otra", "Tienes la Vieja")
+        suyo("mi parche (1).xdelta"); g.locator("#botones").get_by_role("button", name="Ahora no").click(); expect(g.get_by_role("option", name="Tu archivo (.xdelta): Vieja")).to_have_count(1); cambia(0, "Cambiar", "otra", "Tienes la Vieja")
         elige(1, "pruebas"); expect(g.get_by_text("Hay traducción nueva. ")).to_be_visible(); cambia(1, "Actualizar", "otra", "Tienes la Beta")
         elige(1, ""); expect(g.get_by_text("Tienes una más nueva")).to_be_visible()
         elige(0, "pruebas"); expect(g.locator("#novedades").get_by_role("button", name="Actualizar el juego")).to_be_visible()

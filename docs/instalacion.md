@@ -100,7 +100,7 @@ En la tarjeta de cada juego, **Versión** te deja elegir cuál quieres:
 |---|---|
 | **Estable (recomendada)** | La última versión terminada. Mientras un juego no tenga ninguna, pone «aún no hay» y no se puede elegir |
 | **Beta (en pruebas)** | La última pre-release: se puede jugar, pero todavía puede tener fallos. Es la que viene elegida mientras no haya estable. Si la estable es más nueva, pone «ahora no hay» |
-| **Elegir un archivo .xdelta…** | La del parche que ya tienes descargado, aunque sea de una versión anterior |
+| **Tu archivo (.xdelta)** | La del parche que ya tienes descargado, aunque sea de una versión anterior |
 
 Cuando salga la primera estable, el launcher te la ofrecerá. Si prefieres seguir probando las siguientes betas, elige **Beta**.
 
