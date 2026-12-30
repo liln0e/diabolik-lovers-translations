@@ -1,0 +1,26 @@
+name: App de Vita
+on:
+  push:
+    branches: [main, claude/project-thread-ymgjc1]
+    paths: ['vita/**', '.github/workflows/vita.yml']
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run: {shell: bash, working-directory: vita}
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update -q && sudo apt-get install -y -q xdelta3 gcc-mingw-w64-x86-64
+      - name: Motor, con juegos de mentira
+        run: bash pruebas/prueba.sh
+      - name: Motor para Windows
+        run: |
+          mkdir -p sal
+          x86_64-w64-mingw32-gcc -std=gnu11 -O2 -s -static -o sal/prueba.exe pruebas/prueba.c motor/{vcdiff,sha256,catalogo,instalar,archivos_pc}.c terceros/cJSON.c
+      - name: App
+        run: bash construir.sh && cd sal && sha256sum *
+      - uses: actions/upload-artifact@v5
+        with: {name: app-vita, path: vita/sal, retention-days: 7}

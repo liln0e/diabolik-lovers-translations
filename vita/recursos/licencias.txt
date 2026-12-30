@@ -1,0 +1,5 @@
+DL en castellano: licencia MIT, (c) 2026 liln0e.
+Bibliotecas: vita2d (MIT), FreeType (FTL), libpng, zlib, bzip2, libjpeg, curl,
+OpenSSL (Apache 2.0), zstd (BSD), cJSON (MIT), newlib y pthread-embedded.
+Letra: Lato, (c) Lukasz Dziedzic, SIL Open Font License 1.1 (openfontlicense.org).
+Certificados: lista de Mozilla (MPL 2.0).
