@@ -122,6 +122,16 @@ En la versión web puedes elegir entre las que se pueden descargar, y siempre es
 Tu juego no se sube a internet: todo se hace en el móvil. Deja libres unos 6 GB, además de lo que ocupe tu ZIP.
 La web también funciona en el ordenador, pero la app es más cómoda.
 
+La web es siempre la última versión, así que no hay que actualizarla. También puedes elegir la estable, la pre-release, una versión concreta o un `.xdelta` tuyo, y se acuerda de lo que elegiste. Android no deja que una web haga todo lo que hace la app:
+
+| | App de ordenador | Web en Android |
+|---|---|---|
+| **Encontrar el juego** | Lo busca sola | Eliges tú el ZIP: Android no deja ver la carpeta de Vita3K |
+| **Avisar de una traducción nueva** | Mira cuál tienes instalada | Se acuerda de la última que creaste ahí, si no borras los datos del navegador |
+| **Instalar** | Con un botón | Crea el ZIP y lo instalas tú desde Vita3K |
+| **Encontrar tus parches** | Mira en Descargas y otras carpetas | Lo eliges tú |
+| **Volver al japonés** | Con un botón | Instalas tu ZIP original |
+
 <a id="avisos"></a>
 
 ### Avisos al abrirlo

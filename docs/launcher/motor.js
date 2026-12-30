@@ -7,25 +7,36 @@ const motor = (() => {
     ? "En Android, elige el ZIP de tu copia descifrada del juego. Te doy otro ZIP en castellano, y ese lo instalas en Vita3K con + → Archive (ZIP/VPK). Todo se hace en tu móvil, no se sube nada."
     : "Todo se hace en tu equipo, no se sube nada. En el ordenador va mejor la app: encuentra el juego sola." + (puede ? " Aquí, cierra Vita3K y elige su carpeta. Si el navegador no te deja, usa la app." : "");
   let cat, cambio = () => {}, trabajo = null, obrero = null, elegidos = {};
-  const dirs = {}, quiere = {}, huellas = {};
+  const dirs = {}, huellas = {}, locales = {};
+  // Se recuerda en este navegador: la versión elegida y la última que se ha creado aquí de cada juego.
+  const lee = k => { try { return JSON.parse(localStorage.getItem("dl-" + k)) || {}; } catch { return {}; } };
+  const guarda = (k, v) => { try { localStorage.setItem("dl-" + k, JSON.stringify(v)); } catch {} };
+  const quiere = lee("version"), hecha = lee("hecha");
 
-  // La web solo ofrece las versiones que se pueden descargar.
-  const versiones = j => (j.versiones || (j.archivos ? [{nombre: j.version, canal: "pre", archivos: j.archivos}] : [])).filter(v => (v.idioma || "es") === "es" && v.archivos.every(a => a.parche.url));
-  const toca = j => { const l = versiones(j), q = quiere[j.id]; return l.find(v => v.nombre === q) || q !== "pruebas" && l.find(v => v.canal === "estable") || l[0]; };
+  // Solo se ofrecen las versiones que se pueden descargar y las que la persona trae en un .xdelta.
+  const enLinea = v => v.archivos.every(a => a.parche.url);
+  const local = (j, v, a) => locales[[j.id, v.nombre, a.nombre].join("|")];
+  const versiones = j => (j.versiones || (j.archivos ? [{nombre: j.version, canal: "pre", archivos: j.archivos}] : [])).filter(v => (v.idioma || "es") === "es" && (enLinea(v) || v.archivos.every(a => local(j, v, a))));
+  const toca = j => { const t = versiones(j), l = t.filter(enLinea), q = quiere[j.id]; return t.find(v => v.nombre === q) || q !== "pruebas" && l.find(v => v.canal === "estable") || l[0]; };
   // El juego preparado para esa versión: las demás cuentan como «anteriores».
   const con = (j, v) => ({...j, versiones: undefined, version: v.nombre, archivos: j.archivos.map(a => {
     const c = v.archivos.find(x => x.nombre === a.nombre);
     const otras = [a.resultado, ...(j.versiones || []).map(x => x.archivos.find(y => y.nombre === a.nombre)?.resultado), ...(a.anteriores || [])];
-    return {...a, resultado: c.resultado, parche: c.parche, anteriores: otras.filter((h, i) => h && h.sha256 !== c.resultado.sha256 && otras.findIndex(x => x?.sha256 === h.sha256) === i)};
+    return {...a, resultado: c.resultado, parche: c.parche, aMano: c["a-mano"], local: local(j, v, a), anteriores: otras.filter((h, i) => h && h.sha256 !== c.resultado.sha256 && otras.findIndex(x => x?.sha256 === h.sha256) === i)};
   })});
 
   const datos = async () => {
     const juegos = [];
     for (const j of cat.juegos) {
-      const v = {id: j.id, numero: j.numero, nombre: j.nombre, subtitulo: j.subtitulo || "", version: "", elegida: quiere[j.id] || "", puesta: "", versiones: versiones(j).map(x => ({nombre: x.nombre, canal: x.canal, enLinea: true, local: false})), ruta: dirs[j.id] ? "sí" : "", rutas: [], originales: false, estado: "falta"};
+      const v = {id: j.id, numero: j.numero, nombre: j.nombre, subtitulo: j.subtitulo || "", version: "", elegida: quiere[j.id] === "pruebas" || versiones(j).some(x => x.nombre === quiere[j.id]) ? quiere[j.id] : "", puesta: "", versiones: versiones(j).map(x => ({nombre: x.nombre, canal: x.canal, enLinea: enLinea(x), local: x.archivos.every(a => local(j, x, a))})), ruta: dirs[j.id] ? "sí" : "", rutas: [], originales: false, estado: "falta"};
       if (!j.archivos?.length) v.estado = "sin-parche";
       else if (dirs[j.id]) Object.assign(v, await mira(j, toca(j), dirs[j.id]));
-      else v.estado = "archivo";
+      else {
+        v.estado = "archivo";
+        // La web no ve lo que hay instalado en Vita3K: solo sabe lo que ha creado ella.
+        const l = j.versiones || [], n = x => l.findIndex(y => y.nombre === x);
+        if (n(hecha[j.id]) >= 0) { v.hecha = hecha[j.id]; if (n(v.hecha) > n(toca(j).nombre)) v.estado = "archivo-nuevo"; }
+      }
       juegos.push(v);
     }
     return {modo: "web", buscando: false, nota: NOTA, juegos, trabajo};
@@ -93,6 +104,7 @@ const motor = (() => {
           Object.assign(document.createElement("a"), {href: u, download: s.nombre}).click();
           await new Promise(r => setTimeout(r, 1500));
         }
+        if (data.salen) { hecha[id] = datosObrero.juego.version; guarda("hecha", hecha); }
         if (data.fin.tipo) console.warn(data.fin.tipo);
         fin(data.salen ? {bien: true, texto: `${data.salen[0].nombre.endsWith(".zip") ? "Se está descargando el ZIP. Cuando acabe, en Vita3K pulsa + → Archive (ZIP/VPK) y elígelo. Si ya tienes el juego instalado, copia antes tus partidas." : "Se está descargando el archivo. Cuando acabe, guarda el original de la carpeta «data» del juego con otro nombre y pon este en su sitio."}`} : data.fin);
       };
@@ -100,6 +112,20 @@ const motor = (() => {
     });
   }
   let ultima;
+
+  // Mira de qué versión es un .xdelta elegido a mano. Los que no reconoce no se usan.
+  async function reconoce(j, f) {
+    const s = await huella(f);
+    for (const x of cat.juegos) for (const v of x.versiones || []) for (const a of v.archivos) {
+      if (!s || (v.idioma || "es") !== "es" || s !== a.parche.sha256 && s !== a["a-mano"]?.sha256) continue;
+      if (x.id !== j.id) return {texto: `Ese parche es de otro juego: ${x.nombre}.`};
+      locales[[j.id, v.nombre, a.nombre].join("|")] = f;
+      quiere[j.id] = v.nombre; guarda("version", quiere);
+      await pinta();
+      return {bien: true, texto: `Es la ${v.nombre}. La he dejado elegida.`};
+    }
+    return {texto: "No reconozco ese parche: no es de ninguna versión publicada o está dañado. No lo uso, porque podría estropear el juego."};
+  }
 
   const pideArchivos = () => new Promise(r => {
     const i = Object.assign(document.createElement("input"), {type: "file", multiple: true});
@@ -123,16 +149,36 @@ const motor = (() => {
   return {
     async escucha(f) {
       cambio = v => { ultima = v; f(v); };
-      cat = await (await fetch("catalogo.json")).json();
-      cat.juegos = cat.juegos.filter(j => j.plataforma === "vita3k");
+      const trae = async () => {
+        const c = await (await fetch("catalogo.json", {cache: "no-cache"})).json();
+        c.juegos = c.juegos.filter(j => j.plataforma === "vita3k");
+        cat = c;
+      };
+      await trae();
+      // Si la página lleva rato abierta, al volver a ella se mira si ha salido algo nuevo.
+      let vez = Date.now();
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden || trabajo || Date.now() - vez < 600000) return;
+        vez = Date.now(); trae().then(pinta).catch(() => {});
+      });
       document.getElementById("elegir").hidden = !puede || android;
       pinta();
       addEventListener("beforeunload", e => { if (trabajo) e.preventDefault(); });
     },
     hacer: hazlo,
-    async version(id, que) { quiere[id] = que; await pinta(); return {bien: true}; },
+    async version(id, que) { quiere[id] = que; guarda("version", quiere); await pinta(); return {bien: true}; },
     cancelar: () => obrero?.postMessage({accion: "cancelar"}),
-    async elegir(j, hacer, cuadro, cierra) {
+    async elegir(j, hacer, cuadro, cierra, parche) {
+      const b = (t, c, f) => Object.assign(document.createElement("button"), {type: "button", className: c, textContent: t, onclick: f});
+      if (parche) {
+        cuadro("", "Usar un parche tuyo", "Elige el .xdelta que tengas guardado. Compruebo de qué versión es antes de usarlo.", b("Elegir el .xdelta", "claro", async () => {
+          const [f] = await pideArchivos();
+          if (!f) return;
+          const r = await reconoce(j, f);
+          cuadro("", r.bien ? "Parche reconocido" : "No puedo usarlo", r.texto, ...(r.bien ? [b("Seguir", "claro", () => hacer(j, "instalar"))] : []), b("Cerrar", "claro", cierra));
+        }), b("Cancelar", "claro", cierra));
+        return;
+      }
       if (j) {
         const l = await pideArchivos();
         if (l.length) { elegidos[j.id] = l; hacer(j, "instalar"); }
@@ -143,8 +189,7 @@ const motor = (() => {
       const r = await busca(d);
       Object.assign(dirs, r);
       if (Object.keys(r).length) return pinta();
-      const b = Object.assign(document.createElement("button"), {type: "button", className: "claro", textContent: "Cerrar", onclick: cierra});
-      cuadro("", "Ahí no hay ningún juego", "Elige la carpeta de datos de Vita3K, la que tiene dentro «ux0».", b);
+      cuadro("", "Ahí no hay ningún juego", "Elige la carpeta de datos de Vita3K, la que tiene dentro «ux0».", b("Cerrar", "claro", cierra));
     },
   };
 })();

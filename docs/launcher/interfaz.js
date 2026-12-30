@@ -28,6 +28,7 @@ const TEXTOS = {
   "desconocido": ["Con otro parche", "Pulsa el botón y busco tu original japonés."],
   "sin-parche": ["Sin traducir todavía", "Cuando salga, aparecerá aquí solo."],
   "archivo": ["Hay traducción", "Elige el ZIP del juego o sus archivos .cpk japoneses."],
+  "archivo-nuevo": ["Hay una versión nueva", "Elige tu ZIP japonés o sus .cpk y te doy la nueva."],
   "falta": ["No lo encuentro", "Elige la carpeta de Vita3K."],
 };
 
@@ -47,27 +48,27 @@ function versiones(j) {
     auto && op("", estable ? `Estable más reciente: ${auto.nombre}` : `La más reciente: ${auto.nombre}`),
     nueva?.canal === "pre" && op("pruebas", `Con pre-releases: ${nueva.nombre}`),
     crea("optgroup", {label: "Una versión concreta"}, ...l.map(v => op(v.nombre, deCanal(v)))),
-    vista.modo === "app" && op("*", "Elegir un archivo .xdelta…"));
+    op("*", "Elegir un archivo .xdelta…"));
   s.dataset.id = j.id + "version";
   return crea("label", {className: "elige"}, "Versión", s);
 }
 
 function tarjeta(j) {
   const [titulo, texto] = j.estado === "falta" && vista.buscando ? ["Buscando…", "Miro los sitios donde suele estar Vita3K."] : TEXTOS[j.estado];
-  const instala = ["japones", "anterior", "posterior", "a-medias", "desconocido", "archivo"].includes(j.estado);
+  const instala = ["japones", "anterior", "posterior", "a-medias", "desconocido", "archivo", "archivo-nuevo"].includes(j.estado);
   const vuelve = ["castellano", "anterior", "posterior", "a-medias", "desconocido"].includes(j.estado) && j.originales;
   const li = crea("li", {className: "juego" + (j.estado === "sin-parche" ? " nada" : j.estado === "castellano" ? " pone" : "")},
     ...["e1", "e2", "e3", "e4"].map(c => dibujo("esquina", "e " + c)),
     crea("p", {className: "numero"}, "Juego " + (ROMANO[j.numero] || j.numero)),
     crea("h3", {className: "inicial"}, j.nombre),
-    crea("p", {className: "sub"}, [j.subtitulo, j.puesta && "Tienes la " + j.puesta].filter(Boolean).join(" · ")),
+    crea("p", {className: "sub"}, [j.subtitulo, j.puesta && "Tienes la " + j.puesta, j.hecha && "Aquí hiciste la " + j.hecha].filter(Boolean).join(" · ")),
     crea("p", {className: "estado"}, crea("b", {}, titulo), texto), versiones(j));
   if (j.rutas.length > 1 && j.estado !== "sin-parche")
     li.append(crea("select", {ariaLabel: "Carpeta de " + j.nombre, onchange: e => motor.carpeta(e.target.value)},
       ...j.rutas.map(r => crea("option", {value: r, selected: r === j.ruta}, r))));
   const suyo = b => { b.dataset.id = j.id + b.textContent; b.disabled = !!vista.trabajo; return b; };
   if (instala) {
-    const b = suyo(rojo(j.estado === "anterior" ? "Actualizar" : j.estado === "posterior" ? "Cambiar" : j.estado === "a-medias" ? "Terminar" : j.estado === "archivo" ? "Elegir archivo" : "Instalar", () => hacer(j, "instalar")));
+    const b = suyo(rojo(j.estado === "anterior" ? "Actualizar" : j.estado === "posterior" ? "Cambiar" : j.estado === "a-medias" ? "Terminar" : j.estado.startsWith("archivo") ? "Elegir archivo" : "Instalar", () => hacer(j, "instalar")));
     b.ariaLabel = b.textContent + " " + j.nombre;
     li.append(b);
   }
@@ -91,6 +92,8 @@ function novedades(v) {
   const j = v.juegos.filter(x => x.estado === "anterior");
   if (j.length) aviso(crea("span", {}, crea("b", {}, "Hay traducción nueva. "), new Intl.ListFormat("es").format(j.map(x => x.nombre)) + "."),
     quieto(rojo(j.length > 1 ? `Actualizar los ${j.length} juegos` : "Actualizar el juego", () => todos(j))));
+  const w = v.juegos.filter(x => x.estado === "archivo-nuevo");
+  if (w.length) aviso(crea("span", {}, crea("b", {}, "Hay traducción nueva. "), new Intl.ListFormat("es").format(w.map(x => x.nombre)) + ". Elige abajo tu juego japonés y te la preparo."));
   if (v.vc) {
     const hay = v.vc.tienes;
     aviso(crea("span", {}, crea("b", {}, hay ? "Hay un Visual C++ más nuevo. " : "Falta Visual C++. "),
@@ -203,7 +206,7 @@ async function hacer(j, accion, admin, original, sigue) {
 
 // Elegir una carpeta, el archivo original de un juego (si se pasa j) o un parche suyo.
 async function elegir(j, parche) {
-  if (motor.elegir) return motor.elegir(j, hacer, cuadro, cierra);
+  if (motor.elegir) return motor.elegir(j, hacer, cuadro, cierra, parche);
   const campo = crea("input", {type: "text", ariaLabel: "Dirección de la carpeta", spellcheck: false});
   const lista = crea("ul", {className: "lista"});
   const aviso = crea("p", {role: "status"});

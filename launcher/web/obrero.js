@@ -30,6 +30,11 @@ async function escribe(d, n, hazlo) {
 
 async function parche(a, av) {
   let r;
+  if (a.local) { // un .xdelta de la persona: el del launcher o el normal
+    const t = new Uint8Array(await a.local.arrayBuffer()), h = await dlSha(lector(a.local), a.local.size, () => {});
+    if (h !== a.parche.sha256 && h !== a.aMano?.sha256) throw aviso("Tu parche ha cambiado o está dañado. Elígelo otra vez. El juego sigue como estaba.");
+    return t;
+  }
   try { r = await fetch("parches/" + a.parche.nombre); if (!r.ok) throw 0; }
   catch { throw aviso("No he podido descargar el parche. Comprueba la conexión y prueba otra vez. El juego sigue como estaba."); }
   const x = new Uint8Array(a.parche.bytes), l = r.body.getReader();

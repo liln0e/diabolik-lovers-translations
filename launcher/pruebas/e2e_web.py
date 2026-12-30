@@ -37,6 +37,20 @@ with sync_playwright() as w:
                     expect(g.locator("#titulo")).to_have_text(fin, timeout=60000)
                     x = cat[1]["versiones"][k]["archivos"][0]; assert g.evaluate(LEE, [cat[1]["id"], x["nombre"]]) == x["resultado"]["sha256"], que
                     g.get_by_role("button", name="Vale").click()
+    # un .xdelta propio de una versión que ya no se descarga; uno que no se conoce no se usa. Después, aviso de versión nueva
+    g.goto(url); uno = cat[0]; sel = g.locator(".juego").first.locator("select")
+    def trae(boton, f):
+        with g.expect_file_chooser() as c: g.get_by_role("button", name=boton).click()
+        c.value.set_files(f)
+    raro = s / "raro.xdelta"; raro.write_bytes(b"nada"); sel.select_option("*"); trae("Elegir el .xdelta", str(raro)); expect(g.locator("#titulo")).to_have_text("No puedo usarlo")
+    g.get_by_role("button", name="Cerrar").click(); sel.select_option("*"); trae("Elegir el .xdelta", str(D / "guardados/mi parche (1).xdelta"))
+    expect(g.locator("#titulo")).to_have_text("Parche reconocido"); expect(sel).to_have_value("Vieja")
+    with g.expect_download() as x: trae("Seguir", str(D / "Vita3K datos/ux0/app" / uno["id"] / "data/GAME.cpk"))
+    expect(g.locator("#titulo")).to_have_text("¡Listo, en castellano!", timeout=60000)
+    assert pathlib.Path(x.value.path()).read_bytes() == (D / "esperado" / f"{uno['id']}GAME.cpk.otra").read_bytes()
+    g.reload(); expect(g.get_by_text("Hay traducción nueva. ")).to_be_visible(); expect(g.get_by_text("Aquí hiciste la Vieja")).to_be_visible()
+    g.locator(".juego").nth(1).locator("select").select_option("pruebas"); g.reload(); expect(g.locator(".juego").nth(1).locator("select")).to_have_value("pruebas")
+    g.locator(".juego").nth(1).locator("select").select_option("")
     # sin carpeta: con los .cpk sueltos, con un ZIP sin comprimir y con uno comprimido
     g.goto(url)
     for modo in ("cpk", "zip64", zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
