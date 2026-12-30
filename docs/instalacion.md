@@ -58,9 +58,9 @@ primeros; si salen los demás, se añadirán ahí mismo.
 
 | Sistema | Descarga | Cómo se abre |
 |---|---|---|
-| Windows 10 y 11 | [DL-castellano-Windows.exe](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-Windows.exe) | Doble clic. Si sale un aviso, [mira aquí](#aviso-windows) |
-| macOS 13 o posterior | [DL-castellano-macOS.zip](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-macOS.zip) | Doble clic en el ZIP y en la app. La primera vez hay que [darle permiso](#aviso-macos) |
-| Linux | [DL-castellano-Linux](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-Linux) ([ARM](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-Linux-arm64)) | `chmod +x DL-castellano-Linux && ./DL-castellano-Linux` |
+| Windows 10 y 11 | [DL-castellano-Windows.exe](https://github.com/liln0e/diabolik-lovers-translations/releases/download/launcher-1.1.0/DL-castellano-Windows.exe) | Doble clic. Si sale un aviso, [mira aquí](#aviso-windows) |
+| macOS 13 o posterior | [DL-castellano-macOS.zip](https://github.com/liln0e/diabolik-lovers-translations/releases/download/launcher-1.1.0/DL-castellano-macOS.zip) | Doble clic en el ZIP y en la app. La primera vez hay que [darle permiso](#aviso-macos) |
+| Linux | [DL-castellano-Linux](https://github.com/liln0e/diabolik-lovers-translations/releases/download/launcher-1.1.0/DL-castellano-Linux) ([ARM](https://github.com/liln0e/diabolik-lovers-translations/releases/download/launcher-1.1.0/DL-castellano-Linux-arm64)) | `chmod +x DL-castellano-Linux && ./DL-castellano-Linux` |
 | Android | [Versión web](https://liln0e.github.io/diabolik-lovers-translations/launcher/) | Se abre en Chrome, [sin instalar nada](#launcher-android) |
 
 1. En Vita3K, instala el firmware, las fuentes y tu juego japonés ([cómo se hace desde cero](#vita3k-desde-cero)). Después, ciérralo.

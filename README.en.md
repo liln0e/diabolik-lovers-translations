@@ -201,7 +201,7 @@ You can use the launcher or do it by hand; the result is the same.
 
 **With the launcher (Vita3K)**
 
-1. Download it for [Windows](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-Windows.exe), [macOS](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-macOS.zip) or [Linux](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-Linux). On Android, use the [web version](https://liln0e.github.io/diabolik-lovers-translations/launcher/) with the ZIP of your decrypted game.
+1. Download it for [Windows](https://github.com/liln0e/diabolik-lovers-translations/releases/download/launcher-1.1.0/DL-castellano-Windows.exe), [macOS](https://github.com/liln0e/diabolik-lovers-translations/releases/download/launcher-1.1.0/DL-castellano-macOS.zip) or [Linux](https://github.com/liln0e/diabolik-lovers-translations/releases/download/launcher-1.1.0/DL-castellano-Linux). On Android, use the [web version](https://liln0e.github.io/diabolik-lovers-translations/launcher/) with the ZIP of your decrypted game.
 2. Close Vita3K and open the launcher.
 3. Click **Instalar** (install). To undo it, click **Volver al japonés** (back to Japanese).
 

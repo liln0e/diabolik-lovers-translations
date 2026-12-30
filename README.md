@@ -42,8 +42,8 @@ imágenes con texto, con tildes y eñes y sin frases cortadas.
 *Looking for a Diabolik Lovers Spanish patch? [Read this page in English](https://github.com/liln0e/diabolik-lovers-translations/blob/main/README.en.md).*
 
 <p align="center">
-  <a href="https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-Windows.exe"><b>⬇️ Descargar el launcher para Windows</b></a><br>
-  <a href="https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-macOS.zip">macOS</a> · <a href="https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-Linux">Linux</a> · <a href="https://liln0e.github.io/diabolik-lovers-translations/launcher/">Android (web)</a><br>
+  <a href="https://github.com/liln0e/diabolik-lovers-translations/releases/download/launcher-1.1.0/DL-castellano-Windows.exe"><b>⬇️ Descargar el launcher para Windows</b></a><br>
+  <a href="https://github.com/liln0e/diabolik-lovers-translations/releases/download/launcher-1.1.0/DL-castellano-macOS.zip">macOS</a> · <a href="https://github.com/liln0e/diabolik-lovers-translations/releases/download/launcher-1.1.0/DL-castellano-Linux">Linux</a> · <a href="https://liln0e.github.io/diabolik-lovers-translations/launcher/">Android (web)</a><br>
   <a href="#instalacion">Cómo se usa</a> · <a href="https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md">PS Vita, Android, iPhone, Linux y macOS</a>
 </p>
 
@@ -307,7 +307,7 @@ Puedes usar el launcher o hacerlo a mano; el resultado es el mismo.
 
 **Con el launcher (Vita3K)**
 
-1. Descárgalo para [Windows](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-Windows.exe), [macOS](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-macOS.zip) o [Linux](https://github.com/liln0e/diabolik-lovers-translations/releases/download/dl3-prerelease3/DL-castellano-Linux). En Android se usa la [versión web](https://liln0e.github.io/diabolik-lovers-translations/launcher/).
+1. Descárgalo para [Windows](https://github.com/liln0e/diabolik-lovers-translations/releases/download/launcher-1.1.0/DL-castellano-Windows.exe), [macOS](https://github.com/liln0e/diabolik-lovers-translations/releases/download/launcher-1.1.0/DL-castellano-macOS.zip) o [Linux](https://github.com/liln0e/diabolik-lovers-translations/releases/download/launcher-1.1.0/DL-castellano-Linux). En Android se usa la [versión web](https://liln0e.github.io/diabolik-lovers-translations/launcher/).
 2. Cierra Vita3K y abre el launcher. Si Windows o macOS te avisan, [aquí explico cómo seguir](https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md#avisos).
 3. Pulsa **Instalar**.
 

@@ -1,0 +1,31 @@
+{
+  "formato": 1,
+  "version": "1.1.0",
+  "pagina": "https://github.com/liln0e/diabolik-lovers-translations/releases/tag/launcher-1.1.0",
+  "archivos": {
+    "windows-amd64": {
+      "nombre": "DL-castellano-Windows.exe",
+      "bytes": 8229888,
+      "sha256": "c670b3dbc45f645d11f827ab17c9ba44a0e62791385293436bcb2e1528311e38",
+      "url": "https://github.com/liln0e/diabolik-lovers-translations/releases/download/launcher-1.1.0/DL-castellano-Windows.exe"
+    },
+    "linux-amd64": {
+      "nombre": "DL-castellano-Linux",
+      "bytes": 7938172,
+      "sha256": "7e39aad0b0eddaa6e6d55ffc368ba835a05474828578fa4b24b496ef900404fd",
+      "url": "https://github.com/liln0e/diabolik-lovers-translations/releases/download/launcher-1.1.0/DL-castellano-Linux"
+    },
+    "linux-arm64": {
+      "nombre": "DL-castellano-Linux-arm64",
+      "bytes": 7340156,
+      "sha256": "649ecd21501aad9d826e4ec61167dd5bc8d06b63d20ddac60d5ef90db8e3e4b7",
+      "url": "https://github.com/liln0e/diabolik-lovers-translations/releases/download/launcher-1.1.0/DL-castellano-Linux-arm64"
+    },
+    "darwin": {
+      "nombre": "DL-castellano-macOS.zip",
+      "bytes": 6630117,
+      "sha256": "05c9416854345496de61f4cb9a2a364c7668c9f6fe06c83931bdd8bbd7339fea",
+      "url": "https://github.com/liln0e/diabolik-lovers-translations/releases/download/launcher-1.1.0/DL-castellano-macOS.zip"
+    }
+  }
+}
