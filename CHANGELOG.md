@@ -7,7 +7,7 @@
 - Todos los juegos llevan debajo su consola y, si la tienen, su edición.
 - Aparece Chaos Lineage, de Nintendo Switch, todavía sin traducir.
 
-### 1.1.0
+### 1.1.0 (30-12-2026)
 - Al abrirlo, avisa si hay una versión nueva de la traducción o del propio launcher, y la pone con un botón.
 - Puedes elegir versión en cada juego: la estable más reciente, la última aunque sea una pre-release, una concreta o un archivo `.xdelta` tuyo.
 - Reconoce los parches que ya tengas en el ordenador, también el normal, el de aplicar a mano.

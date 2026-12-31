@@ -15,19 +15,19 @@ body:
       label: Juego
       options:
         - PS Vita 1 · Haunted Dark Bridal (Limited V Edition) (PCSG00272)
-        - PS Vita 2 · MORE,BLOOD Limited V Edition (PCSG00476)
-        - PS Vita 3 · VANDEAD CARNIVAL (PCSG00472)
-        - PS Vita 4 · DARK FATE (PCSG00530)
-        - PS Vita 5 · LUNATIC PARADE (PCSG00826)
-        - PS Vita 6 · LOST EDEN (PCSG00910)
+        - PS Vita 2 · More, Blood (Limited V Edition) (PCSG00476)
+        - PS Vita 3 · Vandead Carnival (PCSG00472)
+        - PS Vita 4 · Dark Fate (PCSG00530)
+        - PS Vita 5 · Lunatic Parade (PCSG00826)
+        - PS Vita 6 · Lost Eden (PCSG00910)
         - El launcher o la web
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: Versión del parche
-      placeholder: "Juego 3 · Pre-release 3"
+      label: Versión del parche o del launcher
+      placeholder: "Pre-release 3, o launcher 1.1.0"
     validations:
       required: true
   - type: dropdown
@@ -38,6 +38,7 @@ body:
         - PS Vita (rePatch)
         - Vita3K en PC
         - Vita3K en Android
+        - Ninguna de estas (es un fallo del launcher o de la web)
     validations:
       required: true
   - type: input

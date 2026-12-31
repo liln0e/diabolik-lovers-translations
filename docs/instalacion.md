@@ -1,6 +1,6 @@
 # 🚀 Instalación
 
-> 🧪 Guía en preparación: los parches de los juegos 1, 2 y 3 todavía están en pruebas.
+> 🧪 Los parches de los juegos 1, 2 y 3 todavía están en pruebas.
 > **Probado hasta ahora:** Vita3K en PC (Windows) y en un Android virtual, no en un móvil real ([detalles](#android)). En Linux, en máquinas virtuales, hasta los primeros diálogos ([detalles](#linux)). En macOS, el launcher y el parche, pero no el juego ([detalles](#macos)). **Sin probar todavía:** PS Vita con rePatch (la guía sigue el método habitual) y [iPhone](#iphone), que solo tiene emuladores no oficiales.
 
 La guía es para los juegos de **PS Vita**, en la consola o en Vita3K, y vale para los tres que ya están en castellano. Solo cambia el código de la carpeta:
@@ -53,7 +53,7 @@ Si ya juegas al original en Vita3K, pasa directamente al [launcher](#launcher).
 
 ## Con el launcher
 
-Es un solo programa para los seis juegos. De momento instala los tres
+Es un solo programa para todos los juegos. De momento instala los tres
 primeros; si salen los demás, se añadirán ahí mismo.
 
 | Sistema | Descarga | Cómo se abre |
@@ -91,8 +91,6 @@ Cada vez que lo abres con conexión, el launcher mira si hay algo nuevo y te lo 
 - **Launcher nuevo:** pulsa **Actualizar el launcher**. Descarga el nuevo, comprueba su SHA-256, lo pone en el sitio del que tenías y sigue en la misma ventana. Si el nuevo no se abre, vuelve el de antes.
 
 No cambia nada hasta que pulsas el botón. Los launchers anteriores al 1.1.0 no saben actualizarse: descarga este una vez y sustituye el que tenías.
-
-<a id="versiones"></a>
 
 En la tarjeta de cada juego, **Versión** te deja elegir cuál quieres:
 
@@ -332,7 +330,7 @@ Si lo pruebas, cuéntame en un [issue](https://github.com/liln0e/diabolik-lovers
 
 **En iPhone y iPad (sin probar).** Vita3K no tiene versión oficial para iOS, pero hay emuladores de PS Vita hechos por
 otras personas. No he probado ninguno, así que no sé si este juego funciona en ellos. Lo que sigue sale de sus páginas,
-consultadas el 24 de diciembre de 2026: los precios y las funciones pueden cambiar.
+consultadas en diciembre de 2026: los precios y las funciones pueden cambiar.
 
 | Emulador | Precio | Dónde se consigue | Qué hay que saber |
 |---|---|---|---|
@@ -341,12 +339,11 @@ consultadas el 24 de diciembre de 2026: los precios y las funciones pueden cambi
 | [Texel](https://apps.apple.com/es/app/texel-emulador-de-juegos/id6837833588) | Gratis, con versión Pro de pago | App Store | Varias consolas, entre ellas PS Vita. iOS 18 o posterior |
 | [RTM-EMU](https://apps.apple.com/es/app/rtm-emu-xb360-vita-ps2-ps4/id6756944097) | Gratis, con suscripción opcional | App Store | Añadió PS Vita en diciembre de 2026 |
 | [Vion](https://apps.apple.com/es/app/vion/id6770823399) | 2,99 € | App Store | Solo PS Vita. En las reseñas de la versión 1.0, muchas personas dicen que los juegos no arrancan; ya va por la 2.0 |
-| [Surume](https://apps.apple.com/es/app/surume-ps4-ps3-ps2-vita-xbox/id6763616488) | 7,99 € | App Store | Varias consolas, entre ellas PS Vita. No necesita JIT |
 
 **Hinoki, paso a paso** (según [su guía](https://oledz-i.github.io/Hinoki/guide.html)). Hace falta un iPhone o iPad con chip A12 o posterior:
 
 1. Instálalo con AltStore o SideStore. Son aplicaciones para instalar otras que no están en la App Store, y normalmente hace falta un ordenador la primera vez.
-2. Activa el JIT, un permiso que deja al emulador traducir el juego mientras se ejecuta. Sin él, los juegos no arrancan. En iOS 17.4 o posterior se activa con [StikDebug](https://github.com/StephenDev0/StikDebug).
+2. Activa el JIT, un permiso que deja al emulador traducir el juego mientras se ejecuta. Sin él, los juegos no arrancan. En iOS 17.4 o posterior se activa con [StikDebug](https://github.com/StikDebug/StikDebug).
 3. Añade el firmware de PS Vita, que se descarga gratis de la web de PlayStation.
 4. En *Settings* → *Patch a game file*, elige tu `GAME.cpk` japonés y el `.xdelta`.
 5. Cambia el `GAME.cpk` del ZIP de tu copia descifrada por el parcheado, con el mismo nombre, e instala ese ZIP con el botón **+**.
@@ -392,7 +389,7 @@ el launcher, pulsa **Volver al japonés**; si lo hiciste a mano, vuelve a poner 
 
 **Si en japonés tampoco funciona**, el problema está en Vita3K o en el juego:
 
-1. Instala los **dos** paquetes de Sony: el firmware y las fuentes ([guía oficial de Vita3K](https://vita3k.org/quickstart)). Si te sale un aviso de que faltan las fuentes, es el segundo.
+1. Instala los **tres** archivos de Sony, en [este orden](#vita3k-desde-cero). Si te sale un aviso de que faltan las fuentes, es el tercero. También lo explica la [guía oficial de Vita3K](https://vita3k.org/quickstart).
 2. En los ajustes gráficos de Vita3K, pon **Vulkan** y resolución **1×**, guarda y reinicia Vita3K.
 3. Actualiza el controlador de la tarjeta gráfica y [Visual C++](#visual-c).
 4. [Copia tus partidas](#partidas) y reinstala el juego.

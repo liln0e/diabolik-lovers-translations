@@ -27,7 +27,7 @@ game files: you apply it to your own copy.
 
 > 🌍 **The patch is in Spanish, not in English.** This page is for anyone who wants to follow the project.
 
-> 🧪 **Tested so far:** the patch, in Vita3K for PC (Windows) and on a virtual Android device (not a real phone); on Linux, on 15 distributions in virtual machines with simulated graphics, up to the first dialogues; on macOS, only the tool that applies it. Games 2 and 3, so far, only in Vita3K for Windows and only parts of them. **Not tested yet:** PS Vita with rePatch, and iPhone, which only has unofficial emulators ([options, in Spanish](https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md#iphone)).
+> 🧪 **Tested so far:** the patch, in Vita3K for PC (Windows) and on a virtual Android device (not a real phone); on Linux, on 15 distributions in virtual machines with simulated graphics, up to the first dialogues; on macOS, the launcher and the patch, but not the game. Games 2 and 3, so far, only in Vita3K for Windows and only parts of them. **Not tested yet:** PS Vita with rePatch, and iPhone, which only has unofficial emulators ([options, in Spanish](https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md#iphone)).
 
 ## 📸 Screenshots
 
@@ -39,6 +39,19 @@ game files: you apply it to your own copy.
   <tr>
     <td width="50%"><img src="docs/capturas/perfil-kanato.jpg" alt="Kanato's profile"></td>
     <td width="50%"><img src="docs/capturas/opciones.jpg" alt="Options menu"></td>
+  </tr>
+</table>
+
+**Game 2, More, Blood**
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/capturas/j2-titulo.jpg" alt="More, Blood title screen"></td>
+    <td width="50%"><img src="docs/capturas/j2-elegir-capitulo.jpg" alt="Chapter select screen for Azusa"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/capturas/j2-dialogo-shuu.jpg" alt="Yui thinks Shuu is probably still asleep"></td>
+    <td width="50%"><img src="docs/capturas/j2-eleccion.jpg" alt="A choice between resting and getting up"></td>
   </tr>
 </table>
 
@@ -55,7 +68,7 @@ game files: you apply it to your own copy.
   </tr>
 </table>
 
-The first four are from game 1. All with the patch applied, running in Vita3K.
+The first four are from game 1; the rest have their title above. All with the patch applied, running in Vita3K.
 
 ## 🎮 Games
 
@@ -74,18 +87,18 @@ By number, which is also their release order. For the main story only, play 1, 2
 | 7 | Chaos Lineage | Spin-off | A different version of the story, based on the drama CDs of the same name; not a sequel to Lost Eden |
 
 A fandisc is an extra game for people who already know the characters. The two Switch
-collections are not new games: GRAND EDITION has 1 and 2, and LUNATIC FATE GRAND EDITION has 4 and 5.
+collections are not new games: Grand Edition has 1 and 2, and Lunatic Fate Grand Edition has 4 and 5.
 
 ### 📱 PS Vita
 
 | # | Game | Title ID | Language | Status |
 |---|---|---|---|---|
 | 1 | Diabolik Lovers Haunted Dark Bridal (Limited V Edition) | `PCSG00272` | Spanish | 🧪 [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl1-prerelease3): text 96.8%, UI 100% |
-| 2 | Diabolik Lovers MORE,BLOOD Limited V Edition | `PCSG00476` | Spanish | 🧪 [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl2-prerelease3): text 79.7%, UI done |
-| 3 | Diabolik Lovers VANDEAD CARNIVAL | `PCSG00472` | Spanish | 🧪 [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl3-prerelease3): text 79.1%, UI done |
-| 4 | Diabolik Lovers DARK FATE | `PCSG00530` | Spanish | 💤 Not started |
-| 5 | Diabolik Lovers LUNATIC PARADE | `PCSG00826` | Spanish | 💤 Not started |
-| 6 | Diabolik Lovers LOST EDEN | `PCSG00910` | Spanish | 💤 Not started |
+| 2 | Diabolik Lovers More, Blood (Limited V Edition) | `PCSG00476` | Spanish | 🧪 [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl2-prerelease3): text 79.7%, UI done |
+| 3 | Diabolik Lovers Vandead Carnival | `PCSG00472` | Spanish | 🧪 [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl3-prerelease3): text 79.1%, UI done |
+| 4 | Diabolik Lovers Dark Fate | `PCSG00530` | Spanish | 💤 Not started |
+| 5 | Diabolik Lovers Lunatic Parade | `PCSG00826` | Spanish | 💤 Not started |
+| 6 | Diabolik Lovers Lost Eden | `PCSG00910` | Spanish | 💤 Not started |
 
 ### 🎴 Nintendo Switch
 
@@ -93,17 +106,17 @@ There are no patches yet. The PS Vita games come first.
 
 | Game | What it includes | Status |
 |---|---|---|
-| Diabolik Lovers GRAND EDITION | Games 1 and 2 | 💤 Not started |
-| Diabolik Lovers CHAOS LINEAGE | Game 7, only released on Switch | 💤 Not started |
-| Diabolik Lovers LUNATIC FATE GRAND EDITION | Games 4 and 5 | 💤 Not started |
+| Diabolik Lovers Grand Edition | Games 1 and 2 | 💤 Not started |
+| Diabolik Lovers Chaos Lineage | Game 7, only released on Switch | 💤 Not started |
+| Diabolik Lovers Lunatic Fate Grand Edition | Games 4 and 5 | 💤 Not started |
 
 ### 🎮 Other consoles
 
 | Console | Game | Status |
 |---|---|---|
 | PSP | Diabolik Lovers Haunted Dark Bridal | 🔎 Looking into it |
-| PSP | Diabolik Lovers MORE,BLOOD | 🔎 Looking into it |
-| PS4 | Diabolik Lovers GRAND EDITION (games 1 and 2) | 🔎 Looking into it |
+| PSP | Diabolik Lovers More, Blood | 🔎 Looking into it |
+| PS4 | Diabolik Lovers Grand Edition (games 1 and 2) | 🔎 Looking into it |
 
 "Looking into it" means I am checking whether it can be done; it is not a promise. Each patch
 only works on the console it names: the PS Vita ones are no use on the others.
@@ -120,7 +133,7 @@ These figures are for **pre-release 3**, the published version.
 | Laito | `████████░░` 89.0% | 3,674 / 4,126 |
 | Shuu | `██████████` 100% | 4,375 / 4,375 |
 | Reiji | `██████████` 100% | 3,495 / 3,495 |
-| Subaru | `█████████░` 91.2% | 3,878 / 4,248 |
+| Subaru | `█████████░` 91.3% | 3,878 / 4,248 |
 | Choices | `██████████` 100% | 396 / 396 |
 
 - **Text:** 25,065 of 25,887 messages. The 822 missing ones are adult scenes in the Laito and Subaru routes. They are in Japanese for now: [I'll translate them at the end](#adult-scenes).
@@ -172,17 +185,17 @@ These figures are for **pre-release 3**. Each character's figure covers both the
 
 - **Text:** 13,683 of 17,305 messages (79.1%).
 - **In Japanese for now:** 3,622 messages. 2,356 are the Sleeping Vampire mode, which is entirely in Japanese, and the other 1,266 are sexual scenes, or bites and kisses with that tone. This is not a bug: [more about this below](#adult-scenes).
-- **UI:** 72 images and 4 animations in Spanish, including the tutorials and labels of the ten minigames, plus a name keyboard with accents and ñ. The logo, the song titles, the names VANDEAD CARNIVAL and Sleeping Vampire, and SKIP and AUTO stay as they are.
+- **UI:** 72 images and 4 animations in Spanish, including the tutorials and labels of the ten minigames, plus a name keyboard with accents and ñ. The logo, the song titles, the names Vandead Carnival and Sleeping Vampire, and SKIP and AUTO stay as they are.
 
 ## 🗺️ Roadmap
 
 | Phase | What is left | Status |
 |---|---|---|
 | 1 · PS Vita, games 1, 2 and 3 | A full playthrough of games 2 and 3, and all three on a real PS Vita: rePatch, accents, performance and saves | 🧪 Pre-releases out |
-| 2 · PS Vita, games 4, 5 and 6 | DARK FATE, LUNATIC PARADE and LOST EDEN | 💤 Not started |
+| 2 · PS Vita, games 4, 5 and 6 | Dark Fate, Lunatic Parade and Lost Eden | 💤 Not started |
 | 3 · Adult scenes | Those of all six games, together | ⏳ At the end |
 | 4 · Official releases | Each PS Vita game at 100%: text, UI and scenes | 🎯 Goal |
-| 5 · Nintendo Switch | GRAND EDITION, CHAOS LINEAGE and LUNATIC FATE GRAND EDITION | 💤 After PS Vita |
+| 5 · Nintendo Switch | Grand Edition, Chaos Lineage and Lunatic Fate Grand Edition | 💤 After PS Vita |
 | 6 · Other consoles | PSP and PS4 | 🔎 Looking into it |
 
 <a id="adult-scenes"></a>
@@ -249,17 +262,27 @@ Apply the `.xdelta` in the same way, then copy the result to
 ## 🧩 Something wrong?
 
 - **Saving:** in the save screen, ✕ accepts and ○ cancels.
-- **Black screen:** first check that the game runs in Japanese without the patch. Vita3K needs two Sony packages, firmware and fonts, and works best here with Vulkan at 1×.
+- **Black screen:** first check that the game runs in Japanese without the patch. Vita3K needs Sony's firmware (three `.PUP` files, fonts included) and works best here with Vulkan at 1×.
 - **Vita3K version:** I tested the patch with build [4437](https://github.com/Vita3K/Vita3K-builds/releases/tag/4437).
 
 Check the [known issues](https://github.com/liln0e/diabolik-lovers-translations/blob/main/PROBLEMAS_CONOCIDOS.md) (in Spanish), or open an
-[issue](https://github.com/liln0e/diabolik-lovers-translations/issues) with the route, the chapter and a screenshot. English is fine.
+[issue](https://github.com/liln0e/diabolik-lovers-translations/issues) with the game, the route, the chapter and a screenshot. English is fine.
+
+## 📜 Credits
+
+Claude (Anthropic's AI) and [liln0e](https://github.com/liln0e) (adult scenes and review) translate
+from Japanese into Spanish. The full credits and the sources consulted are in
+[CREDITS.md](https://github.com/liln0e/diabolik-lovers-translations/blob/main/CREDITS.md) (in Spanish). The people and projects listed there have not taken
+part in this patch and do not endorse it.
+
+Thanks to my friend: without their support I could not have done this project.
 
 ## 📄 License and notice
 
 The translation, the patches, the guides and my own images are under
 [CC BY-NC-SA 4.0](https://github.com/liln0e/diabolik-lovers-translations/blob/main/LICENSE). The game and its assets belong to their owners and
-are not covered by it, including what the screenshots show of them.
+are not covered by it, including what the screenshots show of them. The [launcher](https://github.com/liln0e/diabolik-lovers-translations/tree/main/launcher)
+has its own licence, [MIT](https://github.com/liln0e/diabolik-lovers-translations/blob/main/launcher/LICENSE).
 
 This is a non-profit fan project, not related to Rejet or Idea Factory. If you
 hold rights to something here and want it corrected or removed, open an

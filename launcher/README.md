@@ -1,6 +1,6 @@
 # Launcher
 
-Pone y quita los parches de los seis juegos en Vita3K. Es el mismo programa para
+Pone y quita los parches de Diabolik Lovers en Vita3K. Es el mismo programa para
 Windows, Linux y macOS, y hay una versión web para Android.
 
 - **App:** un solo archivo hecho en Go. Abre una ventana del navegador que solo habla con tu equipo, busca los juegos, descarga el parche que toque y comprueba el SHA-256 de todo. Si algo falla, el juego se queda como estaba.

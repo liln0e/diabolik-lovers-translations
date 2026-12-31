@@ -128,19 +128,19 @@ Por número, que es también el orden en que salieron. Si solo quieres la histor
 | 7 | Chaos Lineage | Spin-off | Otra versión de la historia: parte de los CD de audio del mismo nombre y no continúa Lost Eden |
 
 Un fandisk es un juego extra, pensado para quien ya conoce a los personajes. Los dos
-recopilatorios de Switch no son juegos nuevos: GRAND EDITION trae el 1 y el 2, y
-LUNATIC FATE GRAND EDITION, el 4 y el 5.
+recopilatorios de Switch no son juegos nuevos: Grand Edition trae el 1 y el 2, y
+Lunatic Fate Grand Edition, el 4 y el 5.
 
 ### 📱 PS Vita
 
 | # | Juego | Title ID | Idioma | Estado |
 |---|---|---|---|---|
 | 1 | Diabolik Lovers Haunted Dark Bridal (Limited V Edition) | `PCSG00272` | Español | 🧪 [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl1-prerelease3): texto 96,8 % · UI 100 % ([detalles](#progreso-juego-1)) |
-| 2 | Diabolik Lovers MORE,BLOOD Limited V Edition | `PCSG00476` | Español | 🧪 [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl2-prerelease3): texto 79,7 % · interfaz hecha ([detalles](#progreso-juego-2)) |
-| 3 | Diabolik Lovers VANDEAD CARNIVAL | `PCSG00472` | Español | 🧪 [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl3-prerelease3): texto 79,1 % · interfaz hecha ([detalles](#progreso-juego-3)) |
-| 4 | Diabolik Lovers DARK FATE | `PCSG00530` | Español | 💤 Pendiente |
-| 5 | Diabolik Lovers LUNATIC PARADE | `PCSG00826` | Español | 💤 Pendiente |
-| 6 | Diabolik Lovers LOST EDEN | `PCSG00910` | Español | 💤 Pendiente |
+| 2 | Diabolik Lovers More, Blood (Limited V Edition) | `PCSG00476` | Español | 🧪 [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl2-prerelease3): texto 79,7 % · interfaz hecha ([detalles](#progreso-juego-2)) |
+| 3 | Diabolik Lovers Vandead Carnival | `PCSG00472` | Español | 🧪 [Pre-release 3](https://github.com/liln0e/diabolik-lovers-translations/releases/tag/dl3-prerelease3): texto 79,1 % · interfaz hecha ([detalles](#progreso-juego-3)) |
+| 4 | Diabolik Lovers Dark Fate | `PCSG00530` | Español | 💤 Pendiente |
+| 5 | Diabolik Lovers Lunatic Parade | `PCSG00826` | Español | 💤 Pendiente |
+| 6 | Diabolik Lovers Lost Eden | `PCSG00910` | Español | 💤 Pendiente |
 
 ### 🎴 Nintendo Switch
 
@@ -148,17 +148,17 @@ Todavía no hay ningún parche. Primero van los de PS Vita.
 
 | Juego | Qué trae | Estado |
 |---|---|---|
-| Diabolik Lovers GRAND EDITION | Los juegos 1 y 2 | 💤 Sin empezar |
-| Diabolik Lovers CHAOS LINEAGE | El juego 7, que solo salió en Switch | 💤 Sin empezar |
-| Diabolik Lovers LUNATIC FATE GRAND EDITION | Los juegos 4 y 5 | 💤 Sin empezar |
+| Diabolik Lovers Grand Edition | Los juegos 1 y 2 | 💤 Sin empezar |
+| Diabolik Lovers Chaos Lineage | El juego 7, que solo salió en Switch | 💤 Sin empezar |
+| Diabolik Lovers Lunatic Fate Grand Edition | Los juegos 4 y 5 | 💤 Sin empezar |
 
 ### 🎮 Otras consolas
 
 | Consola | Juego | Estado |
 |---|---|---|
 | PSP | Diabolik Lovers Haunted Dark Bridal | 🔎 En estudio |
-| PSP | Diabolik Lovers MORE,BLOOD | 🔎 En estudio |
-| PS4 | Diabolik Lovers GRAND EDITION (los juegos 1 y 2) | 🔎 En estudio |
+| PSP | Diabolik Lovers More, Blood | 🔎 En estudio |
+| PS4 | Diabolik Lovers Grand Edition (los juegos 1 y 2) | 🔎 En estudio |
 
 «En estudio» quiere decir que estoy mirando si se puede; no es una promesa. Un parche
 solo vale para la consola que pone: el de PS Vita no sirve en las demás.
@@ -183,7 +183,7 @@ Estos datos son de la **pre-release 3**, la versión publicada.
 | Laito | `████████░░` 89,0 % | 3.674 de 4.126 |
 | Shuu | `██████████` 100 % | 4.375 de 4.375 |
 | Reiji | `██████████` 100 % | 3.495 de 3.495 |
-| Subaru | `█████████░` 91,2 % | 3.878 de 4.248 |
+| Subaru | `█████████░` 91,3 % | 3.878 de 4.248 |
 | Elecciones | `██████████` 100 % | 396 de 396 |
 
 **Interfaz: 100 %** (las 32 imágenes que tenían texto japonés)
@@ -256,7 +256,7 @@ Estos datos son de la **pre-release 3**.
 
 La cifra de cada personaje junta su ruta y sus historias secundarias.
 
-**Interfaz:** 72 imágenes y 4 animaciones en castellano, con los tutoriales y los rótulos de los diez minijuegos, y el teclado del nombre con tildes y eñe. El logo, los títulos de las canciones, los nombres VANDEAD CARNIVAL y Sleeping Vampire, y SKIP y AUTO se quedan como están.
+**Interfaz:** 72 imágenes y 4 animaciones en castellano, con los tutoriales y los rótulos de los diez minijuegos, y el teclado del nombre con tildes y eñe. El logo, los títulos de las canciones, los nombres Vandead Carnival y Sleeping Vampire, y SKIP y AUTO se quedan como están.
 
 <a id="hoja-de-ruta"></a>
 
@@ -265,10 +265,10 @@ La cifra de cada personaje junta su ruta y sus historias secundarias.
 | Fase | Qué falta | Estado |
 |---|---|---|
 | 1 · PS Vita, juegos 1, 2 y 3 | Jugar enteros el 2 y el 3 y probar los tres en una PS Vita real: rePatch, tildes, rendimiento y partidas | 🧪 Pre-releases publicadas |
-| 2 · PS Vita, juegos 4, 5 y 6 | DARK FATE, LUNATIC PARADE y LOST EDEN | 💤 Pendiente |
+| 2 · PS Vita, juegos 4, 5 y 6 | Dark Fate, Lunatic Parade y Lost Eden | 💤 Pendiente |
 | 3 · Escenas para adultos | Las de los seis juegos, todas juntas | ⏳ Al final |
 | 4 · Versiones oficiales | Cada juego de PS Vita al 100 %: texto, interfaz y escenas | 🎯 Objetivo |
-| 5 · Nintendo Switch | GRAND EDITION, CHAOS LINEAGE y LUNATIC FATE GRAND EDITION | 💤 Después de PS Vita |
+| 5 · Nintendo Switch | Grand Edition, Chaos Lineage y Lunatic Fate Grand Edition | 💤 Después de PS Vita |
 | 6 · Otras consolas | PSP y PS4 | 🔎 En estudio |
 
 <a id="escenas-adultos"></a>

@@ -18,6 +18,8 @@ La lista es de los juegos de **PS Vita** y vale para la última versión de cada
 | Parte del texto sale en japonés: escenas sexuales, o mordiscos y besos con esa carga.<br>**Juego 1:** 822 mensajes.<br>**Juego 2:** 10.071 mensajes y 136 elecciones.<br>**Juego 3:** 1.266 mensajes | 1, 2 y 3 | parche | de momento, así: las traduciré al final, junto con las de los otros juegos |
 | En el hueco de guardado, «Prologo», «Epilogo» y «Capitulo» van sin tilde | 1, 2 y 3 («Capitulo», solo en el 3) | juego | sin arreglo: esa pantalla es de la consola y el juego no puede pasarle letras con tilde |
 | En la confirmación del nombre, apellido y nombre salen juntos («KomoriYui») | 1, 2 y 3 | juego | sin arreglo (pasa igual en japonés); en el resto del juego salen bien |
+| En los detalles de una partida guardada a mitad de un diálogo salen signos raros en vez de las tildes, «¿» y el nombre | 1, 2 y 3 | parche | sin arreglo por ahora: esa pantalla es de la consola y no usa la letra del parche. La partida carga bien |
+| En la lista de guardado, la miniatura del hueco nuevo pone «New Data 新規作成» | 2 y 3 | parche | se arregla en la próxima versión |
 | Quedan como en el original el logo, las canciones, SKIP y AUTO | 1, 2 y 3 | juego | se quedan así |
 | Quedan como en el original Dark, Maniac, Ecstasy, Heaven, After Story y los títulos de los vídeos | 1 y 2 | juego | se quedan así |
 
@@ -33,6 +35,8 @@ La lista es de los juegos de **PS Vita** y vale para la última versión de cada
 
 | Problema | Origen | Estado |
 |---|---|---|
+| En los avisos de After Story quedan motas del texto japonés alrededor del castellano | parche | se arregla en la próxima versión |
+| En Elige personaje hay una frase en inglés, casi invisible | parche | se arregla en la próxima versión |
 | Dos veces, al pasar el prólogo en salto rápido, faltó alguna letra en mensajes que siguen en japonés | sin diagnosticar | no se ha podido repetir ni se ha visto con texto en castellano |
 
 ## Juego 3 · Vandead Carnival
@@ -40,6 +44,9 @@ La lista es de los juegos de **PS Vita** y vale para la última versión de cada
 | Problema | Origen | Estado |
 |---|---|---|
 | El modo Sleeping Vampire (2.356 mensajes) sale entero en japonés | parche | de momento, así |
+| El rótulo del minijuego «¿Bailamos?» sale cortado por abajo, y el trozo que falta asoma en el de «Escondite» | parche | se arregla en la próxima versión |
+| En el menú del título, la C de «Cargar» tiene un resto de la letra japonesa | parche | se arregla en la próxima versión |
+| Junto a la miniatura de guardado, el número va pegado: «Capitulo1» | parche | se arregla en la próxima versión |
 | En el mapa de la calle principal, la bandera de un minijuego tapa parte de la de «Historia secundaria» | juego | se queda así: el juego las coloca una encima de otra |
 
 ## Vita3K
