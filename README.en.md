@@ -250,6 +250,8 @@ That package is enough: no older versions, no x86 one and no .NET.
 Apply the `.xdelta` in the same way, then copy the result to
 `ux0:rePatch/PCSG00272/data/GAME.cpk` (game 2: `PCSG00476`, game 3: `PCSG00472`). The game in `ux0:app` is not modified.
 
+> 🛠️ I'm developing an app to apply the patch on the PS Vita itself. It is still being tested: I have tried it in Vita3K with game 1, and it has yet to be tested on a real console.
+
 | File | SHA-256 |
 |---|---|
 | Game 1, original `GAME.cpk` (982,757,424 bytes) | `5B1158FDFB70C3A5D99EC1B77A44B235C021F031DA86432D72B6A9BEE43C009F` |
