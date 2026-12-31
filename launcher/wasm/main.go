@@ -11,6 +11,7 @@ import (
 	"hash"
 	"hash/crc32"
 	"io"
+	"runtime"
 	"syscall/js"
 
 	"dlcastellano/vcdiff"
@@ -21,6 +22,18 @@ const (
 	bloque  = 256 << 10 // el parche salta mucho por el original: 64 MB de
 	bloques = 256       // memoria reciente evitan releerlo una y otra vez
 )
+
+var pasado int
+
+// suelta libera los trozos que ya han pasado entre JavaScript y Go. Mientras Go
+// no recoge su memoria, el navegador guarda todos: en un móvil, eso cierra la pestaña.
+func suelta(n int) {
+	if pasado += n; pasado >= 64<<20 {
+		pasado = 0
+		runtime.GC()
+		runtime.Gosched()
+	}
+}
 
 // lector lee un File de JavaScript a trozos: leer(pos, n) devuelve un Uint8Array.
 type lector struct {
@@ -40,7 +53,9 @@ func (l *lector) pide(pos int64, d []byte) (n int, err error) {
 			err = errors.New("lectura")
 		}
 	}()
-	return js.CopyBytesToGo(d, l.leer.Invoke(float64(pos), len(d))), nil
+	n = js.CopyBytesToGo(d, l.leer.Invoke(float64(pos), len(d)))
+	suelta(n)
+	return n, nil
 }
 
 func (l *lector) ReadAt(p []byte, pos int64) (int, error) {
@@ -150,6 +165,7 @@ func main() {
 				u := js.Global().Get("Uint8Array").New(len(d))
 				js.CopyBytesToJS(u, d)
 				_, err := espera(a[3].Invoke(u))
+				suelta(len(d))
 				return err
 			})
 			if err == vcdiff.Roto {
