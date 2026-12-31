@@ -344,6 +344,8 @@ Aplicas el parche xdelta a tu `GAME.cpk` y cambias el archivo tú. Aquí tienes
 * 💻📱 [Vita3K (PC y Android)](https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md#4a-instalar-en-vita3k-pc-y-android)
 * 🕹️ [PS Vita con rePatch](https://github.com/liln0e/diabolik-lovers-translations/blob/main/docs/instalacion.md#4b-instalar-en-ps-vita-con-repatch)
 
+> 🛠️ Estoy desarrollando una app para poner el parche desde la propia PS Vita. Todavía está en pruebas: la he probado en Vita3K con el juego 1 y falta probarla en una consola real.
+
 ## 🧩 Problemas conocidos
 
 Lo que falla, en el juego original, en Vita3K o en el parche, está en
