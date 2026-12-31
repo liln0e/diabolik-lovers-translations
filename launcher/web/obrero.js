@@ -21,6 +21,15 @@ const corta = () => { if (cancelado) throw aviso("Cancelado. El juego sigue como
 const sha = (f, av) => dlSha(lector(f), f.size, n => { corta(); av(n); });
 const archivo = async (d, n) => { try { return await (await d.getFileHandle(n)).getFile(); } catch (e) { if (e.name === "NotFoundError") return null; throw e; } };
 
+// De una ruta dentro de la carpeta del juego, su carpeta y su nombre.
+async function sitio(dir, ruta) {
+  const p = ruta.split("/"), n = p.pop();
+  try { for (const x of p) dir = await dir.getDirectoryHandle(x); return [dir, n]; }
+  catch (e) { if (e.name === "NotFoundError") return [null, n]; throw e; }
+}
+let nota = "";
+const anota = (a, porque) => { nota += (nota ? "" : "El juego está listo, pero hay algo que se queda como estaba:") + `\n\n${a.nombre}: ${porque}`; };
+
 // Escribe un archivo entero. Hasta close() el que hubiera no cambia.
 async function escribe(d, n, hazlo) {
   const w = await (await d.getFileHandle(n, {create: true})).createWritable();
@@ -61,7 +70,43 @@ async function aplica(a, original, x, w, av) {
 const JP = ".japones";
 const version = (a, h) => h === a.original.sha256 ? "japones" : h === a.resultado.sha256 ? "castellano" : (a.anteriores || []).some(x => x.sha256 === h) ? "anterior" : "desconocido";
 
-async function instalar({juego, dir, elegidos}, avance) {
+// Archivos sueltos: son pequeños, así que se hacen en memoria. Si uno no se puede cambiar, se avisa y lo demás sigue.
+const entero = async f => new Uint8Array(await f.arrayBuffer());
+const huella = async f => dlSha(lector(f), f.size, () => {});
+const quieto = a => a.resultado.sha256 === a.original.sha256;
+async function crea(a, original) {
+  let x;
+  try { x = await parche(a, () => {}); }
+  catch (e) { if (e.name !== "Aviso" || cancelado) throw e; anota(a, "no he podido conseguir su parche. Prueba otra vez más tarde."); return null; }
+  const l = [], crc = await aplica(a, original, x, {write: async t => { l.push(t.slice()); }}, () => {});
+  return {datos: new Blob(l), crc};
+}
+async function suelto(a, dir, volver) {
+  const [d, n] = await sitio(dir, a.ruta), f = d && await archivo(d, n);
+  if (!f) return;
+  const e = version(a, await huella(f)), quiero = volver || quieto(a) ? "japones" : "castellano";
+  if (e === quiero || quiero === "japones" && e === "desconocido") return;
+  const g = await archivo(d, n + JP), copia = g && await huella(g) === a.original.sha256;
+  if (!copia && e !== "japones") return anota(a, volver ? "no encuentro el original japonés guardado." : "no es el original japonés y no encuentro una copia.");
+  corta();
+  if (quiero === "japones") {
+    const t = await entero(g);
+    await escribe(d, n, w => w.write(t));
+    return d.removeEntry(n + JP);
+  }
+  const nuevo = await crea(a, copia ? g : f);
+  if (!nuevo) return;
+  if (!copia) {
+    if (g) return anota(a, `hay un ${n + JP} dañado a su lado.`);
+    const t = await entero(f);
+    await escribe(d, n + JP, w => w.write(t));
+  }
+  await escribe(d, n, w => w.write(nuevo.datos));
+}
+
+async function instalar({juego, dir: raiz, elegidos}, avance) {
+  const dir = await raiz.getDirectoryHandle("data"), sueltos = juego.archivos.filter(a => a.suelto);
+  juego = {...juego, archivos: juego.archivos.filter(a => !a.suelto)};
   const total = juego.archivos.reduce((s, a) => s + 4 * a.original.bytes + a.resultado.bytes, 0);
   let hecho = 0;
   const av = paso => n => avance(paso, 100 * (hecho + n) / total);
@@ -96,9 +141,12 @@ async function instalar({juego, dir, elegidos}, avance) {
     }
     hecho = base + 4 * O + a.resultado.bytes;
   }
+  for (const a of sueltos) await suelto(a, raiz);
 }
 
-async function restaurar({juego, dir}, avance) {
+async function restaurar({juego, dir: raiz}, avance) {
+  const dir = await raiz.getDirectoryHandle("data"), sueltos = juego.archivos.filter(a => a.suelto);
+  juego = {...juego, archivos: juego.archivos.filter(a => !a.suelto)};
   const total = juego.archivos.reduce((s, a) => s + 3 * a.original.bytes, 0);
   let hecho = 0;
   const av = paso => n => avance(paso, 100 * (hecho + n) / total);
@@ -118,6 +166,7 @@ async function restaurar({juego, dir}, avance) {
     }
     hecho = base + 3 * O;
   }
+  for (const a of sueltos) await suelto(a, raiz, true);
 }
 
 // ---- sin acceso a carpetas: entra un archivo y sale otro para descargar ----
@@ -184,6 +233,8 @@ async function comprueba(a, f, av) {
 }
 
 async function descargar({juego, elegidos}, avance) {
+  const sueltos = juego.archivos.filter(a => a.suelto && !quieto(a));
+  juego = {...juego, archivos: juego.archivos.filter(a => !a.suelto)};
   const raiz = await navigator.storage.getDirectory(), abiertos = [];
   for await (const n of raiz.keys()) if (/^dl-/.test(n)) await raiz.removeEntry(n).catch(() => {});
   const zip = elegidos.length === 1 && new DataView(lector(elegidos[0])(0, 4).buffer).getUint32(0, true) === 0x04034b50 ? elegidos[0] : null;
@@ -204,6 +255,7 @@ async function descargar({juego, elegidos}, avance) {
         s.cierra(); hecho += a.resultado.bytes;
         salen.push({nombre: a.nombre, archivo: await s.h.getFile()});
       }
+      if (sueltos.length) nota = "Hay además algún dibujo que va fuera de los .cpk. Para tenerlo también, elige el ZIP del juego entero o usa la app de ordenador.";
       return salen;
     }
     // El ZIP nuevo se compone con trozos del viejo, sin copiarlos: en el móvil
@@ -211,7 +263,7 @@ async function descargar({juego, elegidos}, avance) {
     const l = indice(zip), partes = [], central = [];
     let sitio = 0;
     const pon = (...x) => x.forEach(p => { partes.push(p); sitio += p.size ?? p.length; });
-    const suyo = (e, a) => e.nombre.endsWith(`${juego.id}/data/${a.nombre}`) || e.nombre === `data/${a.nombre}`;
+    const suyo = (e, a) => e.nombre.endsWith(`${juego.id}/${a.ruta}`) || e.nombre === a.ruta;
     if (juego.archivos.some(a => !l.some(e => suyo(e, a)))) throw aviso(`En ese ZIP no está ${juego.nombre} (${juego.id}).`);
     for (const e of l) {
       corta();
@@ -233,6 +285,13 @@ async function descargar({juego, elegidos}, avance) {
         e.metodo = 0; e.comp = e.tam = a.resultado.bytes; datos = await s.h.getFile();
         hecho = base + 2 * a.original.bytes + a.resultado.bytes;
       }
+      const p = sueltos.find(x => suyo(e, x));
+      if (p && e.tam < 1 << 26 && (e.metodo === 0 || e.metodo === 8)) {
+        const o = e.metodo ? await new Response(datos.stream().pipeThrough(new DecompressionStream("deflate-raw"))).blob() : datos;
+        const v = version(p, await huella(o)), nuevo = v === "japones" ? await crea(p, o) : null;
+        if (v !== "japones" && v !== "castellano") anota(p, "el que hay en ese ZIP no es el original japonés.");
+        if (nuevo) { datos = nuevo.datos; e.crc = nuevo.crc; e.metodo = 0; e.comp = e.tam = p.resultado.bytes; }
+      }
       pon(cabecera(e), datos);
       central.push(cabecera(e, aqui));
     }
@@ -248,14 +307,14 @@ async function descargar({juego, elegidos}, avance) {
 
 self.onmessage = async ({data}) => {
   if (data.accion === "cancelar") { cancelado = true; return; }
-  cancelado = false;
+  cancelado = false; nota = "";
   let ult = "";
   const avance = (paso, pct) => { const p = Math.max(0, Math.min(99, Math.floor(pct))); if (paso + p !== ult) { ult = paso + p; postMessage({paso, pct: p}); } };
   try {
     await arranca();
     if (data.accion === "huella") return postMessage({fin: {bien: true}, huella: await sha(data.archivo, () => {})});
     const salen = await {instalar, restaurar, descargar}[data.accion](data, avance);
-    postMessage({fin: {bien: true}, salen});
+    postMessage({fin: {bien: true, texto: nota}, salen});
   } catch (e) {
     const t = e.name === "Aviso" ? e.message
       : e.name === "QuotaExceededError" ? "No queda espacio suficiente. Libera sitio y prueba otra vez. El juego sigue como estaba."

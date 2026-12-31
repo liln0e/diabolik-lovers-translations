@@ -105,6 +105,26 @@ func main() {
 			}
 			j.Archivos = append(j.Archivos, n.Archivo{Nombre: a, Original: hu(o), Resultado: hu(es), Parche: n.Parche{Huella: hu(x), Nombre: p, URL: url + "p/" + p}})
 		}
+		// Los juegos 2 y 4 cambian además un dibujo suelto; la estable del 2 lo deja en japonés.
+		if i == 1 || i == 3 {
+			a, o := "thumbnail/save_icon_99.png", make([]byte, 14000)
+			r.Read(o)
+			x, es := delta(o, "Partida nueva, "+nom)
+			p := j.ID + "-suelto.xdelta"
+			for f, b := range map[string][]byte{filepath.Join(dir, "Vita3K datos", "ux0", "app", j.ID, "thumbnail", "save_icon_99.png"): o,
+				filepath.Join(dir, "esperado", j.ID+"suelto.jp"): o, filepath.Join(dir, "esperado", j.ID+"suelto.es"): es, filepath.Join(dir, "web", "p", p): x} {
+				os.MkdirAll(filepath.Dir(f), 0o755)
+				if os.WriteFile(f, b, 0o644) != nil {
+					panic(f)
+				}
+			}
+			j.Sueltos = []n.Archivo{{Nombre: a, Original: hu(o)}}
+			if i == 3 {
+				g := j.Archivos[0]
+				j.Versiones = []n.Version{{Nombre: "Prueba", Canal: n.Estable, Archivos: []n.Cambio{{Nombre: g.Nombre, Resultado: g.Resultado, Parche: g.Parche}}}}
+			}
+			j.Versiones[0].Sueltos = []n.Cambio{{Nombre: a, Resultado: hu(es), Parche: n.Parche{Huella: hu(x), Nombre: p, URL: url + "p/" + p}}}
+		}
 		c.Juegos = append(c.Juegos, j)
 	}
 	b, _ := json.MarshalIndent(c, "", "  ")

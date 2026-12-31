@@ -26,6 +26,9 @@ type Archivo struct {
 	Parche     Parche   `json:"parche"`
 	AMano      Huella   `json:"a-mano,omitzero"`
 	Anteriores []Huella `json:"anteriores,omitempty"`
+	// Suelto: no está en data, sino donde diga Nombre, dentro de la carpeta del juego.
+	// Si no se puede cambiar, se avisa y lo demás sigue.
+	Suelto bool `json:"suelto,omitempty"`
 }
 
 // Juego lleva en Version y Archivos la versión recomendada, que es lo único que
@@ -40,6 +43,7 @@ type Juego struct {
 	Version    string    `json:"version,omitempty"`
 	Archivos   []Archivo `json:"archivos,omitempty"`
 	Versiones  []Version `json:"versiones,omitempty"`
+	Sueltos    []Archivo `json:"sueltos,omitempty"` // al leer el catálogo pasan a Archivos
 }
 
 type Catalogo struct {
@@ -57,6 +61,7 @@ var plataformas = map[string]*regexp.Regexp{
 var Origen = "https://github.com/liln0e/diabolik-lovers-translations/releases/download/"
 
 var (
+	reSuelto  = regexp.MustCompile(`^([A-Za-z0-9_-]{1,40}/){0,4}[A-Za-z0-9_-]{1,40}\.[a-z0-9]{1,5}$`)
 	reCpk     = regexp.MustCompile(`^[A-Z0-9_]{1,40}\.cpk$`)
 	reParche  = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,99}\.xdelta$`)
 	reAnuncio = regexp.MustCompile(`^[a-z][a-z-]{0,39}$`)
@@ -69,6 +74,27 @@ func (h Huella) bien() bool { return h.Bytes > 0 && h.Bytes < 1<<33 && reSHA.Mat
 func (p Parche) bien(sinDireccion bool) bool {
 	return p.Huella.bien() && reParche.MatchString(p.Nombre) &&
 		(p.URL == "" && sinDireccion || strings.HasPrefix(p.URL, Origen) && !strings.Contains(p.URL, ".."))
+}
+
+// Los .cpk van siempre en Archivos, y la licencia del juego no se toca.
+func sueltoBien(n string) bool {
+	m := strings.ToLower(n)
+	return reSuelto.MatchString(n) && !strings.HasSuffix(m, ".cpk") && !strings.HasPrefix(m, "sce_sys/package/")
+}
+
+// quieto dice si la versión elegida deja este archivo como el original.
+func (a *Archivo) quieto() bool { return a.Suelto && a.Resultado == a.Original }
+
+func (a *Archivo) bien() bool {
+	if a.Suelto && !sueltoBien(a.Nombre) || !a.Suelto && !reCpk.MatchString(a.Nombre) {
+		return false
+	}
+	for _, h := range a.Anteriores {
+		if !h.bien() {
+			return false
+		}
+	}
+	return a.Original.bien() && a.Resultado.bien() && (a.Parche.bien(true) || a.quieto() && a.Parche == Parche{}) && (a.AMano == Huella{} || a.AMano.bien())
 }
 
 // LeerCatalogo rechaza cualquier dato raro: el catálogo puede venir de internet.
@@ -97,17 +123,16 @@ func LeerCatalogo(b []byte) (*Catalogo, error) {
 			return nil, mal
 		}
 		ids[j.ID] = true
+		for _, a := range j.Sueltos {
+			j.Archivos = append(j.Archivos, Archivo{Nombre: a.Nombre, Original: a.Original, Resultado: a.Original, Suelto: true})
+		}
+		j.Sueltos = nil
 		nombres := map[string]bool{}
 		for _, a := range j.Archivos {
-			if !reCpk.MatchString(a.Nombre) || nombres[a.Nombre] || !a.Original.bien() || !a.Resultado.bien() || !a.Parche.bien(true) || a.AMano != (Huella{}) && !a.AMano.bien() {
+			if n := strings.ToLower(a.Nombre); nombres[n] || !a.bien() {
 				return nil, mal
 			}
-			nombres[a.Nombre] = true
-			for _, h := range a.Anteriores {
-				if !h.bien() {
-					return nil, mal
-				}
-			}
+			nombres[strings.ToLower(a.Nombre)] = true
 		}
 		if !j.ordenar() {
 			return nil, mal

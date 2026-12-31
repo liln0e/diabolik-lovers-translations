@@ -12,6 +12,7 @@ type Version struct {
 	Canal    string   `json:"canal"`
 	Idioma   string   `json:"idioma,omitempty"` // vacío, castellano
 	Archivos []Cambio `json:"archivos"`
+	Sueltos  []Cambio `json:"sueltos,omitempty"` // los launchers anteriores al 1.1.1 no los ven
 }
 
 // Cambio es lo que una versión hace con un archivo del juego. El original está en Archivo.
@@ -45,7 +46,9 @@ func (j *Juego) ordenar() bool {
 			v.Canal = Pre
 		}
 		for _, a := range j.Archivos {
-			v.Archivos = append(v.Archivos, Cambio{Nombre: a.Nombre, Resultado: a.Resultado, Parche: a.Parche})
+			if !a.Suelto {
+				v.Archivos = append(v.Archivos, Cambio{Nombre: a.Nombre, Resultado: a.Resultado, Parche: a.Parche})
+			}
 		}
 		j.Versiones = []Version{v}
 		return true
@@ -63,28 +66,44 @@ func (j *Juego) ordenar() bool {
 				return false
 			}
 		}
+		for i, c := range v.Sueltos {
+			es := func(x Cambio) bool { return x.Nombre == c.Nombre }
+			if !slices.ContainsFunc(j.Archivos, func(a Archivo) bool { return a.Suelto && a.Nombre == c.Nombre }) || slices.ContainsFunc(v.Sueltos[:i], es) ||
+				!c.Resultado.bien() || !c.Parche.bien(true) || c.AMano != (Huella{}) && !c.AMano.bien() {
+				return false
+			}
+		}
 	}
 	j.Versiones = slices.DeleteFunc(slices.Clone(j.Versiones), func(v Version) bool { return !j.mismos(&v) })
 	return len(j.Versiones) > 0
 }
 
 func (j *Juego) mismos(v *Version) bool {
+	n := 0
 	for i := range j.Archivos {
-		if v.cambio(j.Archivos[i].Nombre) == nil {
+		if j.Archivos[i].Suelto {
+			continue
+		}
+		if n++; v.cambio(j.Archivos[i].Nombre) == nil {
 			return false
 		}
 	}
-	return len(v.Archivos) == len(j.Archivos)
+	return len(v.Archivos) == n
 }
 
 func (v *Version) cambio(archivo string) *Cambio {
-	for i := range v.Archivos {
-		if v.Archivos[i].Nombre == archivo {
-			return &v.Archivos[i]
+	for _, l := range [][]Cambio{v.Archivos, v.Sueltos} {
+		for i := range l {
+			if l[i].Nombre == archivo {
+				return &l[i]
+			}
 		}
 	}
 	return nil
 }
+
+// Todos son los cambios de la versión, con los archivos sueltos detrás.
+func (v *Version) Todos() []Cambio { return slices.Concat(v.Archivos, v.Sueltos) }
 
 func (v *Version) EnLinea() bool {
 	return !slices.ContainsFunc(v.Archivos, func(c Cambio) bool { return c.Parche.URL == "" })
@@ -140,6 +159,9 @@ func (j *Juego) Con(v *Version) *Juego {
 	k.Version, k.Versiones, k.Archivos = v.Nombre, nil, nil
 	for _, a := range j.Archivos {
 		c := v.cambio(a.Nombre)
+		if c == nil { // un archivo suelto que esta versión no cambia
+			c = &Cambio{Resultado: a.Original}
+		}
 		otras := []Huella{}
 		mete := func(h Huella) {
 			if h != c.Resultado && h != a.Original && !slices.Contains(otras, h) {
@@ -148,12 +170,14 @@ func (j *Juego) Con(v *Version) *Juego {
 		}
 		mete(a.Resultado)
 		for i := range j.Versiones {
-			mete(j.Versiones[i].cambio(a.Nombre).Resultado)
+			if x := j.Versiones[i].cambio(a.Nombre); x != nil {
+				mete(x.Resultado)
+			}
 		}
 		for _, h := range a.Anteriores {
 			mete(h)
 		}
-		k.Archivos = append(k.Archivos, Archivo{Nombre: a.Nombre, Original: a.Original, Resultado: c.Resultado, Parche: c.Parche, AMano: c.AMano, Anteriores: otras})
+		k.Archivos = append(k.Archivos, Archivo{Nombre: a.Nombre, Original: a.Original, Resultado: c.Resultado, Parche: c.Parche, AMano: c.AMano, Anteriores: otras, Suelto: a.Suelto})
 	}
 	return &k
 }
@@ -163,7 +187,7 @@ func (j *Juego) Puesta(data string) *Version {
 	for i := range j.Versiones {
 		v := &j.Versiones[i]
 		m := Motor{Juego: j.Con(v), Data: data}
-		if e, _ := m.Mirar(); e == Castellano {
+		if e, _ := m.principales(); e == Castellano {
 			return v
 		}
 	}

@@ -53,6 +53,7 @@ type Motor struct {
 	Parche          func(ctx context.Context, p Parche, avance func(int64)) (string, error)
 	EmuladorAbierto func() bool
 	Libre           func(dir string) int64
+	Nota            string // lo que no se ha podido cambiar aunque el juego esté listo
 }
 
 func tam(f string) int64 {
@@ -63,7 +64,19 @@ func tam(f string) int64 {
 	return i.Size()
 }
 
-func (m *Motor) ruta(a *Archivo) string { return filepath.Join(m.Data, a.Nombre) }
+func (m *Motor) ruta(a *Archivo) string {
+	if a.Suelto {
+		return filepath.Join(filepath.Dir(m.Data), filepath.FromSlash(a.Nombre))
+	}
+	return filepath.Join(m.Data, a.Nombre)
+}
+
+func (m *Motor) anota(a *Archivo, porque string) {
+	if m.Nota == "" {
+		m.Nota = "El juego está listo, pero hay algo que se queda como estaba:"
+	}
+	m.Nota += "\n\n" + a.Nombre + ": " + porque
+}
 
 func (m *Motor) avance(paso string, pct float64) {
 	if m.Avance != nil {
@@ -145,10 +158,35 @@ func juntar(l []Estado) Estado {
 
 // Mirar dice cómo está el juego y si se podría volver al japonés.
 func (m *Motor) Mirar() (e Estado, originales bool) {
+	e, originales = m.principales()
+	for i := range m.Juego.Archivos {
+		if a := &m.Juego.Archivos[i]; e == Castellano && a.Suelto && m.pendiente(a) {
+			e = AMedias
+		}
+	}
+	return
+}
+
+// pendiente dice si a un archivo suelto le falta un cambio que se puede hacer.
+func (m *Motor) pendiente(a *Archivo) bool {
+	switch m.mirar(a) {
+	case Japones:
+		return !a.quieto() && a.Parche.URL != ""
+	case Anterior:
+		return (a.quieto() || a.Parche.URL != "") && len(m.candidatos(a)) > 0
+	}
+	return false
+}
+
+// principales mira solo los .cpk.
+func (m *Motor) principales() (e Estado, originales bool) {
 	var l []Estado
 	originales = len(m.Juego.Archivos) > 0
 	for i := range m.Juego.Archivos {
 		a := &m.Juego.Archivos[i]
+		if a.Suelto {
+			continue
+		}
 		s := m.mirar(a)
 		l = append(l, s)
 		if s != Japones && len(m.candidatos(a)) == 0 {
@@ -218,6 +256,17 @@ func (m *Motor) candidatos(a *Archivo) []string {
 	if tam(mia) == a.Original.Bytes {
 		l = append(l, mia)
 	}
+	if a.Suelto { // otros archivos del juego pueden medir lo mismo: solo valen las copias con su nombre
+		base, _, _ := strings.Cut(filepath.Base(m.ruta(a)), ".")
+		d, _ := os.ReadDir(filepath.Dir(mia))
+		for _, x := range d {
+			f := filepath.Join(filepath.Dir(mia), x.Name())
+			if f != mia && f != m.ruta(a) && strings.HasPrefix(x.Name(), base) && !strings.HasSuffix(x.Name(), extParcial) && tam(f) == a.Original.Bytes {
+				l = append(l, f)
+			}
+		}
+		return l
+	}
 	usados := map[string]bool{strings.ToLower(filepath.Base(mia)): true}
 	for i := range m.Juego.Archivos {
 		usados[strings.ToLower(m.Juego.Archivos[i].Nombre)] = true
@@ -284,7 +333,7 @@ func (m *Motor) asegurar(ctx context.Context, a *Archivo, av func(int64)) (bool,
 		return true, nil
 	}
 	for _, f := range m.Elegidos {
-		if tam(f) != a.Original.Bytes {
+		if a.Suelto || tam(f) != a.Original.Bytes {
 			continue
 		}
 		if err := m.espacio(a.Original.Bytes + a.Resultado.Bytes); err != nil {
@@ -456,7 +505,7 @@ func (m *Motor) Instalar(ctx context.Context) error {
 			o.e = a.porSHA(s)
 		}
 		hecho += a.Original.Bytes
-		if o.e == Castellano {
+		if o.e == Castellano || a.quieto() && o.e != Anterior || a.Suelto && o.e == Falta {
 			hecho += a.Original.Bytes + a.Resultado.Bytes
 			continue
 		}
@@ -464,6 +513,11 @@ func (m *Motor) Instalar(ctx context.Context) error {
 			ok, err := m.asegurar(ctx, a, func(n int64) { m.avance("Comprobando el original guardado", pct(n)) })
 			if err != nil {
 				return err
+			}
+			if !ok && a.Suelto {
+				hecho += a.Original.Bytes + a.Resultado.Bytes
+				m.anota(a, "no es el original japonés y no encuentro una copia.")
+				continue
 			}
 			if !ok {
 				return aviso("Tu %s no es el japonés original de la versión 01.00: puede llevar otro parche o estar dañado. No he cambiado nada.\n\n%s", a.Nombre, m.reinstalar())
@@ -483,22 +537,38 @@ func (m *Motor) Instalar(ctx context.Context) error {
 		return err
 	}
 	var bajado int64
+	var van []*obra
 	for _, o := range obras {
+		if o.a.quieto() {
+			van = append(van, o)
+			continue
+		}
 		var err error
 		o.parche, err = m.Parche(ctx, o.a.Parche, func(n int64) {
 			m.avance("Descargando el parche", 5*float64(bajado+n)/float64(baja))
 		})
 		if err != nil {
-			return err
+			if !o.a.Suelto || ctx.Err() != nil {
+				return err
+			}
+			m.anota(o.a, "no he podido conseguir su parche. Prueba otra vez más tarde.")
+			hecho += o.a.Resultado.Bytes
+			continue
 		}
 		bajado += o.a.Parche.Bytes
+		van = append(van, o)
 	}
+	obras = van
 	defer func() {
 		for _, o := range obras {
 			borrar(m.ruta(o.a) + extParcial)
 		}
 	}()
 	for _, o := range obras {
+		if o.a.quieto() {
+			hecho += o.a.Resultado.Bytes
+			continue
+		}
 		if err := m.crear(ctx, o.a, o.fuente, o.parche, func(n int64) { m.avance("Creando la versión en castellano", pct(n)) }); err != nil {
 			return err
 		}
@@ -531,7 +601,11 @@ func (m *Motor) Instalar(ctx context.Context) error {
 					sobra = append(sobra, v)
 				}
 			}
-			if err := c.mover(f+extParcial, f); err != nil {
+			nuevo := f + extParcial
+			if o.a.quieto() {
+				nuevo = f + extOriginal
+			}
+			if err := c.mover(nuevo, f); err != nil {
 				return err
 			}
 		}
@@ -614,11 +688,18 @@ func (m *Motor) Restaurar(ctx context.Context) error {
 			e = a.porSHA(s)
 		}
 		hecho += a.Original.Bytes
-		if e != Japones {
+		if e != Japones && !(a.Suelto && e == Falta) {
 			habia := tam(m.ruta(a)+extOriginal) >= 0
 			ok, err := m.asegurar(ctx, a, func(n int64) { m.avance("Comprobando el original guardado", pct(n)) })
 			if err != nil {
 				return err
+			}
+			if !ok && a.Suelto {
+				if e != Desconocido {
+					m.anota(a, "no encuentro el original japonés guardado.")
+				}
+				hecho += a.Original.Bytes
+				continue
 			}
 			if !ok && habia {
 				return aviso("El original guardado está dañado, así que no lo he usado. El juego sigue como estaba.")

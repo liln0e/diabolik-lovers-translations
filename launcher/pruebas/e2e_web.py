@@ -13,7 +13,16 @@ srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, dir
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{srv.server_port}/index.html"
 cat = json.loads((D / "web/catalogo.json").read_text("utf-8"))["juegos"]
-LEE = """async([id,n])=>{let d=await navigator.storage.getDirectory();for(const x of ['ux0','app',id,'data'])d=await d.getDirectoryHandle(x);
+# La ruta de cada archivo dentro del juego, y su huella con cada versión.
+def rutas(j): return ["data/" + a["nombre"] for a in j["archivos"]] + [a["nombre"] for a in j.get("sueltos", [])]
+def quiere(j, k=None):
+    """k: índice de versión; sin él, el original."""
+    r = {"data/" + a["nombre"]: a["original"]["sha256"] for a in j["archivos"]} | {a["nombre"]: a["original"]["sha256"] for a in j.get("sueltos", [])}
+    if k is None: return r
+    v = j["versiones"][k] if j.get("versiones") else j
+    return r | {"data/" + a["nombre"]: a["resultado"]["sha256"] for a in v["archivos"]} | ({a["nombre"]: a["resultado"]["sha256"] for a in v.get("sueltos", [])} if j.get("versiones") else {})
+def estable(j): return next((i for i, v in enumerate(j.get("versiones", [])) if v["canal"] == "estable"), 0)
+LEE = """async([id,n])=>{let d=await navigator.storage.getDirectory();const p=n.split('/');n=p.pop();for(const x of ['ux0','app',id,...p])d=await d.getDirectoryHandle(x);
  const f=await(await d.getFileHandle(n)).getFile();return [...new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer()))].map(b=>b.toString(16).padStart(2,'0')).join('')}"""
 with sync_playwright() as w:
     b = getattr(w, nav).launch_persistent_context(tempfile.mkdtemp(), channel=canal, viewport={"width": 1120, "height": 860}, accept_downloads=True); g = b.pages[0]
@@ -21,21 +30,23 @@ with sync_playwright() as w:
     t = time.time(); g.on("console", lambda m: print(m.type, m.text)); g.on("pageerror", lambda e: print(e))
     if nav == "chromium":
         g.goto(url)
-        g.evaluate("""async l=>{const r=await navigator.storage.getDirectory();for(const [id,n] of l){let d=r;for(const x of ['ux0','app',id,'data'])d=await d.getDirectoryHandle(x,{create:true});
-          const w=await(await d.getFileHandle(n,{create:true})).createWritable();await(await fetch(`datos/ux0/app/${id}/data/${n}`)).body.pipeTo(w)}
-          window.showDirectoryPicker=async()=>r;FileSystemHandle.prototype.requestPermission=async()=>'granted'}""", [[j["id"], a["nombre"]] for j in cat for a in j["archivos"]])
+        g.evaluate("""async l=>{const r=await navigator.storage.getDirectory();for(let [id,n] of l){let d=r;const p=n.split('/');n=p.pop();for(const x of ['ux0','app',id,...p])d=await d.getDirectoryHandle(x,{create:true});
+          const w=await(await d.getFileHandle(n,{create:true})).createWritable();await(await fetch(`datos/ux0/app/${id}/${p.join('/')}/${n}`)).body.pipeTo(w)}
+          window.showDirectoryPicker=async()=>r;FileSystemHandle.prototype.requestPermission=async()=>'granted'}""", [[j["id"], a] for j in cat for a in rutas(j)])
+        def esta(j, k=None):
+            for n, h in quiere(j, k).items(): assert g.evaluate(LEE, [j["id"], n]) == h, (j["id"], n, k)
         g.click("#elegir"); expect(g.get_by_text("En japonés", exact=True)).to_have_count(6)
         for accion, fin, v in (("Instalar ", "¡Listo, en castellano!", "resultado"), ("Volver al japonés en ", "Vuelve a estar en japonés", "original")):
             for j in cat:
                 g.get_by_role("button", name=accion + j["nombre"]).click()
                 expect(g.locator("#titulo")).to_have_text(fin, timeout=60000)
-                for a in j["archivos"]: assert g.evaluate(LEE, [j["id"], a["nombre"]]) == a[v]["sha256"], (j["id"], a["nombre"], v)
+                esta(j, estable(j) if v == "resultado" else None)
                 g.get_by_role("button", name="Vale").click()
             if v == "resultado":                               # otra versión del juego 2, y vuelta a la estable
                 for que, boton, k in (("pruebas", "Actualizar", 0), ("", "Cambiar", 1)):
                     c = g.locator(".juego").nth(1); c.locator("select").select_option(que); c.get_by_role("button", name=boton).click()
                     expect(g.locator("#titulo")).to_have_text(fin, timeout=60000)
-                    x = cat[1]["versiones"][k]["archivos"][0]; assert g.evaluate(LEE, [cat[1]["id"], x["nombre"]]) == x["resultado"]["sha256"], que
+                    esta(cat[1], k)
                     g.get_by_role("button", name="Vale").click()
     # un .xdelta propio de una versión que ya no se descarga; uno que no se conoce no se usa. Después, aviso de versión nueva
     g.goto(url); uno = cat[0]; sel = g.locator(".juego").first.locator("select")
@@ -67,7 +78,7 @@ with sync_playwright() as w:
                 zipfile.ZIP64_LIMIT = 1000 if modo == "zip64" else (1 << 31) - 1
                 with zipfile.ZipFile(z, "w", 0 if modo == "zip64" else modo) as q:
                     q.writestr(j["id"] + "/sce_sys/param.sfo", "param")
-                    for f in entran: q.write(f, f'{j["id"]}/data/{pathlib.Path(f).name}')
+                    for n in rutas(j): q.write(base / n, f'{j["id"]}/{n}')
                     q.writestr(j["id"] + "/data/ñ.txt", "fin")
                 entran = [str(z)]
             baja = []; g.on("download", baja.append)
@@ -75,7 +86,8 @@ with sync_playwright() as w:
             c.value.set_files(entran)
             expect(g.locator("#titulo")).to_have_text("¡Listo, en castellano!", timeout=60000)
             g.wait_for_timeout(500); g.remove_listener("download", baja.append)
-            bien = {a["nombre"]: a["resultado"]["sha256"] for a in j["archivos"]}
+            bien = {n.split("/")[-1]: h for n, h in quiere(j, estable(j)).items() if modo != "cpk" or n.startswith("data/")}
+            if j["id"] == "PCSG99904": expect(g.locator("#cuerpo")).to_contain_text("fuera de los .cpk") if modo == "cpk" else expect(g.locator("#cuerpo")).not_to_contain_text("se queda como estaba")
             if modo == "cpk": sale = {x.suggested_filename: pathlib.Path(x.path()).read_bytes() for x in baja}
             else:
                 assert [x.suggested_filename for x in baja] == [j["id"] + "-castellano.zip"]

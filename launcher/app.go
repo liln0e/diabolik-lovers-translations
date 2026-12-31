@@ -173,6 +173,10 @@ func mirarVersiones(w *vistaJuego, j *nucleo.Juego, quiere string) {
 	switch w.Estado {
 	case nucleo.Castellano:
 		w.Puesta = v.Nombre
+	case nucleo.AMedias:
+		if p := j.Puesta(w.Rutas[0]); p != nil { // solo le faltan archivos sueltos
+			w.Puesta = p.Nombre
+		}
 	case nucleo.Anterior:
 		if p := j.Puesta(w.Rutas[0]); p != nil {
 			w.Puesta = p.Nombre
@@ -324,8 +328,7 @@ func (a *app) trabajar(id, accion string, admin bool) resultado {
 	if admin && puedeElevar {
 		return a.conPermiso(ctx, m, accion)
 	}
-	err = hacer(ctx, m, accion)
-	return contar(err)
+	return contarDe(m, hacer(ctx, m, accion))
 }
 
 // elegirVersion guarda qué versión quiere la persona en un juego.
@@ -354,7 +357,7 @@ func (a *app) parcheElegido(id, f string) resultado {
 	for i := range c.Juegos {
 		j := &c.Juegos[i]
 		for _, v := range j.Versiones {
-			for _, x := range v.Archivos {
+			for _, x := range v.Todos() {
 				if h == "" || h != x.Parche.SHA256 && h != x.AMano.SHA256 {
 					continue
 				}
@@ -453,6 +456,14 @@ func (a *app) visualCpp(callar bool) resultado {
 		return resultado{Bien: true, Texto: "Ya está. Reinicia Windows antes de abrir Vita3K."}
 	}
 	return resultado{Bien: true, Texto: "Ya está. Vita3K ya tiene lo que necesita."}
+}
+
+func contarDe(m *nucleo.Motor, err error) resultado {
+	r := contar(err)
+	if r.Bien {
+		r.Texto = m.Nota
+	}
+	return r
 }
 
 func contar(err error) resultado {
@@ -651,7 +662,7 @@ func (a *app) listar(dir, id string, parches bool) lista {
 			}
 		} else if j != nil {
 			for _, y := range j.Archivos {
-				if i.Size() == y.Original.Bytes {
+				if !y.Suelto && i.Size() == y.Original.Bytes {
 					l.Archivos = append(l.Archivos, x.Name())
 					break
 				}

@@ -39,8 +39,12 @@ func (a *app) conPermiso(ctx context.Context, m *nucleo.Motor, accion string) re
 	if accion == "instalar" { // se descarga sin permisos especiales
 		for i := range m.Juego.Archivos {
 			x := &m.Juego.Archivos[i]
+			if x.Parche.Nombre == "" { // un archivo suelto que esta versión no cambia
+				e.Parches = append(e.Parches, "")
+				continue
+			}
 			f, err := conseguir(ctx, x, func(n int64) { m.Avance("Descargando el parche", int(5*n/x.Parche.Bytes)) })
-			if err != nil {
+			if err != nil && (!x.Suelto || ctx.Err() != nil) {
 				return contar(err)
 			}
 			e.Parches = append(e.Parches, f)
@@ -174,7 +178,7 @@ func ayudante(dir string) int {
 			}
 			return "", nucleo.Aviso{Texto: "Falta el archivo del parche. Prueba otra vez."}
 		}}
-	r := contar(hacer(ctx, m, e.Accion))
+	r := contarDe(m, hacer(ctx, m, e.Accion))
 	close(pasos)
 	<-acaba
 	r.Admin = false

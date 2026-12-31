@@ -39,7 +39,7 @@ func huellasDe(c *nucleo.Catalogo) map[int64][]nucleo.Huella {
 	h := map[int64][]nucleo.Huella{}
 	for _, j := range c.Juegos {
 		for _, v := range j.Versiones {
-			for _, a := range v.Archivos {
+			for _, a := range v.Todos() {
 				h[a.Parche.Bytes] = append(h[a.Parche.Bytes], a.Parche.Huella)
 				if a.AMano.Bytes > 0 {
 					h[a.AMano.Bytes] = append(h[a.AMano.Bytes], a.AMano)

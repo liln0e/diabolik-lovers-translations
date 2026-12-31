@@ -17,6 +17,10 @@ datos = D / "Vita3K datos"
 def igual(j, a, v):
     x = datos / "ux0/app" / j / "data" / a
     assert hashlib.sha256(x.read_bytes()).digest() == hashlib.sha256((D / "esperado" / f"{j}{a}.{v}").read_bytes()).digest(), (j, a, v)
+def suelto(j, v):
+    x = datos / "ux0/app" / j / "thumbnail"
+    assert (x / "save_icon_99.png").read_bytes() == (D / "esperado" / f"{j}suelto.{v}").read_bytes(), (j, v)
+    assert (x / "save_icon_99.png.japones").exists() == (v == "es") and len(list(x.iterdir())) == 1 + (v == "es"), list(x.iterdir())
 JUEGOS = {f"PCSG9990{i}": ["GAME.cpk"] for i in range(1, 5)} | {"PCSG99905": ["GAME.cpk", "STORY.cpk", "SYSTEM.cpk"], "PCSG99906": ["STORY.cpk", "SYSTEM.cpk"]}
 NOMBRES = ["Haunted Dark Bridal", "More, Blood", "Vandead Carnival", "Dark Fate", "Lunatic Parade", "Lost Eden"]
 # Casa de mentira: ni lee ni toca los ajustes y descargas de verdad.
@@ -52,7 +56,18 @@ try:
             for a in l: igual(j, a, "es")
             if fotos and i == 0: g.screenshot(path=fotos / "listo.png")
             g.get_by_role("button", name="Vale").click()
-        expect(g.get_by_text("En castellano", exact=True)).to_have_count(6)
+        expect(g.get_by_text("En castellano", exact=True)).to_have_count(6); suelto("PCSG99902", "jp"); suelto("PCSG99904", "es")
+        # quien puso la traducción con un launcher anterior solo tiene el .cpk: se le ofrece terminar
+        c = g.locator(".juego").nth(3); x = datos / "ux0/app/PCSG99904/thumbnail/save_icon_99.png"; os.replace(str(x) + ".japones", x); g.reload()
+        expect(c.get_by_text("Instalación a medias")).to_be_visible(); expect(c.get_by_text("Tienes la Prueba")).to_be_visible(); c.get_by_role("button", name="Terminar").click()
+        expect(g.locator("#titulo")).to_have_text("¡Listo, en castellano!"); suelto("PCSG99904", "es"); g.get_by_role("button", name="Vale").click()
+        # un dibujo que no es el original se respeta y se avisa
+        os.remove(str(x) + ".japones"); x.write_bytes(b"mio"); (datos / "ux0/app/PCSG99904/data/GAME.cpk").write_bytes(b"x"); g.reload(); c.get_by_role("button", name="Instalar").click()
+        expect(g.locator("#titulo")).to_have_text("¡Listo, en castellano!", timeout=60000); expect(g.locator("#cuerpo")).to_contain_text("thumbnail/save_icon_99.png: no es el original japonés")
+        if fotos: g.screenshot(path=fotos / "nota.png")
+        assert x.read_bytes() == b"mio"; g.get_by_role("button", name="Vale").click(); [y.unlink() for y in (datos / "ux0/app/PCSG99904/data").glob("*.anterior*")]
+        shutil.copy(D / "esperado/PCSG99904suelto.jp", x); g.reload(); c.get_by_role("button", name="Terminar").click()
+        expect(g.locator("#titulo")).to_have_text("¡Listo, en castellano!"); suelto("PCSG99904", "es"); g.get_by_role("button", name="Vale").click(); expect(g.get_by_text("En castellano", exact=True)).to_have_count(6)
         if fotos:
             g.screenshot(path=fotos / "castellano.png", full_page=True)
             g.set_viewport_size({"width": 390, "height": 800}); g.screenshot(path=fotos / "estrecho.png")
@@ -79,7 +94,7 @@ try:
         def suyo(f):
             elige(0, "*"); g.wait_for_selector(".lista li"); g.fill(".sitio input", str(D / "guardados")); g.press(".sitio input", "Enter"); g.get_by_role("button", name=f"Usar {f}").click()
         suyo("mi parche (1).xdelta"); g.locator("#botones").get_by_role("button", name="Ahora no").click(); expect(g.get_by_role("option", name="Tu archivo (.xdelta): Vieja")).to_have_count(1); cambia(0, "Cambiar", "otra", "Tienes la Vieja")
-        elige(1, "pruebas"); expect(g.get_by_text("Hay traducción nueva. ")).to_be_visible(); cambia(1, "Actualizar", "otra", "Tienes la Beta")
+        elige(1, "pruebas"); expect(g.get_by_text("Hay traducción nueva. ")).to_be_visible(); cambia(1, "Actualizar", "otra", "Tienes la Beta"); suelto("PCSG99902", "es")
         elige(1, ""); expect(g.get_by_text("Tienes una más nueva")).to_be_visible()
         elige(0, "pruebas"); expect(g.locator("#novedades").get_by_role("button", name="Actualizar el juego")).to_be_visible()
         if fotos: g.screenshot(path=fotos / "versiones.png", full_page=True)
@@ -89,7 +104,7 @@ try:
         g.get_by_role("button", name="Usar mi parche (1).xdelta").click(); expect(g.locator("#titulo")).to_have_text("Parche reconocido")
         g.locator("#botones").get_by_role("button", name="Ahora no").click(); expect(g.get_by_label("Versión de la traducción de " + NOMBRES[0])).to_have_value("Vieja")
         # con dos atrasados, un solo botón los actualiza
-        elige(0, "pruebas"); elige(1, ""); cambia(1, "Cambiar", "es", "Tienes la Prueba"); elige(1, "pruebas")
+        elige(0, "pruebas"); elige(1, ""); cambia(1, "Cambiar", "es", "Tienes la Prueba"); suelto("PCSG99902", "jp"); elige(1, "pruebas")
         g.get_by_role("button", name="Actualizar los 2 juegos").click(); expect(g.locator("#titulo")).to_have_text("¡Listo, al día!", timeout=60000)
         igual("PCSG99901", "GAME.cpk", "es"); igual("PCSG99902", "GAME.cpk", "otra"); g.get_by_role("button", name="Vale").click()
         # Visual C++, solo en Windows: avisa, no abre una descarga dañada y se puede dejar para otro día
@@ -116,7 +131,7 @@ try:
             expect(g.locator("#titulo")).to_have_text("Vuelve a estar en japonés", timeout=60000)
             for a in l: igual(j, a, "jp")
             g.get_by_role("button", name="Vale").click()
-        expect(g.get_by_text("En japonés", exact=True)).to_have_count(6)
+        expect(g.get_by_text("En japonés", exact=True)).to_have_count(6); suelto("PCSG99902", "jp"); suelto("PCSG99904", "jp")
         assert not fallos, fallos
         b.close()
     t = time.time()

@@ -332,3 +332,113 @@ func TestCatalogo(t *testing.T) {
 		t.Fatal("una plataforma futura no debe estropear el catálogo", err)
 	}
 }
+
+// Un archivo suelto se pone y se quita con el juego, y si no se puede cambiar no estorba.
+func TestSueltos(t *testing.T) {
+	const n = "thumbnail/save_icon_99.png"
+	nuevo := func(quieto bool) (*mundo, string, []byte, []byte) {
+		w := monta(t, "PCSG00476", "GAME.cpk")
+		jp, cola := bytes.Repeat([]byte("mini"), 900), []byte("Partida nueva")
+		es, x := append(append([]byte{}, jp...), cola...), delta(jp, cola)
+		f := filepath.Join(filepath.Dir(w.m.Data), "thumbnail", "save_icon_99.png")
+		os.MkdirAll(filepath.Dir(f), 0o755)
+		os.WriteFile(f, jp, 0o644)
+		os.WriteFile(filepath.Join(filepath.Dir(f), "save_icon_01.png"), jp, 0o644) // igual y con otro nombre: no se toca
+		os.WriteFile(filepath.Join(w.par, "mini.xdelta"), x, 0o644)
+		a := Archivo{Nombre: n, Suelto: true, Original: hu(jp), Resultado: hu(es), Parche: Parche{Huella: hu(x), Nombre: "mini.xdelta", URL: Origen + "v/mini.xdelta"}}
+		if quieto {
+			a.Resultado, a.Parche, a.Anteriores = a.Original, Parche{}, []Huella{hu(es)}
+		}
+		w.m.Juego.Archivos = append(w.m.Juego.Archivos, a)
+		return w, f, jp, es
+	}
+	hay := func(f string, b []byte) {
+		t.Helper()
+		if g, _ := os.ReadFile(f); !bytes.Equal(g, b) {
+			t.Fatal("no es lo esperado: " + f)
+		}
+	}
+	w, f, jp, es := nuevo(false)
+	w.estado(Japones)
+	w.bien(w.m.Instalar(bg))
+	w.es_(w.es, "instalar")
+	hay(f, es)
+	hay(f+extOriginal, jp)
+	hay(filepath.Join(filepath.Dir(f), "save_icon_01.png"), jp)
+	w.estado(Castellano)
+	// Quien solo tiene el .cpk puesto termina lo que falta.
+	os.Remove(f)
+	os.Rename(f+extOriginal, f)
+	w.estado(AMedias)
+	w.bien(w.m.Instalar(bg))
+	hay(f, es)
+	w.bien(w.m.Restaurar(bg))
+	hay(f, jp)
+	w.estado(Japones)
+	if l, _ := os.ReadDir(filepath.Dir(f)); len(l) != 2 || w.m.Nota != "" {
+		t.Fatal(l, w.m.Nota)
+	}
+	// Uno distinto se respeta y se avisa. Sin él o sin su parche, el juego se instala igual.
+	os.WriteFile(f, []byte("mío"), 0o644)
+	w.bien(w.m.Instalar(bg))
+	hay(f, []byte("mío"))
+	w.estado(Castellano)
+	if !strings.Contains(w.m.Nota, n) {
+		t.Fatal(w.m.Nota)
+	}
+	w.bien(w.m.Restaurar(bg))
+	hay(f, []byte("mío"))
+	os.Remove(f)
+	w.bien(w.m.Instalar(bg))
+	w.estado(Castellano)
+	w, f, jp, _ = nuevo(false)
+	p := w.m.Parche
+	w.m.Parche = func(c context.Context, x Parche, av func(int64)) (string, error) {
+		if x.Nombre == "mini.xdelta" {
+			return "", aviso("sin red")
+		}
+		return p(c, x, av)
+	}
+	w.bien(w.m.Instalar(bg))
+	w.es_(w.es, "sin red")
+	hay(f, jp)
+	w.estado(AMedias)
+	// Una versión que no lo cambia lo devuelve al original.
+	w, f, jp, es = nuevo(true)
+	w.bien(w.m.Instalar(bg))
+	hay(f, jp)
+	w.estado(Castellano)
+	os.Rename(f, f+extOriginal)
+	os.WriteFile(f, es, 0o644)
+	w.estado(AMedias)
+	w.bien(w.m.Instalar(bg))
+	hay(f, jp)
+	w.estado(Castellano)
+}
+
+func TestCatalogoSueltos(t *testing.T) {
+	h := `"bytes":5,"sha256":"` + strings.Repeat("a", 64) + `"`
+	r := `"bytes":6,"sha256":"` + strings.Repeat("b", 64) + `"`
+	c := func(n string) string { return `{"nombre":"` + n + `","resultado":{` + r + `},"parche":{` + r + `,"nombre":"x.xdelta","url":"` + Origen + `x/x.xdelta"}}` }
+	cat := func(base, n string) string {
+		g := `{"nombre":"GAME.cpk","original":{` + h + `},` + c("GAME.cpk")[len(`{"nombre":"GAME.cpk",`):]
+		return `{"formato":1,"juegos":[{"numero":2,"plataforma":"vita3k","id":"PCSG00476","nombre":"X","version":"2","archivos":[` + g + `],"sueltos":[{"nombre":"` + base + `","original":{` + h + `}}],
+		"versiones":[{"nombre":"2","canal":"pre","archivos":[` + c("GAME.cpk") + `],"sueltos":[` + c(n) + `]},{"nombre":"1","canal":"pre","archivos":[` + c("GAME.cpk") + `]}]}]}`
+	}
+	k, err := LeerCatalogo([]byte(cat("thumbnail/a.png", "thumbnail/a.png")))
+	if err != nil {
+		t.Fatal(err)
+	}
+	j := k.Juego("PCSG00476")
+	if a := j.Con(j.Elegir("2")).Archivos[1]; !a.Suelto || a.quieto() || a.Parche.Nombre == "" {
+		t.Fatal(a)
+	}
+	if a := j.Con(j.Elegir("1")).Archivos[1]; !a.quieto() || len(a.Anteriores) != 1 {
+		t.Fatal(a)
+	}
+	for _, x := range [][2]string{{"../a.png", "../a.png"}, {"/a.png", "/a.png"}, {"a/../../b.png", "a/../../b.png"}, {`a\\b.png`, `a\\b.png`}, {"data/GAME.cpk", "data/GAME.cpk"}, {"sce_sys/package/work.bin", "sce_sys/package/work.bin"}, {"c:/a.png", "c:/a.png"}, {"thumbnail/a.png", "thumbnail/b.png"}} {
+		if _, err := LeerCatalogo([]byte(cat(x[0], x[1]))); err == nil {
+			t.Fatal("acepta ", x)
+		}
+	}
+}
