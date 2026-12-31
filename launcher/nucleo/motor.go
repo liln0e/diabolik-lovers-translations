@@ -444,7 +444,10 @@ func (m *Motor) preparar() error {
 			}
 		}
 		if tam(f) >= 0 {
-			if err := Ocupado(f); err != nil {
+			memCerro.Lock() // si es el propio launcher el que lo está leyendo, espera
+			err := Ocupado(f)
+			memCerro.Unlock()
+			if err != nil {
 				return err
 			}
 		}
@@ -456,17 +459,24 @@ func (m *Motor) preparar() error {
 type cambios [][2]string
 
 func (c *cambios) mover(de, a string) error {
+	memCerro.Lock() // Windows no deja cambiar el nombre de un archivo que se está leyendo
+	defer memCerro.Unlock()
 	if err := os.Rename(de, a); err != nil {
 		return err
 	}
 	*c = append(*c, [2]string{de, a})
-	memCerro.Lock()
-	clear(memSHA) // dos versiones pueden coincidir en tamaño y hora
-	memCerro.Unlock()
+	for k := range memSHA { // dos versiones pueden coincidir en tamaño y hora
+		if strings.HasPrefix(k, de+"|") || strings.HasPrefix(k, a+"|") {
+			delete(memSHA, k)
+		}
+	}
 	return nil
 }
 
 func (c cambios) deshacer() {
+	memCerro.Lock()
+	defer memCerro.Unlock()
+	clear(memSHA)
 	for i := len(c) - 1; i >= 0; i-- {
 		os.Rename(c[i][1], c[i][0])
 	}

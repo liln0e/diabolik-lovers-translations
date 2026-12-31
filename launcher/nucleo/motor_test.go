@@ -442,3 +442,34 @@ func TestCatalogoSueltos(t *testing.T) {
 		}
 	}
 }
+
+// La página mira los archivos mientras se instala: eso no puede estorbar.
+func TestMirarMientrasInstala(t *testing.T) {
+	w := monta(t, "PCSG00826", tres...)
+	for i := range w.m.Juego.Archivos { // mismo tamaño que otra versión: obliga a calcular la huella
+		a := &w.m.Juego.Archivos[i]
+		a.Anteriores = []Huella{{a.Original.Bytes, strings.Repeat("0", 64)}, {a.Resultado.Bytes, strings.Repeat("1", 64)}}
+	}
+	fin, acaba := make(chan bool), make(chan bool)
+	go func() {
+		defer close(acaba)
+		for {
+			select {
+			case <-fin:
+				return
+			default:
+				memCerro.Lock()
+				clear(memSHA)
+				memCerro.Unlock()
+				(&Motor{Juego: w.m.Juego, Data: w.m.Data}).Mirar()
+			}
+		}
+	}()
+	for range 15 {
+		w.bien(w.m.Instalar(bg))
+		w.bien(w.m.Restaurar(bg))
+	}
+	close(fin)
+	<-acaba
+	w.es_(w.jp, "volver")
+}
