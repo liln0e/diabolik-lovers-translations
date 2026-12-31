@@ -312,7 +312,8 @@ Puedes usar el launcher o hacerlo a mano; el resultado es el mismo.
 3. Pulsa **Instalar**.
 
 <p align="center">
-  <img src="docs/capturas/launcher.png" alt="Ventana del launcher con los seis juegos" width="620">
+  <img src="docs/capturas/launcher.png" alt="Ventana del launcher con los siete juegos. En los tres primeros se ven las opciones de versión: estable, beta y archivo propio" width="620"><br>
+  <sub>Ejemplo con las tres opciones de versión. De momento no hay ninguna estable: todas son betas. La versión web ya tiene este selector; el launcher de ordenador lo tendrá en la próxima versión.</sub>
 </p>
 
 El launcher busca tu juego, comprueba que la copia es la correcta y guarda el
