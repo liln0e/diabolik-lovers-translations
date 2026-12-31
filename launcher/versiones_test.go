@@ -26,7 +26,7 @@ func TestCatalogoReal(t *testing.T) {
 			t.Errorf("%s: arriba está %s y se recomienda %s", j.ID, j.Version, v.Nombre)
 		}
 		for i, a := range j.Archivos {
-			if a.Resultado != k.Archivos[i].Resultado || a.Parche != k.Archivos[i].Parche {
+			if !a.Suelto && (a.Resultado != k.Archivos[i].Resultado || a.Parche != k.Archivos[i].Parche) {
 				t.Errorf("%s: %s no coincide", j.ID, a.Nombre)
 			}
 		}

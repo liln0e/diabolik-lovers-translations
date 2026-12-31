@@ -20,7 +20,10 @@ Windows, Linux y macOS, y hay una versión web para Android.
 Para compilarlo hace falta Go 1.27: `bash construir.sh`. Los parches se crean con
 `xdelta3 -e -9 -S none -A -B 1073741824`.
 
-**Añadir un juego o una versión.** Edita `web/catalogo.json`:
+**Añadir una versión.** `python version_nueva.py` la pone en el catálogo a partir de los parches y del juego japonés, y
+copia los parches a la web. Si cambian antes de publicar, se ejecuta otra vez con los nuevos. Sin argumentos explica cómo se usa.
+
+**El catálogo por dentro.** Es `web/catalogo.json`. Para añadir un juego, ponle antes su ficha a mano:
 
 - `subtitulo` lleva la consola y, si la tiene, la edición. Un juego de otra consola, sin `archivos`, sale como «Sin traducir todavía».
 - `tipo` es la etiqueta que sale junto al número: `Historia principal`, `Fandisk` o `Spin-off`.
@@ -29,6 +32,7 @@ Para compilarlo hace falta Go 1.27: `bash construir.sh`. Los parches se crean co
 - Una versión que ya no se descarga lleva la `url` vacía: solo la ve quien tenga su parche. `a-mano` es la huella del `.xdelta` normal.
 - `version` y `archivos`, arriba, repiten la versión recomendada: la estable más nueva o, si no hay, la pre-release más nueva. Es lo que leen los launchers anteriores al 1.1. `go test .` avisa si no coinciden.
 - Todas las versiones de un juego tienen que cambiar los mismos archivos. Las que no, no se ofrecen.
+- `sueltos` lleva los archivos que van fuera de los `.cpk`, como una miniatura. En el juego se pone su ruta y su original; en cada versión, su resultado y su parche. Una versión que no lo nombra lo deja en japonés. Si no se puede cambiar, el launcher avisa y el resto se instala igual. Los launchers anteriores al 1.1.1 no lo ven y ponen solo los `.cpk`.
 - Los parches con `url` van también en `docs/launcher/parches/`, que es de donde los lee la web.
 
 **Añadir otra consola.** Su `plataforma` va en `nucleo/catalogo.go`, y las carpetas de su emulador, en
