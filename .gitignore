@@ -11,3 +11,5 @@
 jp/
 en/
 trabajo/
+# La página inglesa de la web sí va al repo.
+!docs/en/

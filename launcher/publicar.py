@@ -17,7 +17,7 @@ for s, n in NOMBRES.items():
 def escribe(f, t): f.parent.mkdir(parents=True, exist_ok=True); f.write_text(t, "utf-8", newline="\n")
 escribe(R / "docs/launcher/version.json", json.dumps({"formato": 1, "version": V, "pagina": f"{REPO}/releases/tag/{T}", "archivos": archivos}, ensure_ascii=False, indent=2) + "\n")
 
-for f in ("README.md", "README.en.md", "docs/index.html", "docs/instalacion.md"):
+for f in ("README.md", "README.en.md", "docs/index.html", "docs/en/index.html", "docs/instalacion.md"):
     t = (R / f).read_text("utf-8")
     escribe(R / f, re.sub(re.escape(REPO) + r"/releases/download/[^/\s\"]+/(?=DL-castellano-(?:Windows|Linux|macOS))", BAJA, re.sub(re.escape(REPO) + r"/releases/tag/launcher-[\d.]+", f"{REPO}/releases/tag/{T}", t)))
 
