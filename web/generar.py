@@ -33,7 +33,10 @@ def pagina(idioma):
         return s.replace(".", ",") + " %" if es else s + "%"
     def a(url, texto, extra=""): return f'<a href="{url}"{extra}>{texto}</a>'
     dibujo = lambda i, c: f'<svg class="{c}" aria-hidden="true"><use href="#{i}"/></svg>'
-    marco = "".join(dibujo("esquina", f"e e{i}") for i in (1, 2, 3, 4))
+    # Un solo dibujo por marco: las dos barras y la esquina, repetida en espejo, para que las líneas encajen con cualquier zoom.
+    punta = '<g class="k"><use href="#esquina"/></g>'
+    lado = f'<rect class="b"/>{punta}<svg x="100%" overflow="visible"><g transform="scale(-1 1)">{punta}</g></svg>'
+    marco = f'<svg class="marco" aria-hidden="true">{lado}<svg y="100%" width="100%" overflow="visible"><g transform="scale(1 -1)">{lado}</g></svg></svg>'
     estrella = dibujo("estrella", "s")
     rojo = lambda url, texto: f'<a class="rojo" href="{url}">{estrella}<span>{texto}</span>{estrella}</a>'
     titulo = lambda texto, ident="": f'<h2{ident and f" id={chr(34)}{ident}{chr(34)}"}>{estrella}<span class="inicial">{texto}</span>{estrella}</h2>'
@@ -212,7 +215,7 @@ f'''<li><b>Download the launcher</b> for your system. On Android, open the {a(".
 <body>
 <svg width="0" height="0" class="oculto" aria-hidden="true">
 <symbol id="mancha" viewBox="0 0 200 200"><path d="M96 22c10-14 26-10 27 5 1 12 14 9 24 2 15-10 28 4 20 19-6 12 3 17 15 18 17 2 19 20 4 26-13 5-10 15 0 23 13 11 5 27-11 23-13-3-17 6-15 19 3 17-13 24-23 11-8-10-15-6-19 7-5 17-22 17-25 0-2-13-11-15-21-7-14 11-28-1-21-16 6-12 0-18-13-18-17 0-21-17-6-25 12-6 11-14 1-23-12-12-2-26 13-21 13 4 18-2 16-16-2-17 16-23 25-10 4 6 6 3 9-17z"/><circle cx="24" cy="60" r="8"/><circle cx="10" cy="92" r="4"/><circle cx="38" cy="170" r="9"/><circle cx="126" cy="190" r="6"/><circle cx="60" cy="16" r="5"/></symbol>
-<symbol id="esquina" viewBox="0 0 40 60"><path d="M40 2.500H20C8 2.500 2 10 2 20c0 9 6 14 12 13 6-1 8-8 4-11-3-2-7 0-6 3M2 20c4 12 3 24 1 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+<g id="esquina"><path d="M16 0H8C0 0-5.700 4.500-5.700 12h2C-3.700 7 0 4 8 4h8v-.5h2v-3h-2z"/><path d="M-4.700 12c0 5.850 3.900 9.100 7.800 8.450 3.900-.65 5.200-5.200 2.600-7.150-1.950-1.300-4.550 0-3.900 1.950M-4.700 12c0 6.500 1.950 14.300.65 24.700" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
 <symbol id="estrella" viewBox="0 0 20 20"><path d="M10 0c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10z"/></symbol>
 <symbol id="gotita" viewBox="0 0 32 32"><path d="M16 4c5 8 8 11 8 16a8 8 0 0 1-16 0c0-5 3-8 8-16z"/></symbol>
 <symbol id="petalo" viewBox="0 0 24 24"><path d="M12 1c7 5 10 10 8 16-2 5-7 7-10 5C4 19 2 9 12 1z"/></symbol>
