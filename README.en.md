@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Diabolik Lovers: fan translations for PS Vita, Switch and other consoles" width="100%">
+  <img src="assets/banner.svg?v=2" alt="Diabolik Lovers: fan translations for PS Vita, Switch and other consoles" width="100%">
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/PS_Vita-rePatch-9d4edd" alt="PS Vita with rePatch">
-  <img src="https://img.shields.io/badge/Vita3K-PC_and_Android-c77dff" alt="Vita3K on PC and Android">
-  <img src="https://img.shields.io/badge/language-Spanish_(Spain)-ff7ab6" alt="Spanish from Spain">
-  <img src="https://img.shields.io/badge/game_1-text_96.8%25_%C2%B7_UI_100%25-ff7ab6" alt="Game 1: text 96.8%, UI 100%">
-  <img src="https://img.shields.io/badge/game_2-text_79.7%25-c77dff" alt="Game 2: text 79.7%">
-  <img src="https://img.shields.io/badge/game_3-text_79.1%25-ff7ab6" alt="Game 3: text 79.1%">
-  <a href="https://github.com/liln0e/diabolik-lovers-translations/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-CC_BY--NC--SA_4.0-7a2a6e" alt="CC BY-NC-SA 4.0 license"></a>
+  <img src="https://img.shields.io/badge/PS_Vita-rePatch-403A66" alt="PS Vita with rePatch">
+  <img src="https://img.shields.io/badge/Vita3K-PC_and_Android-7A3E42" alt="Vita3K on PC and Android">
+  <img src="https://img.shields.io/badge/language-Spanish_(Spain)-6B6534" alt="Spanish from Spain">
+  <img src="https://img.shields.io/badge/game_1-text_96.8%25_%C2%B7_UI_100%25-6B6534" alt="Game 1: text 96.8%, UI 100%">
+  <img src="https://img.shields.io/badge/game_2-text_79.7%25-7A3E42" alt="Game 2: text 79.7%">
+  <img src="https://img.shields.io/badge/game_3-text_79.1%25-6B6534" alt="Game 3: text 79.1%">
+  <a href="https://github.com/liln0e/diabolik-lovers-translations/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-CC_BY--NC--SA_4.0-503031" alt="CC BY-NC-SA 4.0 license"></a>
 </p>
 
 <p align="center">
@@ -293,5 +293,5 @@ hold rights to something here and want it corrected or removed, open an
 © 2026 Noelia Castro Rodríguez
 
 <p align="center">
-  <img src="assets/footer.svg" alt="" width="100%">
+  <img src="assets/footer.svg?v=2" alt="" width="100%">
 </p>

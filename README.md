@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="Diabolik Lovers: traducciones de fans para PS Vita, Switch y otras consolas" width="100%">
+  <img src="assets/banner.svg?v=2" alt="Diabolik Lovers: traducciones de fans para PS Vita, Switch y otras consolas" width="100%">
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/PS_Vita-rePatch-9d4edd" alt="PS Vita con rePatch">
-  <img src="https://img.shields.io/badge/Vita3K-PC_y_Android-c77dff" alt="Vita3K en PC y Android">
-  <img src="https://img.shields.io/badge/idioma-espa%C3%B1ol_castellano-ff7ab6" alt="Español castellano">
-  <img src="https://img.shields.io/badge/formato-xdelta-c77dff" alt="Parches xdelta">
-  <img src="https://img.shields.io/badge/juego_1-texto_96,8%25_%C2%B7_UI_100%25-ff7ab6" alt="Juego 1: texto 96,8 %, UI 100 %">
-  <img src="https://img.shields.io/badge/juego_2-texto_79,7%25-c77dff" alt="Juego 2: texto 79,7 %">
-  <img src="https://img.shields.io/badge/juego_3-texto_79,1%25-ff7ab6" alt="Juego 3: texto 79,1 %">
-  <a href="https://github.com/liln0e/diabolik-lovers-translations/blob/main/LICENSE"><img src="https://img.shields.io/badge/licencia-CC_BY--NC--SA_4.0-7a2a6e" alt="Licencia CC BY-NC-SA 4.0"></a>
+  <img src="https://img.shields.io/badge/PS_Vita-rePatch-403A66" alt="PS Vita con rePatch">
+  <img src="https://img.shields.io/badge/Vita3K-PC_y_Android-7A3E42" alt="Vita3K en PC y Android">
+  <img src="https://img.shields.io/badge/idioma-espa%C3%B1ol_castellano-6B6534" alt="Español castellano">
+  <img src="https://img.shields.io/badge/formato-xdelta-7A3E42" alt="Parches xdelta">
+  <img src="https://img.shields.io/badge/juego_1-texto_96,8%25_%C2%B7_UI_100%25-6B6534" alt="Juego 1: texto 96,8 %, UI 100 %">
+  <img src="https://img.shields.io/badge/juego_2-texto_79,7%25-7A3E42" alt="Juego 2: texto 79,7 %">
+  <img src="https://img.shields.io/badge/juego_3-texto_79,1%25-6B6534" alt="Juego 3: texto 79,1 %">
+  <a href="https://github.com/liln0e/diabolik-lovers-translations/blob/main/LICENSE"><img src="https://img.shields.io/badge/licencia-CC_BY--NC--SA_4.0-503031" alt="Licencia CC BY-NC-SA 4.0"></a>
 </p>
 
 <p align="center">
@@ -389,5 +389,5 @@ Si eres titular de derechos o autor de alguna de las obras citadas y quieres que
 se corrija o se retire algo, abre un [issue](https://github.com/liln0e/diabolik-lovers-translations/issues) y lo reviso.
 
 <p align="center">
-  <img src="assets/footer.svg" alt="" width="100%">
+  <img src="assets/footer.svg?v=2" alt="" width="100%">
 </p>
