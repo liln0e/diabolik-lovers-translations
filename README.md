@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg?v=2" alt="Diabolik Lovers: traducciones de fans para PS Vita, Switch y otras consolas" width="100%">
+  <img src="assets/banner.svg?v=3" alt="Diabolik Lovers: traducciones de fans para PS Vita, Switch y otras consolas" width="100%">
 </p>
 
 <p align="center">
