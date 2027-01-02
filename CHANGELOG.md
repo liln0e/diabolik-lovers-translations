@@ -2,6 +2,11 @@
 
 ## Launcher
 
+### Versión web (02-01-2027)
+- Tiene el mismo diseño que la página del proyecto.
+- Modo claro y oscuro: sigue al de tu dispositivo, y puedes cambiarlo con el botón de arriba.
+- La interfaz está en español y en inglés. Sale en el idioma de tu dispositivo y se cambia arriba. El parche sigue siendo en castellano.
+
 ### Versión web (31-12-2026)
 - El selector de versión es más claro: **Estable**, **Beta** o tu archivo `.xdelta`. Mientras no haya una estable, viene elegida la beta, que es la última pre-release.
 - Todos los juegos llevan debajo su consola y, si la tienen, su edición.

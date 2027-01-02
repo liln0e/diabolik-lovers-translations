@@ -176,7 +176,7 @@ const motor = (() => {
     async version(id, que) { quiere[id] = que; guarda("version", quiere); await pinta(); return {bien: true}; },
     cancelar: () => obrero?.postMessage({accion: "cancelar"}),
     async elegir(j, hacer, cuadro, cierra, parche) {
-      const b = (t, c, f) => Object.assign(document.createElement("button"), {type: "button", className: c, textContent: t, onclick: f});
+      const b = (t, c, f) => Object.assign(document.createElement("button"), {type: "button", className: c, textContent: T(t), onclick: f});
       if (parche) {
         cuadro("", "Usar un parche tuyo", "Elige el .xdelta que tengas guardado. Compruebo de qué versión es antes de usarlo.", b("Elegir el .xdelta", "claro", async () => {
           const [f] = await pideArchivos();

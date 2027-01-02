@@ -4,38 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diabolik Lovers en castellano</title>
+<meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#140c0e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23140c0e'/%3E%3Cpath d='M16 4c5 8 8 11 8 16a8 8 0 0 1-16 0c0-5 3-8 8-16z' fill='%23c22b3d'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="estilo.css">
+<script src="idioma.js?v=2bcaf4c9"></script>
+<link rel="stylesheet" href="estilo.css?v=12b6f3c8">
 </head>
 <body>
 <svg width="0" height="0" class="oculto" aria-hidden="true">
   <symbol id="mancha" viewBox="0 0 200 200"><path d="M96 22c10-14 26-10 27 5 1 12 14 9 24 2 15-10 28 4 20 19-6 12 3 17 15 18 17 2 19 20 4 26-13 5-10 15 0 23 13 11 5 27-11 23-13-3-17 6-15 19 3 17-13 24-23 11-8-10-15-6-19 7-5 17-22 17-25 0-2-13-11-15-21-7-14 11-28-1-21-16 6-12 0-18-13-18-17 0-21-17-6-25 12-6 11-14 1-23-12-12-2-26 13-21 13 4 18-2 16-16-2-17 16-23 25-10 4 6 6 3 9-17z"/><circle cx="24" cy="60" r="8"/><circle cx="10" cy="92" r="4"/><circle cx="38" cy="170" r="9"/><circle cx="126" cy="190" r="6"/><circle cx="60" cy="16" r="5"/></symbol>
-  <symbol id="esquina" viewBox="0 0 40 60"><path d="M40 2.500H20C8 2.500 2 10 2 20c0 9 6 14 12 13 6-1 8-8 4-11-3-2-7 0-6 3M2 20c4 12 3 24 1 38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <g id="esquina"><path d="M16 0H8C0 0-5.700 4.500-5.700 12h2C-3.700 7 0 4 8 4h8v-.5h2v-3h-2z"/><path d="M-4.700 12c0 5.850 3.900 9.100 7.800 8.450 3.900-.65 5.200-5.200 2.600-7.150-1.950-1.300-4.550 0-3.900 1.950M-4.700 12c0 6.500 1.950 14.300.65 24.700" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
   <symbol id="estrella" viewBox="0 0 20 20"><path d="M10 0c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10z"/></symbol>
+  <symbol id="gotita" viewBox="0 0 32 32"><path d="M16 4c5 8 8 11 8 16a8 8 0 0 1-16 0c0-5 3-8 8-16z"/></symbol>
+  <symbol id="petalo" viewBox="0 0 24 24"><path d="M12 1c7 5 10 10 8 16-2 5-7 7-10 5C4 19 2 9 12 1z"/></symbol>
+  <symbol id="murcielago" viewBox="0 0 100 50"><path d="M50 14l-4-8-1 7C38 12 30 8 22 2 20 12 10 18 0 18c8 6 10 14 10 22 6-8 14-10 20-6 6-4 14 0 20 12 6-12 14-16 20-12 6-4 14-2 20 6 0-8 2-16 10-22-10 0-20-6-22-16-8 6-16 10-23 11l-1-7z"/></symbol>
+  <symbol id="luna" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></symbol>
+  <symbol id="sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.200 4.200L7 7M17 17l2.800 2.800M4.200 19.800L7 17M17 7l2.800-2.800" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
-<header>
-  <div class="ancho">
-    <h1 class="inicial">Diabolik Lovers en castellano</h1>
-    <p id="lema">Un solo launcher para toda la saga</p>
+<template id="marco"><svg class="marco" aria-hidden="true"><rect class="b"/><g class="k"><use href="#esquina"/></g><svg x="100%" overflow="visible"><g transform="scale(-1 1)"><g class="k"><use href="#esquina"/></g></g></svg><svg y="100%" width="100%" overflow="visible"><g transform="scale(1 -1)"><rect class="b"/><g class="k"><use href="#esquina"/></g><svg x="100%" overflow="visible"><g transform="scale(-1 1)"><g class="k"><use href="#esquina"/></g></g></svg></g></svg></svg></template>
+<header class="barra"><div class="ancho">
+  <span class="marca"><svg class="g" aria-hidden="true"><use href="#gotita"/></svg>Diabolik Lovers</span>
+  <div class="mandos">
+    <div class="idiomas" role="group" data-t-etiqueta="Idioma del launcher"><button type="button" lang="es" data-idioma="es" aria-label="ES: Español">ES</button><span aria-hidden="true">|</span><button type="button" lang="en" data-idioma="en" aria-label="EN: English">EN</button></div>
+    <button type="button" id="modo"><svg class="sol" aria-hidden="true"><use href="#sol"/></svg><svg class="luna" aria-hidden="true"><use href="#luna"/></svg></button>
   </div>
-  <svg class="gota" aria-hidden="true"><use href="#mancha"/></svg>
-</header>
+</div></header>
+<section class="portada">
+  <div class="volando" aria-hidden="true"><svg class="petalo p1"><use href="#petalo"/></svg><svg class="petalo p2"><use href="#petalo"/></svg><svg class="petalo p3"><use href="#petalo"/></svg><svg class="petalo p4"><use href="#petalo"/></svg><svg class="petalo p5"><use href="#petalo"/></svg><svg class="petalo p6"><use href="#petalo"/></svg><svg class="petalo p7"><use href="#petalo"/></svg><svg class="murcielago m1"><use href="#murcielago"/></svg><svg class="murcielago m2"><use href="#murcielago"/></svg></div>
+  <svg class="gota g1" aria-hidden="true"><use href="#mancha"/></svg>
+  <svg class="gota g2" aria-hidden="true"><use href="#mancha"/></svg>
+  <div class="ancho">
+    <h1 class="inicial" data-t>Diabolik Lovers en castellano</h1>
+    <p id="lema" data-t>Un solo launcher para toda la saga</p>
+  </div>
+</section>
+<div class="chorreo" aria-hidden="true"><svg class="cae" aria-hidden="true"><use href="#gotita"/></svg></div>
+<div class="cuerpo">
 <main class="ancho">
   <svg class="fondo f1" aria-hidden="true"><use href="#mancha"/></svg>
   <svg class="fondo f2" aria-hidden="true"><use href="#mancha"/></svg>
   <div id="novedades" role="status"></div>
-  <div class="barra">
+  <div class="elige-carpeta">
     <p id="resumen" role="status"></p>
-    <button id="elegir" class="claro" type="button">Elegir carpeta…</button>
+    <button id="elegir" class="claro" type="button" data-t>Elegir carpeta…</button>
   </div>
   <p id="nota" class="nota" hidden></p>
   <ul id="juegos"></ul>
 </main>
+</div>
 <footer>
   <div class="ancho">
-    <a class="claro" href="https://liln0e.github.io/diabolik-lovers-translations/" target="_blank" rel="noopener noreferrer">Ayuda y fallos</a>
-    <p>Parche de fans, gratis. Tus partidas no se tocan. <span id="version"></span> <a href="licencias.txt" target="_blank">Licencias</a></p>
+    <a id="ayuda" data-t class="claro" href="https://liln0e.github.io/diabolik-lovers-translations/" target="_blank" rel="noopener noreferrer">Ayuda y fallos</a>
+    <p><span data-t>Proyecto de liln0e · Parche gratuito. Tus partidas no se tocan.</span> <span id="version"></span> <span id="otro"></span> <a href="licencias.txt" target="_blank" data-t>Licencias</a></p>
   </div>
 </footer>
 <dialog id="cuadro" aria-labelledby="titulo">
@@ -43,8 +63,8 @@
   <div id="cuerpo"></div>
   <div id="botones"></div>
 </dialog>
-<noscript><p class="ancho">Esta página necesita JavaScript.</p></noscript>
-<script src="motor.js"></script>
-<script src="interfaz.js"></script>
+<noscript><p class="ancho">Esta página necesita JavaScript. <span lang="en">This page needs JavaScript.</span></p></noscript>
+<script src="motor.js?v=f541a507"></script>
+<script src="interfaz.js?v=c2535300"></script>
 </body>
 </html>

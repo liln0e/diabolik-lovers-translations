@@ -154,7 +154,7 @@ def pagina(idioma):
     instalar = t(f'''<li><b>Descarga el launcher</b> de tu sistema. En Android, abre la {a("launcher/", "versión web")}.</li>
 <li><b>Cierra Vita3K</b> y abre el launcher.</li>
 <li><b>Pulsa «Instalar».</b> Para deshacerlo, pulsa «Volver al japonés».</li>''',
-f'''<li><b>Download the launcher</b> for your system. On Android, open the {a("../launcher/", "web version")}. The launcher is in Spanish.</li>
+f'''<li><b>Download the launcher</b> for your system. On Android, open the {a("../launcher/", "web version")}. The desktop launcher is in Spanish.</li>
 <li><b>Close Vita3K</b> and open the launcher.</li>
 <li><b>Click “Instalar”</b> (install). To undo it, click “Volver al japonés” (back to Japanese).</li>''')
     ayuda = [(t("Windows o macOS me avisan al abrirlo", "Windows or macOS shows a warning"),
